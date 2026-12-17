@@ -69,7 +69,7 @@ def seo_head(slug, title, desc, kind="page", post=None, qa=None):
       "index.html":"Markhor — macOS-inspired Rust desktop for Linux (X11)",
       "downloads.html":"Download Markhor 0.1.1 — .deb for Debian and Ubuntu",
       "preview.html":"Markhor screenshots — desktop, apps, Settings, login",
-      "releases.html":"Markhor releases — 0.1.1, 0.1.3 in development, 0.1",
+      "releases.html":"Markhor releases — 0.1.1, 0.1.4 in development, 0.1",
       "blog.html":"Markhor blog — releases, design rules, honest limits",
       "guides.html":"Markhor guides — install, customise, develop",
       "guide-install.html":"Install Markhor on Debian or Ubuntu — guide",
@@ -323,7 +323,7 @@ home = f"""
 <div class="m-gutter relative mx-auto m-shell pt-16 text-center sm:pt-24" style="padding-bottom:var(--section-gap)">
 <img src="assets/logo/markhor-circle.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto h-28 w-28 drop-shadow-lg dark:hidden sm:h-36 sm:w-36">
 <img src="assets/logo/markhor-circle-white.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto hidden h-28 w-28 drop-shadow-lg dark:block sm:h-36 sm:w-36">
-<p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">0.1.1 released · 0.1.3 in development · 17 December 2026</p>
+<p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">0.1.1 released · 0.1.4 in development · 17 December 2026</p>
 <h1 class="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">A familiar desktop,<br>built from scratch in Rust.</h1>
 <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mtext/80 dark:text-dtext/85">Markhor is a macOS-inspired desktop for Linux (X11) — its own window manager, menu bar, Dock and apps, every visual value yours to change.</p>
 <div class="mt-8 flex flex-wrap justify-center gap-3">
@@ -415,6 +415,9 @@ GALLERY = [
   ("theme-editor.png","Theme Editor","Theme Editor — tokens, live."),
   ("about-light.png","Settings About page, light","About, light."),
   ("about-dark.png","Settings About page, dark","About, dark.")]),
+ ("0.1.4 — in development",[
+  ("settings-motion-014.png","Settings Motion and Animation sliders, 0.1.4 in development","Motion &amp; Animation — speed, intensity, frame rate, per-surface durations (0.1.4)."),
+  ("dock-magnified-014.png","Dock magnification compositor-on, 0.1.4 in development","Dock magnification, compositor-on, no black halo (0.1.4).")]),
  ("0.1.3 — in development",[
   ("wallpaper-gallery.png","Wallpaper gallery with six new Markhor logo wallpapers","Six new logo wallpapers, Built-in."),
   ("settings-widgets.png","Settings Desktop Widgets switches","Desktop Widgets — master and per-card switches."),
@@ -431,7 +434,7 @@ page("preview.html","Preview","Real scripted proof screenshots of Markhor — de
  + "".join(f'<h2 class="block-top text-2xl font-bold tracking-tight">{g}</h2><div class="card-grid md:grid-cols-2">'
            + "".join(shot(*s) for s in shots) + "</div>" for g,shots in GALLERY)
  + '<div class="card block-top"><h3>What a screenshot cannot prove</h3>'
- '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">Your hardware. Brightness, Bluetooth, printers and battery are probe- or fixture-proved on many setups, not proved on a wide range of machines. 0.1.2/0.1.3 shots are in development; the download is still 0.1.1. See <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div></div>')
+ '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">Your hardware. Brightness, Bluetooth, printers and battery are probe- or fixture-proved on many setups, not proved on a wide range of machines. 0.1.2–0.1.4 shots are in development; the download is still 0.1.1. See <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div></div>')
 
 # ---------- Downloads ----------
 page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu (.deb, amd64), verify the SHA-256, and read the honest requirements.",
@@ -451,7 +454,7 @@ sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 <p>Log out, pick <strong>Markhor</strong> in the session menu. <code>apt</code> pulls dependencies; plain <code>dpkg -i</code> does not. Remove: <code>sudo apt remove markhor</code> — <code>~/.config/markhor</code> stays. Full walk-through: <a href="guide-install.html">install guide</a>.</p>
 <div class="card-grid md:grid-cols-2">
 <div class="card"><h3>Requirements, honestly</h3>{bullets("<strong>X11 only.</strong> No Wayland session.","Debian / Ubuntu, amd64. Other setups will find bugs.","A display manager — no Markhor greeter yet.","Patience. Keep your previous session installed.")}</div>
-<div class="card"><h3>Good to know</h3>{bullets("<strong>Not 0.1:</strong> its dependency bug blocked Ubuntu; fresh installs could show black Dock corners and hidden widgets.","<strong>0.1.3</strong> (login redesign, widget switches, logo wallpapers) is on <code>dev</code>, not a download yet.","Pre-rename config is <strong>copied</strong> across automatically; old directories untouched.","Other architectures: <a class='underline' href='guide-development.html'>build from source</a>.")}</div>
+<div class="card"><h3>Good to know</h3>{bullets("<strong>Not 0.1:</strong> its dependency bug blocked Ubuntu; fresh installs could show black Dock corners and hidden widgets.","<strong>0.1.4</strong> (Dock 60 fps, animations everywhere, motion/opacity sliders; includes 0.1.2/0.1.3) is on <code>dev</code>, not a download yet.","Pre-rename config is <strong>copied</strong> across automatically; old directories untouched.","Other architectures: <a class='underline' href='guide-development.html'>build from source</a>.")}</div>
 </div>
 <h2>Before you install: no warranty, no liability</h2>
 {LEGAL}"""))
@@ -459,8 +462,10 @@ sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 # ---------- Releases / Archives ----------
 page("releases.html","Releases","Markhor releases: 0.1.1 fixes the 0.1 fresh-install bugs; 0.1 was the first tagged release. Versioning continues 0.1, 0.1.1, 0.2.",
  wrap(h1("Releases","Upward from 0.1. No promised dates — a date invented for a web page helps nobody.")+f"""
-{chips("0.1.1 — download","0.1.3 — in development","0.1 — superseded")}
-<h2>0.1.3 — in development</h2>
+{chips("0.1.1 — download","0.1.4 — in development","0.1 — superseded")}
+<h2>0.1.4 — in development</h2>
+<div class="card"><h3>On <code>dev</code> only · 605/605 tests · includes 0.1.2/0.1.3</h3>{ticks("<strong>Dock at a measured 60 fps.</strong> In-app frame timing found the real defect first — pointer lag up to 0.9 s in debug, 26 ms frame gaps in release, 41–45 MB/s of full-bar presents — then proved the fix: 59.7–60.2 fps, lag ~0, and 56.8 motion fps on the weak test server itself. An earlier 24 fps capture had made a real defect look worse; the new proof clip is 60 fps, no speedup.","<strong>Animations everything again</strong>, including compositor-off and RDP, where the reduced profile had cut durations to 45% and made popovers instant. Window open/maximise, Places slide, Notice Center, lock entrance and shake, Settings pages and switch knobs, widgets, tooltips, wallpaper crossfade compositor-on.","<strong>Real options:</strong> animation speed and intensity sliders (the old speed label was backwards), Reduce Motion, frame fps, Dock opacity, magnification amount, launch bounce, per-surface durations — every control wired to a token and read back by real clicks.","<strong>Black Dock slab root-caused:</strong> a stale compositor decision left in the same X server gave the Dock a depth-24 window; cleared at session start, with a depth guard.","Honest limits: window close is instant (X11 destroy), most overlay exits are instant, compositor-off popovers cap around 30 fps, and XRDP network encoding is still for real playtests to judge. <a class='underline' href='blog-motion-0-1-4.html'>The story, with numbers</a>.","No Release or download yet — 0.1.1 below is still the one to install.")}</div>
+<h2>0.1.3 — in development, now part of 0.1.4</h2>
 <div class="card"><h3>On <code>dev</code> only · 601/601 tests · includes 0.1.2</h3>{ticks("Desktop widgets get real switches: Settings → Desktop &amp; Dock, a master switch plus Clock, Calendar, Weather, Reminders and Up Next, applied live.","Six original Markhor logo wallpapers — Onyx, Porcelain, Highlands, Aurora, Topography, Crimson — in Built-in, where shipped wallpapers now correctly live.","Spacing fixed from owner screenshots: Notice Center cards sized by their text, Weather stat cards given real bottom padding (the cause was point sizes read as pixels).","Plus 0.1.2: Minimal login redesign, demo-identity screenshot gate. <a class='underline' href='blog-login-redesign.html'>The story</a>.","No Release or download yet — 0.1.1 below is still the one to install.")}</div>
 <h2>Markhor 0.1.1 — 17 December 2026</h2>
 <p>Same-day fixes for what a fresh install exposed. <strong>Use 0.1.1, not 0.1.</strong></p>
@@ -495,6 +500,23 @@ page("archives.html","Archives","The 0.0.x development history behind Markhor 0.
 POSTS = []
 def post(slug, cat, title, summary, img, alt, body):
     POSTS.append(dict(slug=slug, cat=cat, title=title, summary=summary, img=img, alt=alt, body=body))
+
+post("blog-motion-0-1-4.html","Performance","0.1.4: the Dock was really stuttering, and the camera lied too",
+ "In-app frame timing separated a real 0.9-second pointer lag from a 24 fps capture artefact. Then the Dock went to 60 fps and animations came back everywhere.",
+ "settings-motion-014.png","Settings Motion and Animation, 0.1.4", f"""
+<p>The report was plain: the Dock is slow and stuttering, there are no transparency or animation options, and animations should be everything again. Before fixing anything, 0.1.4 — in development on <code>dev</code>; the download is still 0.1.1 — measured the Dock from inside the app, with an evenly paced 120 Hz pointer sweep and a log of every frame it presented.</p>
+<p>The product was guilty first. One event per full-housekeeping loop pass, no motion coalescing, a 25 ms idle sleep, a shape-change Expose storm where every burst repainted the whole bar (41–45 MB/s), the window moving and resizing per frame, and instant integer magnification with no interpolation. In a debug compositor-off build the pointer lag grew to a median 666 ms, max 902 ms, with 64 backlog draws after the pointer stopped. Release hid the lag on a fast CPU but still left 26 ms frame gaps. The earlier proof clip, captured at 24 fps and sped up under load, then made a real defect look worse — a 24 fps recording of a roughly 60 fps interface manufactures steppy motion on its own. Both things were true, and only in-app timing could say how much of each.</p>
+{shot("dock-magnified-014.png","Dock magnification compositor-on, 0.1.4","Dock magnification, compositor-on. The card re-centres inside a fixed window; only the Shape follows it.")}
+<h2>The fix, in the same units</h2>
+<p>Drained and coalesced events, housekeeping at most every 40 ms, region damage instead of full presents, a fixed-size Dock window, float icon sizes easing to their targets, frame-rate pacing and pre-scaled icons. Same harness afterwards: 59.7–60.2 fps in every profile, median frame interval 16.6–16.7 ms, pointer lag around zero, about a quarter of the bytes. On the weak test server itself — 956 MB, compositor-off, the release package — nine seconds of sweeps ran at 56.8 motion fps with a 16.68 ms median interval. What XRDP encoding does on top of that is still for a real remote playtest to judge; this page will not claim it.</p>
+<h2>Animations everything again</h2>
+<p>They had quietly disappeared where it mattered most. The reduced profile — compositor-off and remote sessions — cut every duration to 45%, so a 120 ms menu became 54 ms, one or two frames; Markpad, Mission Deck and the minimise effect were instant; and every compositor-off popover was instant opaque. Full durations are back, with frame fps as the cost control, and compositor-off popovers slide their shaped window. New motion covers window open and maximise for all apps, Places, Notice Center in and out, banners, Moonlight results, Settings pages and switch knobs, the lock screen entrance, shake and unlock, widgets, Dock tooltips and auto-hide, and a wallpaper crossfade compositor-on. Frame counts, speed, intensity, off and Reduce Motion are asserted from animation logs, not from a capture's opinion.</p>
+{shot("settings-motion-014.png","Settings Motion and Animation sliders","Motion &amp; Animation: speed, intensity, frame rate and per-surface durations. Dock opacity, magnification and bounce live in Desktop &amp; Dock.")}
+<h2>Options, and the honest edges</h2>
+<p>Settings gains real sliders: animation speed (the old label had the duration multiplier backwards), intensity, Dock opacity — true alpha compositor-on, an honest blend toward the wallpaper average compositor-off, never a wallpaper slice — magnification amount, launch bounce and per-surface durations. A black Dock slab found along the way turned out to be a stale compositor decision left in the same X server giving the Dock a window with no alpha; the session now clears it before spawning anything.</p>
+<p>Still true: window close is instant, because X11 destroy is destroy; most overlay exits are instant except Notice Center and unlock; in-app sheets and scrolling are instant; compositor-off popovers cap around 30 fps while the Dock paces at the frame-rate token. The proof clip for this round is 60 fps, 1280×720, compositor-off, no speedup, consecutive frames inspected — because smoothness should never again be judged from a camera that steps.</p>
+<p>0.1.4 is on <code>dev</code> with 605/605 tests and the daily-driver gate green. It is not a Release yet: <a href="downloads.html">0.1.1</a> remains the download.</p>
+""")
 
 post("blog-login-redesign.html","Design","The 0.1.2 login redesign: deleting the box",
  "Minimal had a box, a stranded clock and two thirds of a dead screen. 0.1.2 replaces all three with one column.",
@@ -677,7 +699,7 @@ post("blog-the-names.html","Project","Close but ours: the markhor and the names"
 post("blog-roadmap-contributing.html","Project","Roadmap, without the promises",
  "Fixes from real use first, a greeter when it is ready, and how to help without writing Rust.",
  "mission-deck.png","Mission Deck", f"""
-<p>There is no published date for 0.2, and this post will not invent one. Markhor is one person's hobby project, released for the first time on 17 December 2026, with 0.1.1 the same day and 0.1.3 in development. A roadmap with quarters and commitments would be fiction. What can be stated honestly is the order of work, the known gaps it is aimed at, and the gates anything must pass before it is called done.</p>
+<p>There is no published date for 0.2, and this post will not invent one. Markhor is one person's hobby project, released for the first time on 17 December 2026, with 0.1.1 the same day and 0.1.4 in development. A roadmap with quarters and commitments would be fiction. What can be stated honestly is the order of work, the known gaps it is aimed at, and the gates anything must pass before it is called done.</p>
 <h2>First: fixes from real use</h2>
 <p>0.1.1 existed because a real server caught what seeded proofs missed. Expect more of that, on hardware and distributions Markhor has not met, and expect it to outrank features. The standing release routine now includes a fresh-home proof from the release package, dependency checks on Debian and Ubuntu, an install on the test server, and updating every surface — website, README, manual, release notes — together. The owner's playtest remains the acceptance gate; a release never claims acceptance it has not been given.</p>
 {shot("settings-appearance.png","Settings, Appearance","Settings depth came from playtests, not a roadmap.")}
