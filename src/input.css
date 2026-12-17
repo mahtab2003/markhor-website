@@ -125,7 +125,17 @@ body{font-family:var(--font-sans)}
 .dark .drawer-icon{background:rgb(10 132 255/.16);color:var(--color-daccent)}
 body.drawer-locked{overflow:hidden}
 @media (min-width:1024px){.drawer,.drawer-backdrop{display:none}}
-.card .card-list{display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);list-style:disc;padding-left:1.25rem}
+/* A list keeps its spacing wherever it sits. This was ".card .card-list"
+   until 2026-12-17, when Mahtab spotted the homepage Dock heading: that
+   tick list is the one list NOT in a card, so it got margin 0, display
+   block and 0px between items - heading touching the first tick. */
+/* Both selectors: plain .card-list alone loses margin to the
+   .card :is(...ul...) reset above (proved by measurement, 2026-12-17). */
+.card-list,.card .card-list{display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);list-style:disc;padding-left:1.25rem}
+/* A 30px section heading needs more air than a 16px card heading:
+   h2-to-grid is --block-gap (32), h2-to-list is --space-xl (24), and the
+   section list breathes at 12 between items instead of the card's 8. */
+.m-sections h2+.card-list{margin-top:var(--space-xl);gap:var(--space-md)}
 details.card p{max-width:var(--prose)}
 /* Content rebalance (2026-12-17): same spacing tokens, no new scale.
    Chips/stat rows/blog images only; cards and grids stay the system above. */
