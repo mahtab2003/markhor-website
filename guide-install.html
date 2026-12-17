@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install guide — Markhor</title>
-<meta name="description" content="Install Markhor 0.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.">
+<meta name="description" content="Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Markhor">
-<meta property="og:title" content="Install guide — Markhor"><meta property="og:description" content="Install Markhor 0.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.">
+<meta property="og:title" content="Install guide — Markhor"><meta property="og:description" content="Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.">
 <meta property="og:image" content="assets/logo/markhor-circle-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
 <a href="index.html" class="flex shrink-0 items-center gap-2.5 font-bold tracking-tight">
 <img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">
-<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1</span></a>
+<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1.1</span></a>
 <nav class="ml-auto hidden items-center lg:flex" aria-label="Main"><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="preview.html">Preview</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="downloads.html">Downloads</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="releases.html">Releases</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="guides.html">Guides</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="blog.html">Blog</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="faq.html">FAQ</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="donate.html">Donate</a>
 <a class="ml-2 rounded-full bg-maccent px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110 dark:bg-daccent" href="https://github.com/mahtab2003/Markhor">GitHub</a></nav>
 <div class="ml-auto flex items-center gap-1 lg:ml-2">
@@ -65,10 +65,10 @@
 <h2>Before you start</h2>
 <p>Debian or Ubuntu, amd64, an X11-capable display manager, and your current desktop left exactly where it is. Markhor installs as an additional session; it does not replace anything.</p>
 <h2>1. Download and verify</h2>
-<p>Get <code>markhor_0.1_amd64.deb</code> and <code>SHA256SUMS</code> from <a href="https://github.com/mahtab2003/Markhor/releases">GitHub Releases</a>. The package SHA-256 is also printed on the <a href="downloads.html">downloads page</a>.</p>
-<pre><code>sha256sum -c SHA256SUMS</code></pre>
+<p>Get <code>markhor_0.1.1_amd64.deb</code> from <a href="https://github.com/mahtab2003/Markhor/releases">GitHub Releases</a> once the release asset is published — the <code>v0.1.1</code> tag is public, and the asset upload was still pending when this page was updated on 17 December 2026. Do not use a 0.1 package: its dependency bug made it not installable on Ubuntu. The package SHA-256 is printed on the <a href="downloads.html">downloads page</a>; check yours against it.</p>
+<pre><code>sha256sum markhor_0.1.1_amd64.deb</code></pre>
 <h2>2. Install</h2>
-<pre><code>sudo apt install ./markhor_0.1_amd64.deb</code></pre>
+<pre><code>sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 <p>Use <code>apt</code>, not plain <code>dpkg -i</code>: apt pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils).</p>
 <h2>3. Log in</h2>
 <p>Log out, open your display manager's session menu, and pick <strong>Markhor</strong>. From a TTY, <code>markhor</code> starts the supervisor. The screen before login still belongs to your display manager — Markhor has no greeter of its own yet.</p>

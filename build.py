@@ -7,8 +7,8 @@ import pathlib, re
 R = pathlib.Path(__file__).parent
 GH = "https://github.com/mahtab2003/Markhor"
 REL = GH + "/releases"
-SHA = "11e703b4b6ea9f82c02059fc9ab1ccefcc6a9bdc6b187d0779aa8fbfebe291aa"  # markhor_0.1_amd64.deb, computed locally 2026-12-17
-SIZE = "24,971,232 bytes (23.8 MiB)"
+SHA = "92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9"  # markhor_0.1.1_amd64.deb, computed locally 2026-12-17
+SIZE = "25,029,046 bytes (23.9 MiB)"
 
 MANUAL = "assets/markhor-manual.pdf"  # 43 pages, 2.2 MB, Markhor 0.1
 LEGAL = '<div class="not-prose mt-6 rounded-widget border border-mborder bg-msurface p-6 text-sm leading-relaxed shadow-card dark:border-dborder dark:bg-dsurface"><p class="font-bold">No warranty. No liability.</p><p class="mt-3"><strong>Markhor is a hobby project</strong>, developed with AI-assisted coding under human\ndirection by Mahtab Hassan (NXTSDEV). <strong>Errors and issues are expected.</strong> It is a first\nrelease, not a stable or commercially supported product, and no support, maintenance or fitness for\nany particular purpose is promised.</p>\n<p class="mt-3">Markhor, this manual and the Markhor website are provided <strong>“AS IS”, without warranty of any\nkind, express or implied</strong> — including, but not limited to, any implied warranties of\nmerchantability, fitness for a particular purpose, title or non-infringement. The entire risk as to\nthe quality and performance of the software is with you.</p>\n<p class="mt-3"><strong>NXTSDEV, Mahtab Hassan and the contributors retain no liability whatsoever for damages of\nany sort arising from the use, installation, inability to use, or misuse of Markhor</strong> — including\ndata loss or corruption, system or hardware damage, loss of profits or any other financial loss,\nbusiness interruption, loss of goodwill, and any indirect, incidental, special, exemplary or\nconsequential damages — <strong>even if advised of the possibility of such damages</strong>. If the\nsoftware proves defective, you assume the entire cost of any servicing, repair or correction.</p>\n<p class="mt-3"><strong>Use it entirely at your own risk. Back up your data before installing</strong>, keep your\nexisting desktop session installed, and try Markhor in a virtual machine or a second session first if\nthe machine matters to you.</p>\n<p class="mt-3">This notice is aligned with <strong>sections 15 (Disclaimer of Warranty) and 16 (Limitation of\nLiability) of the GNU General Public License, version 3</strong>, under which Markhor is licensed\n(GPL-3.0-or-later). The full licence text is in the repository. Where applicable law does not allow a\nlimitation of liability in full, liability is limited to the greatest extent that law permits.</p></div>'
@@ -55,7 +55,7 @@ def page(slug, title, desc, body):
 <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
 <a href="index.html" class="flex shrink-0 items-center gap-2.5 font-bold tracking-tight">
 <img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">
-<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1</span></a>
+<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1.1</span></a>
 <nav class="ml-auto hidden items-center lg:flex" aria-label="Main">{nav}
 <a class="ml-2 rounded-full bg-maccent px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110 dark:bg-daccent" href="{GH}">GitHub</a></nav>
 <div class="ml-auto flex items-center gap-1 lg:ml-2">
@@ -122,11 +122,11 @@ home = f"""
 <div class="relative mx-auto max-w-6xl px-4 pb-14 pt-16 text-center sm:px-6 sm:pt-24">
 <img src="assets/logo/markhor-circle.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto h-28 w-28 drop-shadow-lg dark:hidden sm:h-36 sm:w-36">
 <img src="assets/logo/markhor-circle-white.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto hidden h-28 w-28 drop-shadow-lg dark:block sm:h-36 sm:w-36">
-<p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">Markhor 0.1 · first tagged release · 17 December 2026</p>
+<p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">Markhor 0.1.1 · fresh-install fixes · 17 December 2026</p>
 <h1 class="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">A familiar desktop,<br>built from scratch in Rust.</h1>
 <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mtext/80 dark:text-dtext/85">Markhor is a macOS-inspired desktop environment for Linux (X11): its own window manager and compositor, menu bar, Dock and first-party apps — with every visual value in live-reloaded tokens you can change.</p>
 <div class="mt-8 flex flex-wrap justify-center gap-3">
-<a class="{BTN}" href="downloads.html">Download 0.1</a><a class="{BTN2}" href="preview.html">See it first</a></div>
+<a class="{BTN}" href="downloads.html">Download 0.1.1</a><a class="{BTN2}" href="preview.html">See it first</a></div>
 <p class="mt-4 text-sm text-mtext/75 dark:text-dtext/80">Free software, GPL-3.0-or-later · Debian / Ubuntu .deb · X11 · a hobby project, so expect rough edges</p>
 <div class="mx-auto mt-12 max-w-4xl text-left">{shot("desktop-light.png","Markhor 0.1 desktop in light mode: menu bar, aurora wallpaper, clock and calendar widgets, floating Dock")}</div>
 </div></section>
@@ -145,10 +145,10 @@ home = f"""
 <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
 <div class="rounded-widget border border-mborder bg-msurface p-6 shadow-card dark:border-dborder dark:bg-dsurface sm:p-10">
 <h2 class="text-2xl font-bold tracking-tight">Read this before you install</h2>
-<p class="mt-3 max-w-3xl leading-relaxed text-msub dark:text-dsub">This project was started as a <strong class="text-mtext dark:text-dtext">hobby</strong>, so errors and issues are expected. It is built with <strong class="text-mtext dark:text-dtext">AI-assisted coding, human-directed by Mahtab (NXTSDEV)</strong> — the design decisions, testing and final say are human; a lot of the code is written with AI assistance, then built, tested and proof-gated. 0.1 is a first release, not a stable one. Keep your previous session installed, or try it in a VM first.</p>
+<p class="mt-3 max-w-3xl leading-relaxed text-msub dark:text-dsub">This project was started as a <strong class="text-mtext dark:text-dtext">hobby</strong>, so errors and issues are expected. It is built with <strong class="text-mtext dark:text-dtext">AI-assisted coding, human-directed by Mahtab (NXTSDEV)</strong> — the design decisions, testing and final say are human; a lot of the code is written with AI assistance, then built, tested and proof-gated. 0.1 was the first tagged release and 0.1.1 is a same-day fix release, not a stable one. Keep your previous session installed, or try it in a VM first.</p>
 <div class="mt-6 flex flex-wrap gap-3"><a class="{BTN}" href="guide-install.html">Install guide</a><a class="{BTN2}" href="faq.html">Honest FAQ</a></div>
 </div></section>"""
-page("index.html","Markhor desktop","Markhor 0.1 — a macOS-inspired desktop environment for Linux (X11), written in Rust. Free software, GPL-3.0-or-later, by NXTSDEV.",home)
+page("index.html","Markhor desktop","Markhor 0.1.1 — a macOS-inspired desktop environment for Linux (X11), written in Rust. Free software, GPL-3.0-or-later, by NXTSDEV.",home)
 
 # ---------- Preview ----------
 SHOTS = [
@@ -168,26 +168,28 @@ page("preview.html","Preview","Real scripted proof screenshots of Markhor 0.1 �
  f'<div class="mt-10 grid gap-6 md:grid-cols-2">{"".join(shot(*s) for s in SHOTS)}</div></div>')
 
 # ---------- Downloads ----------
-page("downloads.html","Downloads","Download Markhor 0.1 for Debian and Ubuntu (.deb, amd64), verify the SHA-256, and read the honest requirements.",
- wrap(h1("Downloads","Markhor 0.1, released 17 December 2026 — the first tagged release.")+f"""
+page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu (.deb, amd64), verify the SHA-256, and read the honest requirements.",
+ wrap(h1("Downloads","Markhor 0.1.1, 17 December 2026 — fresh-install fixes for the first tagged release. Use this version, not 0.1.")+f"""
 <div class="not-prose mt-8 rounded-widget border border-mborder bg-msurface p-6 shadow-card dark:border-dborder dark:bg-dsurface">
 <div class="flex flex-wrap items-center gap-4"><img src="assets/logo/markhor-circle.svg" alt="" class="h-14 w-14 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-14 w-14 dark:block">
-<div class="min-w-0"><p class="text-xl font-bold">Markhor 0.1</p><p class="text-sm text-msub dark:text-dsub">Debian / Ubuntu · amd64 · X11 session</p></div>
-<a class="{BTN} w-full justify-center sm:ml-auto sm:w-auto" href="{REL}">Get it on GitHub Releases</a></div>
+<div class="min-w-0"><p class="text-xl font-bold">Markhor 0.1.1</p><p class="text-sm text-msub dark:text-dsub">Debian / Ubuntu · amd64 · X11 session</p></div>
+<a class="{BTN} w-full justify-center sm:ml-auto sm:w-auto" href="{REL}">Check GitHub Releases</a></div>
 <dl class="mt-6 space-y-3 text-sm">
-<div><dt class="font-semibold">Package</dt><dd class="text-msub dark:text-dsub"><code>markhor_0.1_amd64.deb</code> — {SIZE}</dd></div>
+<div><dt class="font-semibold">Package</dt><dd class="text-msub dark:text-dsub"><code>markhor_0.1.1_amd64.deb</code> — {SIZE}</dd></div>
 <div><dt class="font-semibold">SHA-256</dt><dd class="break-all font-mono text-xs leading-relaxed text-msub dark:text-dsub">{SHA}</dd></div>
-</dl><p class="mt-4 text-sm text-msub dark:text-dsub">The 0.1 tag is public; the package and its <code>SHA256SUMS</code> are published on the GitHub releases page — if the .deb asset is not attached there yet, its upload is still in progress, and the checksum above is the one it must match. If the checksum you compute differs from the one above, do not install it.</p></div>
+</dl><p class="mt-4 text-sm text-msub dark:text-dsub"><strong>Asset upload still pending:</strong> the <code>v0.1.1</code> tag is public on GitHub, but when this page was updated on 17 December 2026 no GitHub Release with the .deb attached had been published yet, so there is no direct package link to give you here. Check the releases page above; when the asset appears, the checksum printed here is the one it must match. If the checksum you compute differs from the one above, do not install it. Until then, you can build from source from the public <code>v0.1.1</code> tag.</p></div>
+<h2>Why not 0.1?</h2>
+<p>Plainly: the 0.1 .deb had a dependency (<code>Depends</code>) bug that made it not installable on Ubuntu, and on a fresh install the Dock could show black corners and the desktop widgets could stay hidden. 0.1.1 fixes those fresh-install problems (and a wrapping chip on the Settings About page). If you have a 0.1 package, do not install it — use 0.1.1.</p>
 <h2>Install</h2>
-<pre><code>sha256sum -c SHA256SUMS
-sudo apt install ./markhor_0.1_amd64.deb</code></pre>
+<pre><code>sha256sum markhor_0.1.1_amd64.deb   # must match the SHA-256 above
+sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 <p><code>apt install ./…</code> pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils) for you; plain <code>dpkg -i</code> does not. Then log out and pick <strong>Markhor</strong> in your display manager's session menu. Your existing desktop stays installed and selectable. From a TTY, <code>markhor</code> starts the supervisor.</p>
 <p>To remove it: <code>sudo apt remove markhor</code> — your <code>~/.config/markhor</code> is left alone.</p>
 <h2>Requirements, honestly</h2>
 <ul><li><strong>X11 only.</strong> Markhor does not replace a Wayland compositor, and there is no Wayland session.</li>
 <li>Debian or Ubuntu for the .deb, amd64. Tested mainly there, including compositor-off remote (RDP/Xvfb) sessions. Other distros, HiDPI mixes and multi-GPU setups will find bugs.</li>
 <li>A display manager (for example LightDM). Markhor ships no greeter of its own yet, so the screen before you log in still belongs to your display manager; the customisable login screen is Markhor's PAM lock screen.</li>
-<li>Patience. 0.1 is a first release of a hobby project. Keep your previous session installed.</li></ul>
+<li>Patience. 0.1.1 is a same-day fix release for a hobby project. Keep your previous session installed.</li></ul>
 <h2>Other architectures, or from source</h2>
 <p>The .deb is amd64. On another architecture, or if you would rather see what you are running, <a href="guide-development.html">build it from source</a> — branch <code>dev</code> at <a href="{GH}">github.com/mahtab2003/Markhor</a>.</p>
 <p>Older development builds are described in <a href="archives.html">Archives</a>; they were never published as releases, so there is nothing to download there.</p>
@@ -196,21 +198,29 @@ sudo apt install ./markhor_0.1_amd64.deb</code></pre>
 {LEGAL}"""))
 
 # ---------- Releases / Archives ----------
-page("releases.html","Releases","Markhor releases: 0.1 is the first tagged release; versioning continues 0.1, 0.1.1, 0.2.",
+page("releases.html","Releases","Markhor releases: 0.1.1 fixes the 0.1 fresh-install bugs; 0.1 was the first tagged release. Versioning continues 0.1, 0.1.1, 0.2.",
  wrap(h1("Releases","Versioning runs upward from 0.1: 0.1, 0.1.1, 0.2, and so on. The long 0.0.x series before it is development history.")+f"""
+<h2>Markhor 0.1.1 — 17 December 2026</h2>
+<p>A same-day fix release for problems a fresh install exposed. <strong>Use 0.1.1, not 0.1.</strong></p>
+<ul><li><strong>Packaging:</strong> the 0.1 .deb had a dependency (<code>Depends</code>) bug — it named <code>libgobject-2.0-0</code>, which Ubuntu does not ship under that name — that made it not installable on Ubuntu. Fixed.</li>
+<li><strong>Black Dock corners</strong> on compositor-off surfaces (depth-24, as on older Xorg and in remote sessions). Fixed.</li>
+<li><strong>Hidden desktop widgets:</strong> widgets now sit above the desktop as they should. Fixed.</li>
+<li>A wrapping chip on the Settings About page. Fixed.</li></ul>
+<p>Package: <code>markhor_0.1.1_amd64.deb</code>, {SIZE}, SHA-256 <code>{SHA}</code>. The <code>v0.1.1</code> tag is public; when this page was updated on 17 December 2026 the GitHub Release asset upload was still pending, so check the <a href="{REL}">releases page</a> rather than trusting any direct link. The known issues listed under 0.1 below otherwise still apply, and the 43-page manual is still the 0.1 manual.</p>
+<p><a href="downloads.html">Download 0.1.1</a> · <a href="{REL}">GitHub releases</a></p>
 <h2>Markhor 0.1 — 17 December 2026</h2>
 <p>The first tagged release, and the first under the Markhor name. A complete, token-driven desktop: framing window manager with its own compositor, menu bar, Dock, Minder, Moonlight, Markpad, Mission Deck, Control Hub, Notice Center, System Settings with real controls only, a customisable PAM login/lock screen, the Markhor Store, and first-party apps ({APPS}).</p>
 <p>Usable and heavily proof-tested — hundreds of unit tests plus scripted screenshot and interaction gates you can run yourself — but a first release, not a stable one.</p>
-<h3>Known issues in 0.1</h3>
+<h3>Known issues in 0.1 (still true in 0.1.1, apart from the fixes above)</h3>
 <ul><li>No display-manager greeter of its own. Opt-in styling files ship in <code>/usr/share/markhor/greeter</code> (never auto-applied, not yet tested against a live LightDM/xrdp).</li>
 <li>X11 only. No Wayland session.</li>
 <li>No Secret Service of its own yet; GTK3 built-in choosers, Qt apps and ScreenCast get theme/portal integration, not a fully Markhor-drawn surface.</li>
 <li>Wallpaper Span and per-display wallpapers are deferred; login wallpaper slideshow and entrance animations too.</li>
 <li>Some hardware paths (brightness, Bluetooth, battery, printers, polkit correct-password on every setup) are probe-, fixture- or simulation-proved rather than proved on a wide range of real machines.</li>
 <li>Tested mainly on Debian/Ubuntu. Other setups will find bugs — please report them.</li></ul>
-<p><a href="downloads.html">Download 0.1</a> · <a href="{REL}">GitHub releases</a> · <a href="blog-markhor-0-1.html">Release post</a></p>
+<p><a href="downloads.html">Download 0.1.1 instead</a> · <a href="{REL}">GitHub releases</a> · <a href="blog-markhor-0-1.html">Release post</a></p>
 <h2>What comes next</h2>
-<p>Fixes from real use first. There is no published date for 0.1.1 or 0.2, and this page will not invent one.</p>"""))
+<p>Fixes from real use first. There is no published date for 0.2, and this page will not invent one.</p>"""))
 
 page("archives.html","Archives","The 0.0.x development history behind Markhor 0.1 — recorded version by version, known limits included.",
  wrap(h1("Archives","Before 0.1 there was a long 0.0.x series. It is history, not a download shelf.")+f"""
@@ -248,7 +258,7 @@ page("blog-markhor-0-1.html","Markhor 0.1","Markhor 0.1 is out: a macOS-inspired
 <h2>What is still broken</h2>
 <p>No greeter of its own, X11 only, no Secret Service yet, wallpaper Span deferred, and some hardware paths proved by probe or fixture rather than on many real machines. The full list is on the <a href="releases.html">releases page</a>. If you need a desktop that never surprises you, use a mature one and try Markhor in a VM or a second session first.</p>
 <h2>Try it</h2>
-<p><a href="downloads.html">Download 0.1</a>, verify the checksum, and keep your previous session installed. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution.</p>"""))
+<p><strong>Update, same day:</strong> 0.1.1 fixes a packaging bug that made the 0.1 .deb not installable on Ubuntu, plus black Dock corners and hidden widgets on a fresh install — use 0.1.1. <a href="downloads.html">Download 0.1.1</a>, verify the checksum, and keep your previous session installed. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution.</p>"""))
 
 # ---------- Guides ----------
 guides = [("file-text","The complete manual (PDF)","Getting started, instruction, operating, reference, and service and repair — one 43-page A4 PDF, no-liability notice included.","assets/markhor-manual.pdf"),
@@ -260,15 +270,15 @@ page("guides.html","Guides","Install, customise, build and contribute to Markhor
  f'<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">{h1("Guides","Short versions here; the full guides live in the repository and are linked from each page.")}'
  f'<div class="mt-10 grid gap-4 sm:grid-cols-2">{"".join(card(*g) for g in guides)}</div></div>')
 
-page("guide-install.html","Install guide","Install Markhor 0.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.",
+page("guide-install.html","Install guide","Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.",
  wrap(h1("Install Markhor")+f"""
 <h2>Before you start</h2>
 <p>Debian or Ubuntu, amd64, an X11-capable display manager, and your current desktop left exactly where it is. Markhor installs as an additional session; it does not replace anything.</p>
 <h2>1. Download and verify</h2>
-<p>Get <code>markhor_0.1_amd64.deb</code> and <code>SHA256SUMS</code> from <a href="{REL}">GitHub Releases</a>. The package SHA-256 is also printed on the <a href="downloads.html">downloads page</a>.</p>
-<pre><code>sha256sum -c SHA256SUMS</code></pre>
+<p>Get <code>markhor_0.1.1_amd64.deb</code> from <a href="{REL}">GitHub Releases</a> once the release asset is published — the <code>v0.1.1</code> tag is public, and the asset upload was still pending when this page was updated on 17 December 2026. Do not use a 0.1 package: its dependency bug made it not installable on Ubuntu. The package SHA-256 is printed on the <a href="downloads.html">downloads page</a>; check yours against it.</p>
+<pre><code>sha256sum markhor_0.1.1_amd64.deb</code></pre>
 <h2>2. Install</h2>
-<pre><code>sudo apt install ./markhor_0.1_amd64.deb</code></pre>
+<pre><code>sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 <p>Use <code>apt</code>, not plain <code>dpkg -i</code>: apt pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils).</p>
 <h2>3. Log in</h2>
 <p>Log out, open your display manager's session menu, and pick <strong>Markhor</strong>. From a TTY, <code>markhor</code> starts the supervisor. The screen before login still belongs to your display manager — Markhor has no greeter of its own yet.</p>
@@ -369,7 +379,7 @@ page("donate.html","Donate","Markhor donation links are not set up yet. Here is 
 <h2>What helps more than money right now</h2>
 <div class="not-prose mt-6 grid gap-4 sm:grid-cols-3">
 {card("sparkles","Star it","A star on GitHub is how other people find a small project.",GH)}
-{card("monitor","Test it","Real hardware and other distros are exactly what 0.1 has not seen enough of.","guide-install.html")}
+{card("monitor","Test it","Real hardware and other distros are exactly what 0.1.1 has not seen enough of.","guide-install.html")}
 {card("users","Fix something","Issues, themes, docs and code, all to the dev branch.","contributing.html")}
 </div>
 <h2>Why no links yet</h2>
@@ -377,7 +387,7 @@ page("donate.html","Donate","Markhor donation links are not set up yet. Here is 
 <p>Markhor is free software and stays that way either way: GPL-3.0-or-later, no paid edition, nothing held back.</p>""", "max-w-4xl"))
 
 QA = [
- ("Is it stable?","No — 0.1 is a first tagged release of a hobby project. It is usable and heavily proof-tested, with hundreds of unit tests and scripted screenshot gates, but expect rough edges and bugs the proofs did not catch. Keep your previous session installed."),
+ ("Is it stable?","No — 0.1 was the first tagged release of a hobby project and 0.1.1 is a same-day fix release. It is usable and heavily proof-tested, with hundreds of unit tests and scripted screenshot gates, but expect rough edges and bugs the proofs did not catch. Keep your previous session installed."),
  ("Does it support Wayland?","No. Markhor is an X11 session with its own window manager and compositor. It does not replace a Wayland compositor, and no Wayland session is promised."),
  ("Which distros?","The .deb targets Debian and Ubuntu, amd64, and that is where testing has mainly happened — including compositor-off remote sessions. You can build from source elsewhere; expect to find bugs, and please report them."),
  ("Is there a Markhor operating system?","Not yet, and not on this site. This is the desktop. A separate Markhor OS is planned for later and will have its own site when there is something real to show; there is no ISO to download today."),

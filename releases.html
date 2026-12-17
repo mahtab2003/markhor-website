@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Releases — Markhor</title>
-<meta name="description" content="Markhor releases: 0.1 is the first tagged release; versioning continues 0.1, 0.1.1, 0.2.">
+<meta name="description" content="Markhor releases: 0.1.1 fixes the 0.1 fresh-install bugs; 0.1 was the first tagged release. Versioning continues 0.1, 0.1.1, 0.2.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Markhor">
-<meta property="og:title" content="Releases — Markhor"><meta property="og:description" content="Markhor releases: 0.1 is the first tagged release; versioning continues 0.1, 0.1.1, 0.2.">
+<meta property="og:title" content="Releases — Markhor"><meta property="og:description" content="Markhor releases: 0.1.1 fixes the 0.1 fresh-install bugs; 0.1 was the first tagged release. Versioning continues 0.1, 0.1.1, 0.2.">
 <meta property="og:image" content="assets/logo/markhor-circle-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
 <a href="index.html" class="flex shrink-0 items-center gap-2.5 font-bold tracking-tight">
 <img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">
-<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1</span></a>
+<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1.1</span></a>
 <nav class="ml-auto hidden items-center lg:flex" aria-label="Main"><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="preview.html">Preview</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="downloads.html">Downloads</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 text-maccent dark:text-daccent" href="releases.html">Releases</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="guides.html">Guides</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="blog.html">Blog</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="faq.html">FAQ</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="donate.html">Donate</a>
 <a class="ml-2 rounded-full bg-maccent px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110 dark:bg-daccent" href="https://github.com/mahtab2003/Markhor">GitHub</a></nav>
 <div class="ml-auto flex items-center gap-1 lg:ml-2">
@@ -62,19 +62,27 @@
 <nav id="mnav" class="hidden border-t border-mborder/70 px-4 py-3 dark:border-dborder/70 lg:hidden" aria-label="Mobile"><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="preview.html">Preview</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="downloads.html">Downloads</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="releases.html">Releases</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="guides.html">Guides</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="blog.html">Blog</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="faq.html">FAQ</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="donate.html">Donate</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="archives.html">Archives</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="contributing.html">Contributing</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="about.html">About</a><a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="https://github.com/mahtab2003/Markhor">GitHub</a></nav>
 </header>
 <main id="main"><div class="prose-m mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16"><h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Releases</h1><p class="mt-4 text-lg leading-relaxed text-msub dark:text-dsub">Versioning runs upward from 0.1: 0.1, 0.1.1, 0.2, and so on. The long 0.0.x series before it is development history.</p>
+<h2>Markhor 0.1.1 — 17 December 2026</h2>
+<p>A same-day fix release for problems a fresh install exposed. <strong>Use 0.1.1, not 0.1.</strong></p>
+<ul><li><strong>Packaging:</strong> the 0.1 .deb had a dependency (<code>Depends</code>) bug — it named <code>libgobject-2.0-0</code>, which Ubuntu does not ship under that name — that made it not installable on Ubuntu. Fixed.</li>
+<li><strong>Black Dock corners</strong> on compositor-off surfaces (depth-24, as on older Xorg and in remote sessions). Fixed.</li>
+<li><strong>Hidden desktop widgets:</strong> widgets now sit above the desktop as they should. Fixed.</li>
+<li>A wrapping chip on the Settings About page. Fixed.</li></ul>
+<p>Package: <code>markhor_0.1.1_amd64.deb</code>, 25,029,046 bytes (23.9 MiB), SHA-256 <code>92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9</code>. The <code>v0.1.1</code> tag is public; when this page was updated on 17 December 2026 the GitHub Release asset upload was still pending, so check the <a href="https://github.com/mahtab2003/Markhor/releases">releases page</a> rather than trusting any direct link. The known issues listed under 0.1 below otherwise still apply, and the 43-page manual is still the 0.1 manual.</p>
+<p><a href="downloads.html">Download 0.1.1</a> · <a href="https://github.com/mahtab2003/Markhor/releases">GitHub releases</a></p>
 <h2>Markhor 0.1 — 17 December 2026</h2>
 <p>The first tagged release, and the first under the Markhor name. A complete, token-driven desktop: framing window manager with its own compositor, menu bar, Dock, Minder, Moonlight, Markpad, Mission Deck, Control Hub, Notice Center, System Settings with real controls only, a customisable PAM login/lock screen, the Markhor Store, and first-party apps (Notes, Calendar, Reminders, Photos, Music, Player, Podcasts, Voice Notes, Contacts, Maps, Clock, Weather, Calculator, Preview, Screenshot, Fonts, Sticky Notes, Widgets and the Markhor Store).</p>
 <p>Usable and heavily proof-tested — hundreds of unit tests plus scripted screenshot and interaction gates you can run yourself — but a first release, not a stable one.</p>
-<h3>Known issues in 0.1</h3>
+<h3>Known issues in 0.1 (still true in 0.1.1, apart from the fixes above)</h3>
 <ul><li>No display-manager greeter of its own. Opt-in styling files ship in <code>/usr/share/markhor/greeter</code> (never auto-applied, not yet tested against a live LightDM/xrdp).</li>
 <li>X11 only. No Wayland session.</li>
 <li>No Secret Service of its own yet; GTK3 built-in choosers, Qt apps and ScreenCast get theme/portal integration, not a fully Markhor-drawn surface.</li>
 <li>Wallpaper Span and per-display wallpapers are deferred; login wallpaper slideshow and entrance animations too.</li>
 <li>Some hardware paths (brightness, Bluetooth, battery, printers, polkit correct-password on every setup) are probe-, fixture- or simulation-proved rather than proved on a wide range of real machines.</li>
 <li>Tested mainly on Debian/Ubuntu. Other setups will find bugs — please report them.</li></ul>
-<p><a href="downloads.html">Download 0.1</a> · <a href="https://github.com/mahtab2003/Markhor/releases">GitHub releases</a> · <a href="blog-markhor-0-1.html">Release post</a></p>
+<p><a href="downloads.html">Download 0.1.1 instead</a> · <a href="https://github.com/mahtab2003/Markhor/releases">GitHub releases</a> · <a href="blog-markhor-0-1.html">Release post</a></p>
 <h2>What comes next</h2>
-<p>Fixes from real use first. There is no published date for 0.1.1 or 0.2, and this page will not invent one.</p></div></main>
+<p>Fixes from real use first. There is no published date for 0.2, and this page will not invent one.</p></div></main>
 <footer class="border-t border-mborder dark:border-dborder">
 <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
 <div><div class="flex items-center gap-2.5 font-bold"><img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">Markhor</div>
