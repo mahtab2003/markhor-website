@@ -69,7 +69,7 @@ def seo_head(slug, title, desc, kind="page", post=None, qa=None):
       "index.html":"Markhor — macOS-inspired Rust desktop for Linux (X11)",
       "downloads.html":"Download Markhor 0.1.1 — .deb for Debian and Ubuntu",
       "preview.html":"Markhor screenshots — desktop, apps, Settings, login",
-      "releases.html":"Markhor releases — 0.1.1, 0.1.2 in development, 0.1",
+      "releases.html":"Markhor releases — 0.1.1, 0.1.3 in development, 0.1",
       "blog.html":"Markhor blog — releases, design rules, honest limits",
       "guides.html":"Markhor guides — install, customise, develop",
       "guide-install.html":"Install Markhor on Debian or Ubuntu — guide",
@@ -313,7 +313,7 @@ home = f"""
 <div class="m-gutter relative mx-auto m-shell pt-16 text-center sm:pt-24" style="padding-bottom:var(--section-gap)">
 <img src="assets/logo/markhor-circle.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto h-28 w-28 drop-shadow-lg dark:hidden sm:h-36 sm:w-36">
 <img src="assets/logo/markhor-circle-white.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto hidden h-28 w-28 drop-shadow-lg dark:block sm:h-36 sm:w-36">
-<p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">0.1.1 released · 0.1.2 in development · 17 December 2026</p>
+<p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">0.1.1 released · 0.1.3 in development · 17 December 2026</p>
 <h1 class="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">A familiar desktop,<br>built from scratch in Rust.</h1>
 <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mtext/80 dark:text-dtext/85">Markhor is a macOS-inspired desktop for Linux (X11) — its own window manager, menu bar, Dock and apps, every visual value yours to change.</p>
 <div class="mt-8 flex flex-wrap justify-center gap-3">
@@ -380,11 +380,11 @@ GALLERY = [
   ("moonlight.png","Moonlight search","Moonlight — search."),
   ("markpad.png","Markpad app grid","Markpad — app grid."),
   ("control-hub.png","Control Hub","Control Hub — honest status tiles."),
-  ("notice-center.png","Notice Center","Notice Center — from the clock.")]),
+  ("notice-center.png","Notice Center, 0.1.3 in development","Notice Center — cards sized by their text (0.1.3).")]),
  ("Apps",[
   ("notes-app.png","Notes app","Notes."),
   ("calendar-app.png","Calendar app","Calendar."),
-  ("weather-app.png","Weather app","Weather."),
+  ("weather-app.png","Weather app, 0.1.3 in development","Weather — real spacing in the stat cards (0.1.3)."),
   ("calculator.png","Calculator app","Calculator."),
   ("store-app.png","Markhor Store","Markhor Store — apt, never root GUI.")]),
  ("Settings and themes",[
@@ -393,6 +393,10 @@ GALLERY = [
   ("theme-editor.png","Theme Editor","Theme Editor — tokens, live."),
   ("about-light.png","Settings About page, light","About, light."),
   ("about-dark.png","Settings About page, dark","About, dark.")]),
+ ("0.1.3 — in development",[
+  ("wallpaper-gallery.png","Wallpaper gallery with six new Markhor logo wallpapers","Six new logo wallpapers, Built-in."),
+  ("settings-widgets.png","Settings Desktop Widgets switches","Desktop Widgets — master and per-card switches."),
+  ("desktop-new-wallpaper.png","Desktop with the Markhor Highlands wallpaper","Markhor Highlands on the desktop.")]),
  ("Login — 0.1.2, in development",[
   ("lock-minimal.png","Minimal lock screen, light, demo user Alex","Minimal, light. Demo user Alex."),
   ("lock-left-minimal.png","Left Minimal lock screen, demo user Alex","Left Minimal — one left edge."),
@@ -405,7 +409,7 @@ page("preview.html","Preview","Real scripted proof screenshots of Markhor — de
  + "".join(f'<h2 class="block-top text-2xl font-bold tracking-tight">{g}</h2><div class="card-grid md:grid-cols-2">'
            + "".join(shot(*s) for s in shots) + "</div>" for g,shots in GALLERY)
  + '<div class="card block-top"><h3>What a screenshot cannot prove</h3>'
- '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">Your hardware. Brightness, Bluetooth, printers and battery are probe- or fixture-proved on many setups, not proved on a wide range of machines. Login shots are 0.1.2 in development; the download is still 0.1.1. See <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div></div>')
+ '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">Your hardware. Brightness, Bluetooth, printers and battery are probe- or fixture-proved on many setups, not proved on a wide range of machines. 0.1.2/0.1.3 shots are in development; the download is still 0.1.1. See <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div></div>')
 
 # ---------- Downloads ----------
 page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu (.deb, amd64), verify the SHA-256, and read the honest requirements.",
@@ -425,7 +429,7 @@ sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 <p>Log out, pick <strong>Markhor</strong> in the session menu. <code>apt</code> pulls dependencies; plain <code>dpkg -i</code> does not. Remove: <code>sudo apt remove markhor</code> — <code>~/.config/markhor</code> stays. Full walk-through: <a href="guide-install.html">install guide</a>.</p>
 <div class="card-grid md:grid-cols-2">
 <div class="card"><h3>Requirements, honestly</h3>{bullets("<strong>X11 only.</strong> No Wayland session.","Debian / Ubuntu, amd64. Other setups will find bugs.","A display manager — no Markhor greeter yet.","Patience. Keep your previous session installed.")}</div>
-<div class="card"><h3>Good to know</h3>{bullets("<strong>Not 0.1:</strong> its dependency bug blocked Ubuntu; fresh installs could show black Dock corners and hidden widgets.","<strong>0.1.2</strong> (login redesign) is on <code>dev</code>, not a download yet.","Pre-rename config is <strong>copied</strong> across automatically; old directories untouched.","Other architectures: <a class='underline' href='guide-development.html'>build from source</a>.")}</div>
+<div class="card"><h3>Good to know</h3>{bullets("<strong>Not 0.1:</strong> its dependency bug blocked Ubuntu; fresh installs could show black Dock corners and hidden widgets.","<strong>0.1.3</strong> (login redesign, widget switches, logo wallpapers) is on <code>dev</code>, not a download yet.","Pre-rename config is <strong>copied</strong> across automatically; old directories untouched.","Other architectures: <a class='underline' href='guide-development.html'>build from source</a>.")}</div>
 </div>
 <h2>Before you install: no warranty, no liability</h2>
 {LEGAL}"""))
@@ -433,9 +437,9 @@ sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 # ---------- Releases / Archives ----------
 page("releases.html","Releases","Markhor releases: 0.1.1 fixes the 0.1 fresh-install bugs; 0.1 was the first tagged release. Versioning continues 0.1, 0.1.1, 0.2.",
  wrap(h1("Releases","Upward from 0.1. No promised dates — a date invented for a web page helps nobody.")+f"""
-{chips("0.1.1 — download","0.1.2 — in development","0.1 — superseded")}
-<h2>0.1.2 — in development</h2>
-<div class="card"><h3>On <code>dev</code> only · 588/588 tests</h3>{ticks("Minimal and Left Minimal login screens redesigned — no box, one column, frosted glass.","Proof screenshots use a demo identity only, enforced by a gate.","No Release or .deb yet. <a class='underline' href='blog-login-redesign.html'>The story</a>.")}</div>
+{chips("0.1.1 — download","0.1.3 — in development","0.1 — superseded")}
+<h2>0.1.3 — in development</h2>
+<div class="card"><h3>On <code>dev</code> only · 601/601 tests · includes 0.1.2</h3>{ticks("Desktop widgets get real switches: Settings → Desktop &amp; Dock, a master switch plus Clock, Calendar, Weather, Reminders and Up Next, applied live.","Six original Markhor logo wallpapers — Onyx, Porcelain, Highlands, Aurora, Topography, Crimson — in Built-in, where shipped wallpapers now correctly live.","Spacing fixed from owner screenshots: Notice Center cards sized by their text, Weather stat cards given real bottom padding (the cause was point sizes read as pixels).","Plus 0.1.2: Minimal login redesign, demo-identity screenshot gate. <a class='underline' href='blog-login-redesign.html'>The story</a>.","No Release or download yet — 0.1.1 below is still the one to install.")}</div>
 <h2>Markhor 0.1.1 — 17 December 2026</h2>
 <p>Same-day fixes for what a fresh install exposed. <strong>Use 0.1.1, not 0.1.</strong></p>
 <div class="card"><h3>Fixed</h3>{ticks("<strong>Packaging:</strong> 0.1 named <code>libgobject-2.0-0</code>, which Ubuntu does not ship — not installable there.","<strong>Black Dock corners</strong> compositor-off, on older Xorg and remote sessions.","<strong>Hidden desktop widgets</strong> and a wrapping About chip.")}</div>
@@ -474,7 +478,7 @@ post("blog-login-redesign.html","Design","The 0.1.2 login redesign: deleting the
  "Minimal had a box, a stranded clock and two thirds of a dead screen. 0.1.2 replaces all three with one column.",
  "lock-minimal.png","Minimal lock screen, demo user Alex", f"""
 <p>The verdict on the old Minimal login screen was short: it sucked, fix it. Looking at the proof screenshots, it was hard to argue. Left Minimal was a heavy dark slab with a hard outline, a clock centred over it but wider than the slab, and contents centred inside a left-hand box — so nothing on screen shared an edge with anything else. A tiny accent logo floated nearby, unrelated. Two thirds of the screen were dead. Minimal proper was worse in a different way: a flat dark gradient, a huge clock stranded at the top, a near-black avatar disc, a one-pixel underline field that nearly vanished, and an empty bottom half. There was a further embarrassment: no true Minimal screenshot had ever been captured by the proofs, so the preset had shipped effectively unseen.</p>
-<p>0.1.2, in development on the <code>dev</code> branch, is the redesign. The download is still 0.1.1; this post is about work you can see in screenshots but not yet install as a release.</p>
+<p>0.1.2, in development on the <code>dev</code> branch (now part of 0.1.3), is the redesign. The download is still 0.1.1; this post is about work you can see in screenshots but not yet install as a release.</p>
 {shot("lock-minimal.png","Minimal lock screen, light, demo user Alex","Minimal, light. No box — one column over a soft scrim. Demo user Alex.")}
 <h2>One column, no box</h2>
 <p>The central decision was subtraction. Both presets are now one intentional column sitting on your own blurred wallpaper, dimmed slightly, with no box at all. What replaces the box is a soft scrim that follows the composition: a page gradient behind a left or right column, a vignette behind a centred one. The old box-opacity setting was not deleted or left dead — it now sets the scrim strength, which is the same job described honestly.</p>
@@ -651,7 +655,7 @@ post("blog-the-names.html","Project","Close but ours: the markhor and the names"
 post("blog-roadmap-contributing.html","Project","Roadmap, without the promises",
  "Fixes from real use first, a greeter when it is ready, and how to help without writing Rust.",
  "mission-deck.png","Mission Deck", f"""
-<p>There is no published date for 0.2, and this post will not invent one. Markhor is one person's hobby project, released for the first time on 17 December 2026, with 0.1.1 the same day and 0.1.2 in development. A roadmap with quarters and commitments would be fiction. What can be stated honestly is the order of work, the known gaps it is aimed at, and the gates anything must pass before it is called done.</p>
+<p>There is no published date for 0.2, and this post will not invent one. Markhor is one person's hobby project, released for the first time on 17 December 2026, with 0.1.1 the same day and 0.1.3 in development. A roadmap with quarters and commitments would be fiction. What can be stated honestly is the order of work, the known gaps it is aimed at, and the gates anything must pass before it is called done.</p>
 <h2>First: fixes from real use</h2>
 <p>0.1.1 existed because a real server caught what seeded proofs missed. Expect more of that, on hardware and distributions Markhor has not met, and expect it to outrank features. The standing release routine now includes a fresh-home proof from the release package, dependency checks on Debian and Ubuntu, an install on the test server, and updating every surface — website, README, manual, release notes — together. The owner's playtest remains the acceptance gate; a release never claims acceptance it has not been given.</p>
 {shot("settings-appearance.png","Settings, Appearance","Settings depth came from playtests, not a roadmap.")}
