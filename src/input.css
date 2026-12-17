@@ -66,6 +66,8 @@ body{font-family:var(--font-sans)}
  --block-gap:32px;
  --section-gap:48px;
  --gutter:var(--space-lg);
+ --shell:72rem;      /* ONE page shell, every page, header and footer too */
+ --prose:48rem;      /* readable line length inside that shell */
 }
 @media (min-width:640px){:root{--section-gap:64px; --gutter:var(--space-xl)}}
 .m-page{margin-inline:auto;padding:var(--section-gap) var(--gutter)}
@@ -90,3 +92,38 @@ body{font-family:var(--font-sans)}
 .card .card-note{margin-top:var(--space-lg)}
 .card.card-flow>*+*{margin-top:var(--space-md)}
 .shot-caption{padding:var(--space-md) var(--card-pad)}
+
+/* One shell: home, donate, guides, FAQ, legal - same left and right edges.
+   Only running text is narrower, for line length; headings, cards, grids,
+   tables and code blocks use the full shell. */
+.m-page,.m-sections,.m-shell{max-width:var(--shell)}
+.m-shell{margin-inline:auto}
+.prose-m>:is(p,ul,ol){max-width:var(--prose)}
+.card.card-flow p{max-width:var(--prose)}
+/* Mobile off-canvas drawer (below lg; desktop keeps the menu bar) */
+.drawer-backdrop{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.42);
+ -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+ opacity:0;pointer-events:none;transition:opacity .25s ease}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(20.5rem,88vw);
+ display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
+ background:rgb(252 252 253/.88);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+ backdrop-filter:blur(24px) saturate(1.6);
+ border-left:1px solid var(--color-mborder);box-shadow:-12px 0 40px rgb(0 0 0/.22);
+ transform:translateX(105%);visibility:hidden;
+ transition:transform .3s cubic-bezier(.32,.72,.24,1),visibility 0s .3s}
+.dark .drawer{background:rgb(44 44 46/.88);border-left-color:var(--color-dborder)}
+.drawer.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.32,.72,.24,1)}
+.drawer-link{display:flex;align-items:center;gap:var(--space-md);padding:10px var(--space-md);
+ border-radius:var(--radius-card);font-weight:550}
+.drawer-link:hover{background:rgb(0 0 0/.05)}
+.dark .drawer-link:hover{background:rgb(255 255 255/.08)}
+.drawer-link[aria-current="page"]{background:rgb(0 113 227/.12);color:#0060c9}
+.dark .drawer-link[aria-current="page"]{background:rgb(10 132 255/.18);color:#4da3ff}
+.drawer-icon{display:inline-flex;flex:none;padding:7px;border-radius:9px;
+ background:rgb(0 113 227/.10);color:var(--color-maccent)}
+.dark .drawer-icon{background:rgb(10 132 255/.16);color:var(--color-daccent)}
+body.drawer-locked{overflow:hidden}
+@media (min-width:1024px){.drawer,.drawer-backdrop{display:none}}
+.card .card-list{display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);list-style:disc;padding-left:1.25rem}
+details.card p{max-width:var(--prose)}
