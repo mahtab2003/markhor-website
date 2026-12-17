@@ -11,7 +11,7 @@ REL011 = GH + "/releases/tag/v0.1.1"  # published 2026-12-17; assets verified by
 DL011 = GH + "/releases/download/v0.1.1"
 DEB_URL = DL011 + "/markhor_0.1.1_amd64.deb"   # 25,029,046 bytes
 SUMS_URL = DL011 + "/SHA256SUMS-0.1.1"          # 90 bytes; contains the SHA below
-MANUAL_URL = "assets/markhor-manual.pdf"  # clean site copy (0.1.2 demo screenshots); v0.1.1 release asset predates it
+MANUAL_URL = "assets/markhor-manual.pdf"  # clean 41-page PDF; same file attached to the v0.1.1 release (replaced 2026-12-17)
 SHA = "92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9"  # markhor_0.1.1_amd64.deb, computed locally 2026-12-17
 SIZE = "25,029,046 bytes (23.9 MiB)"
 
@@ -228,7 +228,7 @@ SHOTS = [
  ("login-settings.png","Login Screen settings, Minimal preset, with live preview","Settings, Login Screen, Minimal preset, with live preview. 0.1.2 (in development)."),
  ("dock-overlay.png","Dock floating over a maximised window","Dock overlay over a maximised app, dark, compositor off."),
 ]
-page("preview.html","Preview","Real scripted proof screenshots of Markhor 0.1 — desktop, Settings, Dock and lock screen, light and dark.",
+page("preview.html","Preview","Real scripted proof screenshots of Markhor 0.1.1 and 0.1.2 in development — desktop, Settings, Dock and lock screen, light and dark.",
  f'<div class="m-page">{h1("Preview","Scripted proof screenshots of the real session, not mock-ups. Click any image for the full size. Compositor-off shots are included on purpose: remote sessions are a first-class path.")}'
  f'<div class="card-grid md:grid-cols-2">{"".join(shot(*s) for s in SHOTS)}</div>'
  '<div class="card block-top"><h3>What these screenshots do and do not prove</h3>'
@@ -244,7 +244,7 @@ page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu 
 <dl class="mt-6 space-y-3 text-sm">
 <div><dt class="font-semibold">Package</dt><dd class="text-msub dark:text-dsub"><code>markhor_0.1.1_amd64.deb</code> — {SIZE}</dd></div>
 <div><dt class="font-semibold">SHA-256</dt><dd class="break-all font-mono text-xs leading-relaxed text-msub dark:text-dsub">{SHA}</dd></div>
-</dl><p class="card-note text-sm text-msub dark:text-dsub">Published as the <a class="underline" href="{REL011}"><strong>v0.1.1 GitHub Release</strong></a>. The package and its checksums are there: <a class="underline" href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a>, <a class="underline" href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a>; the <a class="underline" href="{MANUAL_URL}"><code>markhor-manual.pdf</code></a> (the 41-page 0.1 manual, login screenshots refreshed) is hosted on this site below. The checksum in <code>SHA256SUMS-0.1.1</code> is the one printed above; if the checksum you compute differs from it, do not install the file.</p></div>
+</dl><p class="card-note text-sm text-msub dark:text-dsub">Published as the <a class="underline" href="{REL011}"><strong>v0.1.1 GitHub Release</strong></a>. The package and its checksums are there: <a class="underline" href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a>, <a class="underline" href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a>; the <a class="underline" href="{MANUAL_URL}"><code>markhor-manual.pdf</code></a> (the 41-page 0.1 manual, login screenshots refreshed) is hosted on this site below and attached to the release. The checksum in <code>SHA256SUMS-0.1.1</code> is the one printed above; if the checksum you compute differs from it, do not install the file.</p></div>
 <h2>In development: 0.1.2</h2>
 <p>0.1.2 is on the <code>dev</code> branch, <strong>not a published GitHub Release and not a download here yet</strong> — 0.1.1 above remains the version to install. 0.1.2 redesigns the Minimal and Left Minimal login screens (no box, a soft scrim following one column, frosted-glass password field, quiet mark) and makes proof screenshots use a demo identity only. The login shots on the <a href="preview.html">preview page</a> are from 0.1.2, labelled as such.</p>
 <h2>Why not 0.1?</h2>
@@ -284,7 +284,7 @@ page("releases.html","Releases","Markhor releases: 0.1.1 fixes the 0.1 fresh-ins
 <li><strong>Black Dock corners</strong> on compositor-off surfaces (depth-24, as on older Xorg and in remote sessions). Fixed.</li>
 <li><strong>Hidden desktop widgets:</strong> widgets now sit above the desktop as they should. Fixed.</li>
 <li>A wrapping chip on the Settings About page. Fixed.</li></ul>
-<p>Package: <code>markhor_0.1.1_amd64.deb</code>, {SIZE}, SHA-256 <code>{SHA}</code>. Published as the <a href="{REL011}">v0.1.1 GitHub Release</a>, with <a href="{DEB_URL}">the .deb</a>, <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a>; <a href="{MANUAL_URL}">the manual PDF</a> is hosted on this site. The known issues listed under 0.1 below otherwise still apply, and the 41-page manual is still the 0.1 manual.</p>
+<p>Package: <code>markhor_0.1.1_amd64.deb</code>, {SIZE}, SHA-256 <code>{SHA}</code>. Published as the <a href="{REL011}">v0.1.1 GitHub Release</a>, with <a href="{DEB_URL}">the .deb</a>, <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and <a href="{MANUAL_URL}">the manual PDF</a> (same clean PDF on the release and this site). The known issues listed under 0.1 below otherwise still apply, and the 41-page manual is still the 0.1 manual.</p>
 <p><a href="downloads.html">Download 0.1.1</a> · <a href="{DEB_URL}">markhor_0.1.1_amd64.deb</a> · <a href="{SUMS_URL}">SHA256SUMS-0.1.1</a> · <a href="{REL011}">GitHub Release v0.1.1</a></p>
 <h2>Markhor 0.1 — 17 December 2026</h2>
 <p>The first tagged release, and the first under the Markhor name. A complete, token-driven desktop: framing window manager with its own compositor, menu bar, Dock, Minder, Moonlight, Markpad, Mission Deck, Control Hub, Notice Center, System Settings with real controls only, a customisable PAM login/lock screen, the Markhor Store, and first-party apps ({APPS}).</p>
@@ -315,12 +315,19 @@ page("archives.html","Archives","The 0.0.x development history behind Markhor 0.
 <ul><li><a href="{GH}/blob/dev/STATUS.md">STATUS.md</a> — the version-by-version record, known limits included.</li>
 <li><a href="{GH}/tree/dev/docs/screenshots">docs/screenshots</a> — proof screenshots per version, so you can watch the desktop change.</li>
 <li><a href="{GH}/tree/dev/scripts">scripts/</a> — the screenshot and interaction gates each version had to pass.</li></ul>
-<p>When a future release is superseded, it will be listed here with its real release link and checksum.</p>"""))
+<h2>Superseded releases</h2>
+<p><strong>Markhor 0.1</strong> (17 December 2026) — the first tagged release, superseded the same day by <a href="downloads.html">0.1.1</a>. Its .deb named a dependency Ubuntu does not ship, so it was not installable there, and a fresh install could show black Dock corners and hidden widgets. It was never published as a GitHub Release download, so there is no package or checksum to link honestly; the source tag is <a href="{GH}/tree/v0.1">v0.1</a>. Do not install a 0.1 package if you have one.</p>
+<p>When a future release is superseded, it will be listed here the same way, with its real release link and checksum where one exists.</p>"""))
 
 # ---------- Blog ----------
 page("blog.html","Blog","Notes from Markhor development, by NXTSDEV.",
  f'<div class="m-page">{h1("Blog","Written when there is something real to say.")}'
- f'<div class="card-grid md:grid-cols-2"><a class="card card-media card-link" href="blog-markhor-0-1.html">'
+ f'<div class="card-grid md:grid-cols-2"><a class="card card-media card-link" href="blog-markhor-0-1-1.html">'
+ f'<img src="assets/screenshots/lock-minimal.png" alt="Markhor Minimal lock screen, demo user Alex" class="w-full">'
+ f'<div class="card-body"><p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Release</p>'
+ f'<h2 class="card-heading text-2xl font-bold tracking-tight">0.1.1 is the download; 0.1.2 is in development</h2>'
+ f'<p class="card-text text-msub dark:text-dsub">A real server caught what the proofs missed, the fix shipped the same day, and the Minimal login screen got redesigned properly.</p></div></a>'
+ f'<a class="card card-media card-link" href="blog-markhor-0-1.html">'
  f'<img src="assets/screenshots/desktop-light.png" alt="Markhor 0.1 desktop in light mode" class="w-full">'
  f'<div class="card-body"><p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Release</p>'
  f'<h2 class="card-heading text-2xl font-bold tracking-tight">Markhor 0.1</h2>'
@@ -344,6 +351,16 @@ page("blog-markhor-0-1.html","Markhor 0.1","Markhor 0.1 is out: a macOS-inspired
 <p>No greeter of its own, X11 only, no Secret Service yet, wallpaper Span deferred, and some hardware paths proved by probe or fixture rather than on many real machines. The full list is on the <a href="releases.html">releases page</a>. If you need a desktop that never surprises you, use a mature one and try Markhor in a VM or a second session first.</p>
 <h2>Try it</h2>
 <p><strong>Update, same day:</strong> 0.1.1 fixes a packaging bug that made the 0.1 .deb not installable on Ubuntu, plus black Dock corners and hidden widgets on a fresh install — use 0.1.1. It is published as the <a href="{REL011}">v0.1.1 GitHub Release</a> — <a href="{DEB_URL}">the .deb</a>, <a href="{SUMS_URL}">SHA256SUMS-0.1.1</a> and <a href="{MANUAL_URL}">the manual PDF</a>. <a href="downloads.html">Download 0.1.1</a>, verify the checksum, and keep your previous session installed. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution.</p>"""))
+
+page("blog-markhor-0-1-1.html","0.1.1 is the download; 0.1.2 is in development","Markhor 0.1.1 fixes the fresh-install bugs a real server caught in 0.1; 0.1.2 redesigns the Minimal login screens and is in development on dev.",
+ wrap('<p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Mahtab, NXTSDEV</p><div class="mt-2">'+h1("0.1.1 is the download; 0.1.2 is in development")+"</div>"+f"""
+<p>0.1 went out, and then it was installed on a real Ubuntu server — which is where the bugs were. The .deb named a dependency (<code>libgobject-2.0-0</code>) that Ubuntu does not ship under that name, so it was not installable there at all. On older Xorg with the compositor off, the Dock showed black corners. Desktop widgets stayed hidden. Hundreds of tests and screenshot gates had passed; a fresh install on a machine that was not the build machine found all three in an afternoon.</p>
+<h2>0.1.1 — use this one</h2>
+<p><a href="{REL011}">Markhor 0.1.1</a> fixes those, and it is the published download: <a href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a> ({SIZE}), <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and <a href="{MANUAL_URL}">the manual PDF</a>. SHA-256 <code>{SHA}</code>. If you have a 0.1 package, do not install it — the <a href="archives.html">archives page</a> says why in plain words.</p>
+<p>The lesson is now a rule, not a memory: every release gets a fresh-install check on Debian and Ubuntu and an install on the test server before it is called done, and the website, README, manual and release notes are updated together or the release is not finished.</p>
+<h2>0.1.2 — in development, not a download yet</h2>
+<p>On <code>dev</code>: the Minimal and Left Minimal login screens redesigned — no heavy dark slab, one intentional column over a soft scrim, the clock travelling with the column, a frosted-glass password field with one accent hairline, and new real settings for column alignment, frosted glass and the quiet mark. The <a href="preview.html">preview page</a> login shots are from 0.1.2 and labelled as such, with the demo user Alex: proof screenshots now use a demo identity only, enforced by a gate.</p>
+<p>Still true, and still on the front page: a hobby project, AI-assisted coding under human direction, errors expected, no warranty and no liability. <a href="downloads.html">Download 0.1.1</a>, verify the checksum, keep your previous session installed, and please report what breaks.</p>"""))
 
 # ---------- Guides ----------
 guides = [("file-text","The complete manual (PDF)","Getting started, instruction, operating, reference, and service and repair — one 41-page A4 PDF, no-liability notice included.","assets/markhor-manual.pdf"),
