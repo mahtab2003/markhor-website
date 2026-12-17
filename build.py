@@ -11,7 +11,7 @@ SHA = "92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9"  # mark
 SIZE = "25,029,046 bytes (23.9 MiB)"
 
 MANUAL = "assets/markhor-manual.pdf"  # 43 pages, 2.2 MB, Markhor 0.1
-LEGAL = '<div class="not-prose mt-6 rounded-widget border border-mborder bg-msurface p-6 text-sm leading-relaxed shadow-card dark:border-dborder dark:bg-dsurface"><p class="font-bold">No warranty. No liability.</p><p class="mt-3"><strong>Markhor is a hobby project</strong>, developed with AI-assisted coding under human\ndirection by Mahtab Hassan (NXTSDEV). <strong>Errors and issues are expected.</strong> It is a first\nrelease, not a stable or commercially supported product, and no support, maintenance or fitness for\nany particular purpose is promised.</p>\n<p class="mt-3">Markhor, this manual and the Markhor website are provided <strong>“AS IS”, without warranty of any\nkind, express or implied</strong> — including, but not limited to, any implied warranties of\nmerchantability, fitness for a particular purpose, title or non-infringement. The entire risk as to\nthe quality and performance of the software is with you.</p>\n<p class="mt-3"><strong>NXTSDEV, Mahtab Hassan and the contributors retain no liability whatsoever for damages of\nany sort arising from the use, installation, inability to use, or misuse of Markhor</strong> — including\ndata loss or corruption, system or hardware damage, loss of profits or any other financial loss,\nbusiness interruption, loss of goodwill, and any indirect, incidental, special, exemplary or\nconsequential damages — <strong>even if advised of the possibility of such damages</strong>. If the\nsoftware proves defective, you assume the entire cost of any servicing, repair or correction.</p>\n<p class="mt-3"><strong>Use it entirely at your own risk. Back up your data before installing</strong>, keep your\nexisting desktop session installed, and try Markhor in a virtual machine or a second session first if\nthe machine matters to you.</p>\n<p class="mt-3">This notice is aligned with <strong>sections 15 (Disclaimer of Warranty) and 16 (Limitation of\nLiability) of the GNU General Public License, version 3</strong>, under which Markhor is licensed\n(GPL-3.0-or-later). The full licence text is in the repository. Where applicable law does not allow a\nlimitation of liability in full, liability is limited to the greatest extent that law permits.</p></div>'
+LEGAL = '<div class="card card-flow block-top text-sm leading-relaxed"><p class="font-bold">No warranty. No liability.</p><p class="mt-3"><strong>Markhor is a hobby project</strong>, developed with AI-assisted coding under human\ndirection by Mahtab Hassan (NXTSDEV). <strong>Errors and issues are expected.</strong> It is a first\nrelease, not a stable or commercially supported product, and no support, maintenance or fitness for\nany particular purpose is promised.</p>\n<p class="mt-3">Markhor, this manual and the Markhor website are provided <strong>“AS IS”, without warranty of any\nkind, express or implied</strong> — including, but not limited to, any implied warranties of\nmerchantability, fitness for a particular purpose, title or non-infringement. The entire risk as to\nthe quality and performance of the software is with you.</p>\n<p class="mt-3"><strong>NXTSDEV, Mahtab Hassan and the contributors retain no liability whatsoever for damages of\nany sort arising from the use, installation, inability to use, or misuse of Markhor</strong> — including\ndata loss or corruption, system or hardware damage, loss of profits or any other financial loss,\nbusiness interruption, loss of goodwill, and any indirect, incidental, special, exemplary or\nconsequential damages — <strong>even if advised of the possibility of such damages</strong>. If the\nsoftware proves defective, you assume the entire cost of any servicing, repair or correction.</p>\n<p class="mt-3"><strong>Use it entirely at your own risk. Back up your data before installing</strong>, keep your\nexisting desktop session installed, and try Markhor in a virtual machine or a second session first if\nthe machine matters to you.</p>\n<p class="mt-3">This notice is aligned with <strong>sections 15 (Disclaimer of Warranty) and 16 (Limitation of\nLiability) of the GNU General Public License, version 3</strong>, under which Markhor is licensed\n(GPL-3.0-or-later). The full licence text is in the repository. Where applicable law does not allow a\nlimitation of liability in full, liability is limited to the greatest extent that law permits.</p></div>'
 MANUAL_BLURB = """<h2>The complete manual (PDF)</h2>
 <p>One document, five books: <strong>Getting Started Guide, Instruction Manual and Guide, Operating Instructions, Reference Manual</strong> (every configuration file, all 220 metric tokens, <code>markhorctl</code>) and <strong>Service and Repair Manual</strong> — plus the licence and the no-liability terms. 43 pages, A4, for Markhor 0.1.</p>
 <p><a href="assets/markhor-manual.pdf"><strong>Download markhor-manual.pdf</strong></a> (2.2 MB). Read the notice on page 3 before installing.</p>"""
@@ -52,7 +52,7 @@ def page(slug, title, desc, body):
 <body class="bg-mbg text-mtext antialiased dark:bg-dbg dark:text-dtext">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-msurface focus:p-3 dark:focus:bg-dsurface">Skip to content</a>
 <header class="glass sticky top-0 z-40 border-b border-mborder/70 dark:border-dborder/70">
-<div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
+<div class="m-gutter mx-auto flex h-14 max-w-6xl items-center gap-2">
 <a href="index.html" class="flex shrink-0 items-center gap-2.5 font-bold tracking-tight">
 <img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">
 <span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1.1</span></a>
@@ -66,11 +66,11 @@ def page(slug, title, desc, body):
 </header>
 <main id="main">{body}</main>
 <footer class="border-t border-mborder dark:border-dborder">
-<div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
+<div class="m-page grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-5">
 <div><div class="flex items-center gap-2.5 font-bold"><img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">Markhor</div>
 <p class="mt-3 text-sm leading-relaxed text-msub dark:text-dsub">A macOS-inspired desktop environment for Linux (X11), written in Rust. By NXTSDEV.</p></div>
 {foot}</div>
-<div class="mx-auto max-w-6xl space-y-2 border-t border-mborder px-4 py-6 text-xs leading-relaxed text-msub dark:border-dborder dark:text-dsub sm:px-6">
+<div class="m-gutter mx-auto max-w-6xl space-y-2 border-t border-mborder py-6 text-xs leading-relaxed text-msub dark:border-dborder dark:text-dsub">
 <p>Markhor is free software under the GPL-3.0-or-later. This website is GPL-3.0. UI icons: Lucide (ISC). See <a class="underline" href="licence.html">licence and credits</a>.</p>
 <p><strong>No warranty, no liability.</strong> Markhor is a hobby project, provided “AS IS” without warranty of any kind. NXTSDEV, Mahtab Hassan and the contributors retain no liability for any damages of any sort — including data loss, system or hardware damage and financial loss — even if advised of the possibility. Use it entirely at your own risk and back up your data first. <a class="underline" href="licence.html">Full notice</a> · <a class="underline" href="assets/markhor-manual.pdf">Manual (PDF)</a></p>
 <p>Markhor is an independent open-source project by NXTSDEV. It is not affiliated with, endorsed by, or sponsored by Apple Inc. macOS is a trademark of Apple Inc., mentioned only to describe what inspired the design. Markhor contains no Apple code, artwork, fonts or assets.</p>
@@ -84,7 +84,7 @@ m.onclick=function(){{var o=n.classList.toggle('hidden');m.setAttribute('aria-ex
 """
     (R/slug).write_text(html); print(slug)
 
-def wrap(c, cls="max-w-3xl"): return f'<div class="prose-m mx-auto {cls} px-4 py-12 sm:px-6 sm:py-16">{c}</div>'
+def wrap(c, cls="max-w-3xl"): return f'<div class="prose-m m-page {cls}">{c}</div>'
 def h1(t, sub=""):
     return f'<h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{t}</h1>' + (f'<p class="mt-4 text-lg leading-relaxed text-msub dark:text-dsub">{sub}</p>' if sub else "")
 def shot(src, alt, cap=""):
@@ -92,11 +92,11 @@ def shot(src, alt, cap=""):
       f'<div class="flex items-center gap-2 border-b border-mborder px-3.5 py-2.5 dark:border-dborder" aria-hidden="true">'
       f'<span class="h-3 w-3 rounded-full bg-close"></span><span class="h-3 w-3 rounded-full bg-min"></span><span class="h-3 w-3 rounded-full bg-max"></span></div>'
       f'<a href="assets/screenshots/{src}"><img src="assets/screenshots/{src}" alt="{alt}" loading="lazy" class="w-full"></a>'
-      + (f'<figcaption class="px-4 py-3 text-sm text-msub dark:text-dsub">{cap}</figcaption>' if cap else "") + "</figure>")
+      + (f'<figcaption class="shot-caption text-sm text-msub dark:text-dsub">{cap}</figcaption>' if cap else "") + "</figure>")
 def card(ic, t, d, href=""):
-    inner = f'<div class="mb-3 inline-flex rounded-xl2 bg-maccent/10 p-2.5 text-maccent dark:bg-daccent/15 dark:text-daccent">{icon(ic,"h-6 w-6")}</div><h3 class="font-semibold">{t}</h3><p class="mt-1.5 text-sm leading-relaxed text-msub dark:text-dsub">{d}</p>'
-    cls = "block rounded-widget border border-mborder bg-msurface p-5 shadow-card dark:border-dborder dark:bg-dsurface"
-    return f'<a class="{cls} transition hover:-translate-y-0.5" href="{href}">{inner}</a>' if href else f'<div class="{cls}">{inner}</div>'
+    inner = f'<div class="mb-3 inline-flex rounded-xl2 bg-maccent/10 p-2.5 text-maccent dark:bg-daccent/15 dark:text-daccent">{icon(ic,"h-6 w-6")}</div><h3>{t}</h3><p class="card-text text-sm text-msub dark:text-dsub">{d}</p>'
+    cls = "card"
+    return f'<a class="{cls} card-link" href="{href}">{inner}</a>' if href else f'<div class="{cls}">{inner}</div>'
 BTN = "inline-flex items-center gap-2 rounded-full bg-maccent px-6 py-3 font-semibold text-white shadow-card transition hover:brightness-110 dark:bg-daccent"
 BTN2 = "glass inline-flex items-center gap-2 rounded-full border border-mborder px-6 py-3 font-semibold shadow-card dark:border-dborder"
 
@@ -119,7 +119,7 @@ home = f"""
 <img src="assets/aurora-light.png" alt="" class="absolute inset-0 h-full w-full object-cover dark:hidden">
 <img src="assets/aurora-dark.png" alt="" class="absolute inset-0 hidden h-full w-full object-cover dark:block">
 <div class="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-mbg dark:from-black/20 dark:to-dbg"></div>
-<div class="relative mx-auto max-w-6xl px-4 pb-14 pt-16 text-center sm:px-6 sm:pt-24">
+<div class="m-gutter relative mx-auto max-w-6xl pt-16 text-center sm:pt-24" style="padding-bottom:var(--section-gap)">
 <img src="assets/logo/markhor-circle.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto h-28 w-28 drop-shadow-lg dark:hidden sm:h-36 sm:w-36">
 <img src="assets/logo/markhor-circle-white.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto hidden h-28 w-28 drop-shadow-lg dark:block sm:h-36 sm:w-36">
 <p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">Markhor 0.1.1 · fresh-install fixes · 17 December 2026</p>
@@ -130,24 +130,25 @@ home = f"""
 <p class="mt-4 text-sm text-mtext/75 dark:text-dtext/80">Free software, GPL-3.0-or-later · Debian / Ubuntu .deb · X11 · a hobby project, so expect rough edges</p>
 <div class="mx-auto mt-12 max-w-4xl text-left">{shot("desktop-light.png","Markhor 0.1 desktop in light mode: menu bar, aurora wallpaper, clock and calendar widgets, floating Dock")}</div>
 </div></section>
-<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+<div class="m-sections max-w-6xl">
+<section>
 <h2 class="text-3xl font-bold tracking-tight">Its own names, its own code</h2>
 <p class="mt-3 max-w-2xl leading-relaxed text-msub dark:text-dsub">Close enough to feel familiar, ours enough to be honest. No Apple code, artwork, fonts or assets — Markhor is named for the spiral-horned wild goat of the Hindu Kush, the national animal of Pakistan.</p>
-<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{''.join(card(*f) for f in FEATURES)}</div>
+<div class="card-grid sm:grid-cols-2 lg:grid-cols-3">{''.join(card(*f) for f in FEATURES)}</div>
 </section>
-<section class="mx-auto max-w-6xl px-4 pb-14 sm:px-6"><div class="grid items-center gap-8 lg:grid-cols-2">
+<section><div class="split-grid lg:grid-cols-2">
 <div><h2 class="text-3xl font-bold tracking-tight">A Dock that floats over your work</h2>
 <p class="mt-3 leading-relaxed text-msub dark:text-dsub">Pinned and running apps, magnification, drag to resize, auto-hide, Trash — and by default a floating overlay, so a maximised app uses the whole screen instead of stopping above a reserved band. Reserved space is one toggle away if you prefer it.</p>
 <p class="mt-3 leading-relaxed text-msub dark:text-dsub">First-party apps included: {APPS}.</p>
 <a class="mt-5 inline-flex items-center gap-1 font-semibold text-maccent dark:text-daccent" href="guide-customisation.html">Make it yours {icon('chevron-right','h-4 w-4')}</a></div>
 {shot("dock-overlay.png","Markhor Dock floating over a maximised window in dark mode, compositor off","Real proof screenshot, dark, compositor off — the remote-session path.")}
 </div></section>
-<section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-<div class="rounded-widget border border-mborder bg-msurface p-6 shadow-card dark:border-dborder dark:bg-dsurface sm:p-10">
+<section>
+<div class="card">
 <h2 class="text-2xl font-bold tracking-tight">Read this before you install</h2>
-<p class="mt-3 max-w-3xl leading-relaxed text-msub dark:text-dsub">This project was started as a <strong class="text-mtext dark:text-dtext">hobby</strong>, so errors and issues are expected. It is built with <strong class="text-mtext dark:text-dtext">AI-assisted coding, human-directed by Mahtab (NXTSDEV)</strong> — the design decisions, testing and final say are human; a lot of the code is written with AI assistance, then built, tested and proof-gated. 0.1 was the first tagged release and 0.1.1 is a same-day fix release, not a stable one. Keep your previous session installed, or try it in a VM first.</p>
+<p class="card-lead max-w-3xl text-msub dark:text-dsub">This project was started as a <strong class="text-mtext dark:text-dtext">hobby</strong>, so errors and issues are expected. It is built with <strong class="text-mtext dark:text-dtext">AI-assisted coding, human-directed by Mahtab (NXTSDEV)</strong> — the design decisions, testing and final say are human; a lot of the code is written with AI assistance, then built, tested and proof-gated. 0.1 was the first tagged release and 0.1.1 is a same-day fix release, not a stable one. Keep your previous session installed, or try it in a VM first.</p>
 <div class="mt-6 flex flex-wrap gap-3"><a class="{BTN}" href="guide-install.html">Install guide</a><a class="{BTN2}" href="faq.html">Honest FAQ</a></div>
-</div></section>"""
+</div></section></div>"""
 page("index.html","Markhor desktop","Markhor 0.1.1 — a macOS-inspired desktop environment for Linux (X11), written in Rust. Free software, GPL-3.0-or-later, by NXTSDEV.",home)
 
 # ---------- Preview ----------
@@ -164,20 +165,20 @@ SHOTS = [
  ("dock-overlay.png","Dock floating over a maximised window","Dock overlay over a maximised app, dark, compositor off."),
 ]
 page("preview.html","Preview","Real scripted proof screenshots of Markhor 0.1 — desktop, Settings, Dock and lock screen, light and dark.",
- f'<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">{h1("Preview","Scripted proof screenshots of the real session, not mock-ups. Click any image for the full size. Compositor-off shots are included on purpose: remote sessions are a first-class path.")}'
- f'<div class="mt-10 grid gap-6 md:grid-cols-2">{"".join(shot(*s) for s in SHOTS)}</div></div>')
+ f'<div class="m-page max-w-6xl">{h1("Preview","Scripted proof screenshots of the real session, not mock-ups. Click any image for the full size. Compositor-off shots are included on purpose: remote sessions are a first-class path.")}'
+ f'<div class="card-grid md:grid-cols-2">{"".join(shot(*s) for s in SHOTS)}</div></div>')
 
 # ---------- Downloads ----------
 page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu (.deb, amd64), verify the SHA-256, and read the honest requirements.",
  wrap(h1("Downloads","Markhor 0.1.1, 17 December 2026 — fresh-install fixes for the first tagged release. Use this version, not 0.1.")+f"""
-<div class="not-prose mt-8 rounded-widget border border-mborder bg-msurface p-6 shadow-card dark:border-dborder dark:bg-dsurface">
+<div class="card block-top">
 <div class="flex flex-wrap items-center gap-4"><img src="assets/logo/markhor-circle.svg" alt="" class="h-14 w-14 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-14 w-14 dark:block">
 <div class="min-w-0"><p class="text-xl font-bold">Markhor 0.1.1</p><p class="text-sm text-msub dark:text-dsub">Debian / Ubuntu · amd64 · X11 session</p></div>
 <a class="{BTN} w-full justify-center sm:ml-auto sm:w-auto" href="{REL}">Check GitHub Releases</a></div>
 <dl class="mt-6 space-y-3 text-sm">
 <div><dt class="font-semibold">Package</dt><dd class="text-msub dark:text-dsub"><code>markhor_0.1.1_amd64.deb</code> — {SIZE}</dd></div>
 <div><dt class="font-semibold">SHA-256</dt><dd class="break-all font-mono text-xs leading-relaxed text-msub dark:text-dsub">{SHA}</dd></div>
-</dl><p class="mt-4 text-sm text-msub dark:text-dsub"><strong>Asset upload still pending:</strong> the <code>v0.1.1</code> tag is public on GitHub, but when this page was updated on 17 December 2026 no GitHub Release with the .deb attached had been published yet, so there is no direct package link to give you here. Check the releases page above; when the asset appears, the checksum printed here is the one it must match. If the checksum you compute differs from the one above, do not install it. Until then, you can build from source from the public <code>v0.1.1</code> tag.</p></div>
+</dl><p class="card-note text-sm text-msub dark:text-dsub"><strong>Asset upload still pending:</strong> the <code>v0.1.1</code> tag is public on GitHub, but when this page was updated on 17 December 2026 no GitHub Release with the .deb attached had been published yet, so there is no direct package link to give you here. Check the releases page above; when the asset appears, the checksum printed here is the one it must match. If the checksum you compute differs from the one above, do not install it. Until then, you can build from source from the public <code>v0.1.1</code> tag.</p></div>
 <h2>Why not 0.1?</h2>
 <p>Plainly: the 0.1 .deb had a dependency (<code>Depends</code>) bug that made it not installable on Ubuntu, and on a fresh install the Dock could show black corners and the desktop widgets could stay hidden. 0.1.1 fixes those fresh-install problems (and a wrapping chip on the Settings About page). If you have a 0.1 package, do not install it — use 0.1.1.</p>
 <h2>Install</h2>
@@ -235,12 +236,12 @@ page("archives.html","Archives","The 0.0.x development history behind Markhor 0.
 
 # ---------- Blog ----------
 page("blog.html","Blog","Notes from Markhor development, by NXTSDEV.",
- f'<div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">{h1("Blog","Written when there is something real to say.")}'
- f'<div class="mt-10"><a class="block overflow-hidden rounded-widget border border-mborder bg-msurface shadow-card transition hover:-translate-y-0.5 dark:border-dborder dark:bg-dsurface" href="blog-markhor-0-1.html">'
+ f'<div class="m-page max-w-3xl">{h1("Blog","Written when there is something real to say.")}'
+ f'<div class="card-grid"><a class="card card-media card-link" href="blog-markhor-0-1.html">'
  f'<img src="assets/screenshots/desktop-light.png" alt="Markhor 0.1 desktop in light mode" class="w-full">'
- f'<div class="p-6"><p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Release</p>'
- f'<h2 class="mt-1 text-2xl font-bold tracking-tight">Markhor 0.1</h2>'
- f'<p class="mt-2 leading-relaxed text-msub dark:text-dsub">The first tagged release of a hobby desktop: what it is, how it was made, what is still broken, and why that is stated on the front page.</p></div></a></div></div>')
+ f'<div class="card-body"><p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Release</p>'
+ f'<h2 class="card-heading text-2xl font-bold tracking-tight">Markhor 0.1</h2>'
+ f'<p class="card-text text-msub dark:text-dsub">The first tagged release of a hobby desktop: what it is, how it was made, what is still broken, and why that is stated on the front page.</p></div></a></div></div>')
 
 page("blog-markhor-0-1.html","Markhor 0.1","Markhor 0.1 is out: a macOS-inspired Rust desktop for Linux (X11), a hobby project built with AI-assisted coding, human-directed.",
  wrap('<p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Mahtab, NXTSDEV</p><div class="mt-2">'+h1("Markhor 0.1")+"</div>"+f"""
@@ -267,8 +268,8 @@ guides = [("file-text","The complete manual (PDF)","Getting started, instruction
  ("cpu","Development","Build from source, crate layout, IPC, plugins, and the proof gates.","guide-development.html"),
  ("users","Contributing","Issues, pull requests to dev, and the house rules that exist because breaking them shipped bugs.","contributing.html")]
 page("guides.html","Guides","Install, customise, build and contribute to Markhor.",
- f'<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">{h1("Guides","Short versions here; the full guides live in the repository and are linked from each page.")}'
- f'<div class="mt-10 grid gap-4 sm:grid-cols-2">{"".join(card(*g) for g in guides)}</div></div>')
+ f'<div class="m-page max-w-6xl">{h1("Guides","Short versions here; the full guides live in the repository and are linked from each page.")}'
+ f'<div class="card-grid sm:grid-cols-2">{"".join(card(*g) for g in guides)}</div></div>')
 
 page("guide-install.html","Install guide","Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.",
  wrap(h1("Install Markhor")+f"""
@@ -377,7 +378,7 @@ page("donate.html","Donate","Markhor donation links are not set up yet. Here is 
  wrap(h1("Donate","Honest answer first: there is nowhere to send money yet.")+f"""
 <p>Donation links for Markhor have not been set up. Rather than invent a button, an account, or a payment link that goes somewhere unverified, this page says so. When Mahtab sets up official links, they will appear here and in the repository — and only there. If you see a Markhor donation link anywhere else, it is not ours.</p>
 <h2>What helps more than money right now</h2>
-<div class="not-prose mt-6 grid gap-4 sm:grid-cols-3">
+<div class="card-grid sm:grid-cols-3">
 {card("sparkles","Star it","A star on GitHub is how other people find a small project.",GH)}
 {card("monitor","Test it","Real hardware and other distros are exactly what 0.1.1 has not seen enough of.","guide-install.html")}
 {card("users","Fix something","Issues, themes, docs and code, all to the dev branch.","contributing.html")}
@@ -399,8 +400,8 @@ QA = [
  ("How much does it cost?","Nothing. GPL-3.0-or-later, no paid edition. Donation links are not set up yet."),
 ]
 page("faq.html","FAQ","Is Markhor stable, does it do Wayland, is there an OS, was it AI-assisted — answered honestly.",
- f'<div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">{h1("Questions","Short answers, including the ones that are no.")}<div class="mt-10 space-y-3">'
- + "".join(f'<details class="rounded-widget border border-mborder bg-msurface p-5 shadow-card dark:border-dborder dark:bg-dsurface"><summary class="cursor-pointer font-semibold">{q}</summary><p class="mt-3 leading-relaxed text-msub dark:text-dsub">{a}</p></details>' for q,a in QA)
+ f'<div class="m-page max-w-3xl">{h1("Questions","Short answers, including the ones that are no.")}<div class="card-grid">'
+ + "".join(f'<details class="card"><summary class="cursor-pointer font-semibold">{q}</summary><p class="card-lead text-msub dark:text-dsub">{a}</p></details>' for q,a in QA)
  + "</div></div>")
 
 page("licence.html","Licence and credits","Markhor is GPL-3.0-or-later. WhiteSur, MacTahoe, Lucide, Feather, Bootstrap Icons and Inter credits.",
@@ -435,7 +436,7 @@ page("about.html","About NXTSDEV","Markhor is made by Mahtab, NXTSDEV — a hobb
 <p>No user counts, download figures or testimonials are claimed here, because there are none to claim yet. 0.1 is where it starts.</p>"""))
 
 page("404.html","Page not found","That page is not here.",
- f'<div class="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6"><img src="assets/logo/markhor-circle.svg" alt="" class="mx-auto h-24 w-24 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="mx-auto hidden h-24 w-24 dark:block">'
+ f'<div class="m-page max-w-3xl text-center"><img src="assets/logo/markhor-circle.svg" alt="" class="mx-auto h-24 w-24 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="mx-auto hidden h-24 w-24 dark:block">'
  f'<h1 class="mt-6 text-4xl font-bold tracking-tight">This Place is empty.</h1><p class="mt-3 text-msub dark:text-dsub">That page does not exist — or does not exist yet.</p>'
  f'<div class="mt-8 flex flex-wrap justify-center gap-3"><a class="{BTN}" href="index.html">Home</a><a class="{BTN2}" href="downloads.html">Downloads</a></div></div>')
 print("built")
