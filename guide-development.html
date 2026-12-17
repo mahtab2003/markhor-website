@@ -2,13 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Development guide — Markhor</title>
+<title>Build Markhor from source — Rust development guide</title>
 <meta name="description" content="Build Markhor from source: Rust workspace layout, IPC, plugins, packaging and proof gates.">
+<link rel="canonical" href="https://markhor.nxtsdev.com/guide-development.html">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="Mahtab Hassan (NXTSDEV)">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Markhor">
-<meta property="og:title" content="Development guide — Markhor"><meta property="og:description" content="Build Markhor from source: Rust workspace layout, IPC, plugins, packaging and proof gates.">
-<meta property="og:image" content="assets/logo/markhor-circle-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_GB"><meta property="og:url" content="https://markhor.nxtsdev.com/guide-development.html">
+<meta property="og:title" content="Build Markhor from source — Rust development guide"><meta property="og:description" content="Build Markhor from source: Rust workspace layout, IPC, plugins, packaging and proof gates.">
+<meta property="og:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Markhor desktop in light mode, with menu bar and widgets">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build Markhor from source — Rust development guide"><meta name="twitter:description" content="Build Markhor from source: Rust workspace layout, IPC, plugins, packaging and proof gates.">
+<meta name="twitter:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta name="twitter:image:alt" content="The Markhor desktop in light mode">
 <link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://markhor.nxtsdev.com/#nxtsdev","name":"NXTSDEV","url":"https://markhor.nxtsdev.com/about.html","logo":{"@type":"ImageObject","url":"https://markhor.nxtsdev.com/assets/logo/markhor-circle-512.png"},"sameAs":["https://github.com/mahtab2003/Markhor"]},{"@type":"WebSite","@id":"https://markhor.nxtsdev.com/#website","url":"https://markhor.nxtsdev.com/","name":"Markhor","description":"Markhor, a macOS-inspired desktop environment for Linux (X11), written in Rust, by NXTSDEV.","inLanguage":"en","publisher":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markhor.nxtsdev.com/"},{"@type":"ListItem","position":2,"name":"Development guide","item":"https://markhor.nxtsdev.com/guide-development.html"}]},{"@type":"WebPage","@id":"https://markhor.nxtsdev.com/guide-development.html","url":"https://markhor.nxtsdev.com/guide-development.html","name":"Build Markhor from source — Rust development guide","description":"Build Markhor from source: Rust workspace layout, IPC, plugins, packaging and proof gates.","inLanguage":"en","isPartOf":{"@id":"https://markhor.nxtsdev.com/#website"},"primaryImageOfPage":"https://markhor.nxtsdev.com/assets/og-image.png"},{"@type":"SoftwareSourceCode","name":"Markhor source code","codeRepository":"https://github.com/mahtab2003/Markhor","programmingLanguage":"Rust","runtimePlatform":"Linux (X11)","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"Mahtab Hassan","worksFor":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"}},"targetProduct":{"@id":"https://markhor.nxtsdev.com/#markhor"}}]}</script>
 <link rel="stylesheet" href="assets/site.css">
 <script>try{var t=localStorage.getItem('markhor-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
@@ -381,6 +394,7 @@ cargo build --release   # CARGO_BUILD_JOBS=2 on small machines
 cargo test
 sh scripts/package.sh   # builds markhor_&lt;version&gt;_&lt;arch&gt;.deb</code></pre>
 <p><code>cargo test</code> does not rebuild binary targets — run an explicit <code>cargo build</code> before executing a binary after a test-only run. That one has bitten us.</p>
+<div class="card"><h3>The loop</h3><p class="card-lead text-sm text-msub dark:text-dsub">Token, proof, screenshot, honest limit written down. Branch <code>dev</code> only; a green exit code with an ugly screenshot is not done.</p></div>
 <h2>Layout</h2>
 <table><tr><th>Crate</th><th>Role</th></tr>
 <tr><td>markhor-core</td><td>Paths, TOML config, hardware probes, .desktop scanning</td></tr>

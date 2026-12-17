@@ -2,13 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install guide — Markhor</title>
+<title>Install Markhor on Debian or Ubuntu — guide</title>
 <meta name="description" content="Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.">
+<link rel="canonical" href="https://markhor.nxtsdev.com/guide-install.html">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="Mahtab Hassan (NXTSDEV)">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Markhor">
-<meta property="og:title" content="Install guide — Markhor"><meta property="og:description" content="Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.">
-<meta property="og:image" content="assets/logo/markhor-circle-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_GB"><meta property="og:url" content="https://markhor.nxtsdev.com/guide-install.html">
+<meta property="og:title" content="Install Markhor on Debian or Ubuntu — guide"><meta property="og:description" content="Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.">
+<meta property="og:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Markhor desktop in light mode, with menu bar and widgets">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install Markhor on Debian or Ubuntu — guide"><meta name="twitter:description" content="Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.">
+<meta name="twitter:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta name="twitter:image:alt" content="The Markhor desktop in light mode">
 <link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://markhor.nxtsdev.com/#nxtsdev","name":"NXTSDEV","url":"https://markhor.nxtsdev.com/about.html","logo":{"@type":"ImageObject","url":"https://markhor.nxtsdev.com/assets/logo/markhor-circle-512.png"},"sameAs":["https://github.com/mahtab2003/Markhor"]},{"@type":"WebSite","@id":"https://markhor.nxtsdev.com/#website","url":"https://markhor.nxtsdev.com/","name":"Markhor","description":"Markhor, a macOS-inspired desktop environment for Linux (X11), written in Rust, by NXTSDEV.","inLanguage":"en","publisher":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markhor.nxtsdev.com/"},{"@type":"ListItem","position":2,"name":"Install guide","item":"https://markhor.nxtsdev.com/guide-install.html"}]},{"@type":"WebPage","@id":"https://markhor.nxtsdev.com/guide-install.html","url":"https://markhor.nxtsdev.com/guide-install.html","name":"Install Markhor on Debian or Ubuntu — guide","description":"Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.","inLanguage":"en","isPartOf":{"@id":"https://markhor.nxtsdev.com/#website"},"primaryImageOfPage":"https://markhor.nxtsdev.com/assets/og-image.png"}]}</script>
 <link rel="stylesheet" href="assets/site.css">
 <script>try{var t=localStorage.getItem('markhor-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
@@ -372,7 +385,7 @@
 </svg> Markhor on GitHub</a>
 <p class="mt-3 text-center text-xs leading-relaxed text-msub dark:text-dsub">Free software, GPL-3.0-or-later.<br>A hobby project by NXTSDEV.</p>
 </div></aside>
-<main id="main"><div class="prose-m m-page"><h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Install Markhor</h1>
+<main id="main"><div class="prose-m m-page"><h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Install Markhor</h1><p class="mt-4 text-lg leading-relaxed text-msub dark:text-dsub">One package, one extra session, your current desktop untouched.</p><div class="chip-row"><span class="chip">Debian / Ubuntu</span><span class="chip">amd64</span><span class="chip">X11</span><span class="chip">Back up first</span></div>
 <h2>Before you start</h2>
 <p>Debian or Ubuntu, amd64, an X11-capable display manager, and your current desktop left exactly where it is. Markhor installs as an additional session; it does not replace anything.</p>
 <h2>1. Download and verify</h2>
@@ -383,6 +396,7 @@
 <p>Use <code>apt</code>, not plain <code>dpkg -i</code>: apt pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils).</p>
 <h2>3. Log in</h2>
 <p>Log out, open your display manager's session menu, and pick <strong>Markhor</strong>. From a TTY, <code>markhor</code> starts the supervisor. The screen before login still belongs to your display manager — Markhor has no greeter of its own yet.</p>
+<figure class="overflow-hidden rounded-card border border-mborder bg-msurface shadow-window dark:border-dborder dark:bg-dsurface"><div class="flex items-center gap-2 border-b border-mborder px-3.5 py-2.5 dark:border-dborder" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-close"></span><span class="h-3 w-3 rounded-full bg-min"></span><span class="h-3 w-3 rounded-full bg-max"></span></div><a href="assets/screenshots/desktop-light.png"><img src="assets/screenshots/desktop-light.png" alt="Markhor desktop at first login, light mode" loading="lazy" class="w-full"></a><figcaption class="shot-caption text-sm text-msub dark:text-dsub">First login, light.</figcaption></figure>
 <h2>Your first login</h2>
 <p>The supervisor starts the components in <code>~/.config/markhor/session.toml</code> — or the built-in default set — and restarts any that crash, so one component failing should not take the session with it. A short tour worth doing in order:</p>
 <ul><li><strong>Menu bar:</strong> the Markhor menu, the focused app's real menus, Control Hub and Moonlight buttons, and the clock — click it for Notice Center.</li>

@@ -127,3 +127,14 @@ body.drawer-locked{overflow:hidden}
 @media (min-width:1024px){.drawer,.drawer-backdrop{display:none}}
 .card .card-list{display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);list-style:disc;padding-left:1.25rem}
 details.card p{max-width:var(--prose)}
+/* Content rebalance (2026-12-17): same spacing tokens, no new scale.
+   Chips/stat rows/blog images only; cards and grids stay the system above. */
+.chip{display:inline-flex;align-items:center;gap:var(--space-xs);border:1px solid var(--color-mborder);
+ border-radius:999px;padding:var(--space-xs) var(--space-md);font-size:.82rem;font-weight:600}
+.dark .chip{border-color:var(--color-dborder)}
+.chip-row{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-lg)}
+.stat-num{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.prose-m figure{max-width:var(--prose);margin:var(--block-gap) 0}
+.prose-m .card-grid figure{margin:0;max-width:none}
+.post-meta{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center}
+.blog-card img{aspect-ratio:16/9;object-fit:cover}

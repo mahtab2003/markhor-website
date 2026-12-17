@@ -2,13 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contributing — Markhor</title>
+<title>Contributing to Markhor — issues, themes, code</title>
 <meta name="description" content="Report issues, send fixes and themes to Markhor — branch from dev, pull request to dev.">
+<link rel="canonical" href="https://markhor.nxtsdev.com/contributing.html">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="Mahtab Hassan (NXTSDEV)">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Markhor">
-<meta property="og:title" content="Contributing — Markhor"><meta property="og:description" content="Report issues, send fixes and themes to Markhor — branch from dev, pull request to dev.">
-<meta property="og:image" content="assets/logo/markhor-circle-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_GB"><meta property="og:url" content="https://markhor.nxtsdev.com/contributing.html">
+<meta property="og:title" content="Contributing to Markhor — issues, themes, code"><meta property="og:description" content="Report issues, send fixes and themes to Markhor — branch from dev, pull request to dev.">
+<meta property="og:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Markhor desktop in light mode, with menu bar and widgets">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contributing to Markhor — issues, themes, code"><meta name="twitter:description" content="Report issues, send fixes and themes to Markhor — branch from dev, pull request to dev.">
+<meta name="twitter:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta name="twitter:image:alt" content="The Markhor desktop in light mode">
 <link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://markhor.nxtsdev.com/#nxtsdev","name":"NXTSDEV","url":"https://markhor.nxtsdev.com/about.html","logo":{"@type":"ImageObject","url":"https://markhor.nxtsdev.com/assets/logo/markhor-circle-512.png"},"sameAs":["https://github.com/mahtab2003/Markhor"]},{"@type":"WebSite","@id":"https://markhor.nxtsdev.com/#website","url":"https://markhor.nxtsdev.com/","name":"Markhor","description":"Markhor, a macOS-inspired desktop environment for Linux (X11), written in Rust, by NXTSDEV.","inLanguage":"en","publisher":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markhor.nxtsdev.com/"},{"@type":"ListItem","position":2,"name":"Contributing","item":"https://markhor.nxtsdev.com/contributing.html"}]},{"@type":"WebPage","@id":"https://markhor.nxtsdev.com/contributing.html","url":"https://markhor.nxtsdev.com/contributing.html","name":"Contributing to Markhor — issues, themes, code","description":"Report issues, send fixes and themes to Markhor — branch from dev, pull request to dev.","inLanguage":"en","isPartOf":{"@id":"https://markhor.nxtsdev.com/#website"},"primaryImageOfPage":"https://markhor.nxtsdev.com/assets/og-image.png"},{"@type":"SoftwareSourceCode","name":"Markhor source code","codeRepository":"https://github.com/mahtab2003/Markhor","programmingLanguage":"Rust","runtimePlatform":"Linux (X11)","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"Mahtab Hassan","worksFor":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"}},"targetProduct":{"@id":"https://markhor.nxtsdev.com/#markhor"}}]}</script>
 <link rel="stylesheet" href="assets/site.css">
 <script>try{var t=localStorage.getItem('markhor-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
@@ -372,32 +385,15 @@
 </svg> Markhor on GitHub</a>
 <p class="mt-3 text-center text-xs leading-relaxed text-msub dark:text-dsub">Free software, GPL-3.0-or-later.<br>A hobby project by NXTSDEV.</p>
 </div></aside>
-<main id="main"><div class="prose-m m-page"><h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Contributing</h1><p class="mt-4 text-lg leading-relaxed text-msub dark:text-dsub">Finding a bug and reporting it clearly is a real contribution, not an annoyance.</p>
-<p>Markhor started as a hobby and is developed with AI-assisted coding, directed and tested by a human. Errors are expected. Issues, fixes, themes, docs and screenshots are all welcome. Contributions are licensed GPL-3.0-or-later.</p>
-<h2>Reporting an issue</h2>
-<ul><li>Markhor version (<code>markhor --version</code>), distro and version, and whether the compositor is on or off.</li>
-<li>What you did, what you expected, what happened. A screenshot is worth a paragraph for anything visual.</li>
-<li>Whether it also happens with default config (rename <code>~/.config/markhor</code> aside — never delete it).</li>
-<li>Log lines with passwords, tokens and private details removed.</li></ul>
-<h2>Pull requests</h2>
-<ul><li>Branch from <strong>dev</strong>, open the pull request against <strong>dev</strong>. There is no main workflow.</li>
-<li>One change per pull request, and say how you tested it: test counts, proofs run, screenshots for visual work.</li>
-<li>No build output, .deb files, logs, secrets or private addresses.</li>
-<li>Update the docs in the same pull request, including known limits.</li></ul>
-<h2>Contributing without writing Rust</h2>
-<ul><li><strong>Test on real hardware.</strong> Brightness keys, Bluetooth, printers, battery, unusual displays — a clear report from a machine Markhor has never met is worth more than a feature.</li>
-<li><strong>Share a theme.</strong> A preset is a TOML file, not a package. If it stays readable in light and dark, it is a candidate for the shipped examples.</li>
-<li><strong>Fix the documentation.</strong> If a guide made you guess, the guide is wrong. Say where you got stuck.</li>
-<li><strong>Screenshot the defect.</strong> Spacing, clipping and contrast arguments end quickly when there is a picture with the version and text size noted.</li></ul>
-<h2>House rules</h2>
-<ul><li>Tokens, not numbers. New value? Add a token and document it.</li>
-<li>One balanced spacing system; measure it in screenshots.</li>
-<li>No dead toggles, no faked readings, no fake success messages.</li>
-<li>Real controls with preview and Apply/Cancel; human-readable names.</li>
-<li>Never ask for permission unless genuinely required. The GUI never runs as root.</li>
-<li>No black or white broken spaces, light or dark, compositor on or off.</li>
-<li>No Apple code, artwork, fonts or assets, ever.</li></ul>
-<p>Full text: <a href="https://github.com/mahtab2003/Markhor/blob/dev/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p></div></main>
+<main id="main"><div class="prose-m m-page"><h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Contributing</h1><p class="mt-4 text-lg leading-relaxed text-msub dark:text-dsub">A clear bug report is a real contribution, not an annoyance.</p>
+<div class="chip-row"><span class="chip">Branch: dev</span><span class="chip">GPL-3.0-or-later</span><span class="chip">Hobby project</span><span class="chip">Errors expected</span></div>
+<div class="card-grid md:grid-cols-2">
+<div class="card"><h3>Report an issue</h3><ul class="card-list text-sm leading-relaxed text-msub dark:text-dsub"><li>Version (<code>markhor --version</code>), distro, compositor on or off.</li><li>What you did, expected, got. Screenshot for anything visual.</li><li>Also with default config? Rename <code>~/.config/markhor</code> aside — never delete it.</li><li>Logs with passwords and private details removed.</li></ul></div>
+<div class="card"><h3>Pull requests</h3><ul class="card-list text-sm leading-relaxed text-msub dark:text-dsub"><li>From <strong>dev</strong>, to <strong>dev</strong>. No main workflow.</li><li>One change; say how you tested it — counts, proofs, screenshots.</li><li>No build output, .debs, logs, secrets or private addresses.</li><li>Docs and known limits in the same request.</li></ul></div>
+<div class="card"><h3>Without writing Rust</h3><ul class="card-list text-sm leading-relaxed text-msub dark:text-dsub"><li><strong>Real hardware:</strong> brightness, Bluetooth, printers, battery.</li><li><strong>Themes:</strong> a TOML file, readable in light and dark.</li><li><strong>Docs:</strong> if a guide made you guess, the guide is wrong.</li><li><strong>Screenshots:</strong> version and text size noted.</li></ul></div>
+<div class="card"><h3>House rules</h3><ul class="card-list text-sm leading-relaxed text-msub dark:text-dsub"><li>Tokens, not numbers. One spacing system, measured.</li><li>No dead toggles, faked readings or fake success.</li><li>Preview with Apply/Cancel; human-readable names.</li><li>GUI never root. No Apple code, artwork, fonts or assets.</li></ul></div>
+</div>
+<p>Full text: <a href="https://github.com/mahtab2003/Markhor/blob/dev/CONTRIBUTING.md">CONTRIBUTING.md</a> · <a href="blog-roadmap-contributing.html">Roadmap, without the promises</a></p></div></main>
 <footer class="border-t border-mborder dark:border-dborder">
 <div class="m-page grid m-shell gap-8 sm:grid-cols-2 lg:grid-cols-5">
 <div><div class="flex items-center gap-2.5 font-bold"><img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">Markhor</div>

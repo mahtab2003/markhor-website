@@ -11,15 +11,15 @@ REL011 = GH + "/releases/tag/v0.1.1"  # published 2026-12-17; assets verified by
 DL011 = GH + "/releases/download/v0.1.1"
 DEB_URL = DL011 + "/markhor_0.1.1_amd64.deb"   # 25,029,046 bytes
 SUMS_URL = DL011 + "/SHA256SUMS-0.1.1"          # 90 bytes; contains the SHA below
-MANUAL_URL = "assets/markhor-manual.pdf"  # clean 41-page PDF; same file attached to the v0.1.1 release (replaced 2026-12-17)
+MANUAL_URL = "assets/markhor-manual.pdf"  # 46-page PDF, 0.1.1, screenshots from 0.1.2 dev; release asset replacement pending 2026-12-17
 SHA = "92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9"  # markhor_0.1.1_amd64.deb, computed locally 2026-12-17
 SIZE = "25,029,046 bytes (23.9 MiB)"
 
-MANUAL = "assets/markhor-manual.pdf"  # 41 pages, 2.0 MB, Markhor 0.1
+MANUAL = "assets/markhor-manual.pdf"  # 46 pages, 2.6 MB, Markhor 0.1.1
 LEGAL = '<div class="card card-flow block-top text-sm leading-relaxed"><p class="font-bold">No warranty. No liability.</p><p class="mt-3"><strong>Markhor is a hobby project</strong>, developed with AI-assisted coding under human\ndirection by Mahtab Hassan (NXTSDEV). <strong>Errors and issues are expected.</strong> It is a first\nrelease, not a stable or commercially supported product, and no support, maintenance or fitness for\nany particular purpose is promised.</p>\n<p class="mt-3">Markhor, this manual and the Markhor website are provided <strong>“AS IS”, without warranty of any\nkind, express or implied</strong> — including, but not limited to, any implied warranties of\nmerchantability, fitness for a particular purpose, title or non-infringement. The entire risk as to\nthe quality and performance of the software is with you.</p>\n<p class="mt-3"><strong>NXTSDEV, Mahtab Hassan and the contributors retain no liability whatsoever for damages of\nany sort arising from the use, installation, inability to use, or misuse of Markhor</strong> — including\ndata loss or corruption, system or hardware damage, loss of profits or any other financial loss,\nbusiness interruption, loss of goodwill, and any indirect, incidental, special, exemplary or\nconsequential damages — <strong>even if advised of the possibility of such damages</strong>. If the\nsoftware proves defective, you assume the entire cost of any servicing, repair or correction.</p>\n<p class="mt-3"><strong>Use it entirely at your own risk. Back up your data before installing</strong>, keep your\nexisting desktop session installed, and try Markhor in a virtual machine or a second session first if\nthe machine matters to you.</p>\n<p class="mt-3">This notice is aligned with <strong>sections 15 (Disclaimer of Warranty) and 16 (Limitation of\nLiability) of the GNU General Public License, version 3</strong>, under which Markhor is licensed\n(GPL-3.0-or-later). The full licence text is in the repository. Where applicable law does not allow a\nlimitation of liability in full, liability is limited to the greatest extent that law permits.</p></div>'
 MANUAL_BLURB = """<h2>The complete manual (PDF)</h2>
-<p>One document, five books: <strong>Getting Started Guide, Instruction Manual and Guide, Operating Instructions, Reference Manual</strong> (every configuration file, all 220 metric tokens, <code>markhorctl</code>) and <strong>Service and Repair Manual</strong> — plus the licence and the no-liability terms. 41 pages, A4, for Markhor 0.1.</p>
-<p><a href="assets/markhor-manual.pdf"><strong>Download markhor-manual.pdf</strong></a> (2.0 MB). Read the notice on page 3 before installing.</p>"""
+<p>One document, five books: <strong>Getting Started Guide, Instruction Manual and Guide, Operating Instructions, Reference Manual</strong> (every configuration file, all 220 metric tokens, <code>markhorctl</code>) and <strong>Service and Repair Manual</strong> — plus the licence and the no-liability terms. 46 pages, A4, for Markhor 0.1.1.</p>
+<p><a href="assets/markhor-manual.pdf"><strong>Download markhor-manual.pdf</strong></a> (2.6 MB). Read the notice on page 3 before installing.</p>"""
 
 def icon(name, cls="h-5 w-5"):
     s = (R/"assets/icons"/f"{name}.svg").read_text()
@@ -34,8 +34,160 @@ FOOT = [("Desktop",[("Preview","preview.html"),("Downloads","downloads.html"),("
  ("Project",[("Blog","blog.html"),("Contributing","contributing.html"),("Donate","donate.html"),("FAQ","faq.html")]),
  ("About",[("NXTSDEV","about.html"),("Licence and credits","licence.html"),("GitHub",GH),("Issues",GH+"/issues")])]
 
-def page(slug, title, desc, body):
-    base = '<base href="/markhor-website/">' if slug == "404.html" else ""  # Pages serves 404 at any depth
+# ---------- SEO ----------
+# Canonical/OG URLs are the ONLY absolute site URLs (search engines and
+# social cards require them); every href/src in the pages stays relative,
+# so the site works at /markhor-website/ and at the custom-domain root.
+# No ratings, reviews, download counts or prices beyond free: none exist.
+import json as _json, html as _html
+SITE = "https://markhor.nxtsdev.com"  # intended custom domain (DNS pending 2026-12-17)
+PAGES = []
+ORG = {"@type":"Organization","@id":SITE+"/#nxtsdev","name":"NXTSDEV",
+ "url":SITE+"/about.html","logo":{"@type":"ImageObject","url":SITE+"/assets/logo/markhor-circle-512.png"},
+ "sameAs":[GH]}
+PERSON = {"@type":"Person","name":"Mahtab Hassan","worksFor":{"@id":SITE+"/#nxtsdev"}}
+def _plain(h): return re.sub(r"\s+"," ",_html.unescape(re.sub(r"<[^>]+>"," ",h))).strip()
+def _app():
+    return {"@type":"SoftwareApplication","@id":SITE+"/#markhor","name":"Markhor",
+     "description":"A macOS-inspired desktop environment for Linux (X11), written in Rust. A hobby project by NXTSDEV, AI-assisted coding under human direction.",
+     "applicationCategory":"Desktop Environment","operatingSystem":"Linux (X11); Debian, Ubuntu",
+     "softwareVersion":"0.1.1","datePublished":"2026-12-17","inLanguage":"en",
+     "downloadUrl":DEB_URL,"installUrl":SITE+"/downloads.html","fileSize":"25,029,046 bytes",
+     "license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":True,
+     "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},
+     "author":PERSON,"publisher":{"@id":SITE+"/#nxtsdev"},"url":SITE+"/",
+     "image":SITE+"/assets/og-image.png","screenshot":SITE+"/assets/screenshots/desktop-light.png",
+     "softwareHelp":SITE+"/guides.html","releaseNotes":SITE+"/releases.html"}
+def _source():
+    return {"@type":"SoftwareSourceCode","name":"Markhor source code","codeRepository":GH,
+     "programmingLanguage":"Rust","runtimePlatform":"Linux (X11)",
+     "license":"https://www.gnu.org/licenses/gpl-3.0.html","author":PERSON,
+     "targetProduct":{"@id":SITE+"/#markhor"}}
+def seo_head(slug, title, desc, kind="page", post=None, qa=None):
+    url = SITE + "/" + ("" if slug=="index.html" else slug)
+    tag = {
+      "index.html":"Markhor — macOS-inspired Rust desktop for Linux (X11)",
+      "downloads.html":"Download Markhor 0.1.1 — .deb for Debian and Ubuntu",
+      "preview.html":"Markhor screenshots — desktop, apps, Settings, login",
+      "releases.html":"Markhor releases — 0.1.1, 0.1.2 in development, 0.1",
+      "blog.html":"Markhor blog — releases, design rules, honest limits",
+      "guides.html":"Markhor guides — install, customise, develop",
+      "guide-install.html":"Install Markhor on Debian or Ubuntu — guide",
+      "guide-customisation.html":"Customise Markhor — tokens, themes, Dock, login",
+      "guide-development.html":"Build Markhor from source — Rust development guide",
+      "faq.html":"Markhor FAQ — Wayland, stability, AI-assisted coding",
+      "archives.html":"Markhor archives — the 0.0.x development history",
+      "about.html":"About NXTSDEV — who makes Markhor",
+      "donate.html":"Support Markhor — what actually helps",
+      "contributing.html":"Contributing to Markhor — issues, themes, code",
+      "licence.html":"Markhor licence and credits — GPL-3.0-or-later",
+     }.get(slug, f"{title} — Markhor")
+    e = lambda x: _html.escape(x, quote=True)
+    crumbs = [("Home", SITE+"/")]
+    if kind=="blog": crumbs.append(("Blog", SITE+"/blog.html"))
+    if slug!="index.html": crumbs.append((title, url))
+    graph = [ORG,
+      {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Markhor",
+       "description":"Markhor, a macOS-inspired desktop environment for Linux (X11), written in Rust, by NXTSDEV.",
+       "inLanguage":"en","publisher":{"@id":SITE+"/#nxtsdev"}},
+      {"@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(crumbs)]}]
+    if kind=="blog" and post:
+        graph.append({"@type":"BlogPosting","headline":title,"description":desc,"url":url,
+         "mainEntityOfPage":{"@type":"WebPage","@id":url},"datePublished":"2026-12-17",
+         "dateModified":"2026-12-17","author":PERSON,"publisher":{"@id":SITE+"/#nxtsdev"},
+         "image":SITE+"/assets/screenshots/"+post["img"],"articleSection":post["cat"],
+         "wordCount":post["words"],"inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},
+         "about":{"@id":SITE+"/#markhor"}})
+    else:
+        graph.append({"@type":"WebPage","@id":url,"url":url,"name":tag,"description":desc,
+         "inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},
+         "primaryImageOfPage":SITE+"/assets/og-image.png"})
+    if slug in ("index.html","downloads.html","releases.html","preview.html"): graph.append(_app())
+    if slug in ("index.html","guide-development.html","contributing.html"): graph.append(_source())
+    if kind=="faq" and qa:
+        graph.append({"@type":"FAQPage","mainEntity":[
+          {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":_plain(a)}} for q,a in qa]})
+    ld = _json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False, separators=(",",":"))
+    robots = "noindex, follow" if slug=="404.html" else "index, follow, max-image-preview:large"
+    art = ('<meta property="article:published_time" content="2026-12-17">'
+           '<meta property="article:modified_time" content="2026-12-17">'
+           '<meta property="article:author" content="Mahtab Hassan">'
+           f'<meta property="article:section" content="{e(post["cat"])}">') if kind=="blog" and post else ""
+    return f'''<title>{e(tag)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="{robots}"><meta name="author" content="Mahtab Hassan (NXTSDEV)">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="{'article' if kind=='blog' else 'website'}"><meta property="og:site_name" content="Markhor">
+<meta property="og:locale" content="en_GB"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(tag)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}/assets/og-image.png"><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Markhor desktop in light mode, with menu bar and widgets">
+{art}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(tag)}"><meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{SITE}/assets/og-image.png"><meta name="twitter:image:alt" content="The Markhor desktop in light mode">
+<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{ld}</script>'''
+
+def make_assets():
+    """OG image (1200x630, from the current desktop-light capture + logo),
+    favicons, manifest, sitemap, robots. Re-run on every build, so a
+    re-captured desktop-light.png flows into the OG card automatically."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        src = Image.open(R/"assets/screenshots/desktop-light.png").convert("RGB")
+        s = max(1200/src.width, 630/src.height)
+        im = src.resize((round(src.width*s), round(src.height*s)), Image.LANCZOS)
+        x = (im.width-1200)//2; top = im.crop((x, 0, x+1200, 480))
+        im = Image.new("RGB",(1200,630),(29,29,31)); im.paste(top,(0,0))
+        
+        d = ImageDraw.Draw(im)
+        def font(n,bold=True):
+            for p in (f"/usr/share/fonts/opentype/inter/Inter-{'Bold' if bold else 'Regular'}.otf",
+                      "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+                try: return ImageFont.truetype(p,n)
+                except OSError: pass
+            return ImageFont.load_default()
+        logo = Image.open(R/"assets/logo/markhor-circle-512.png").convert("RGBA").resize((104,104), Image.LANCZOS)
+        disc = Image.new("RGBA",(112,112),(0,0,0,0))
+        ImageDraw.Draw(disc).ellipse((0,0,111,111), fill=(245,245,247,255))
+        im.paste(disc,(44,499),disc); im.paste(logo,(48,503),logo)
+        d.text((184,512),"Markhor",font=font(52),fill=(245,245,247))
+        d.text((186,574),"A familiar desktop, built from scratch in Rust.  Linux (X11)  ·  GPL-3.0",
+               font=font(25,False),fill=(209,209,214))
+        im.save(R/"assets/og-image.png", optimize=True)
+        lg = Image.open(R/"assets/logo/markhor-circle-512.png").convert("RGBA")
+        for name,n in (("assets/apple-touch-icon.png",180),("assets/icon-192.png",192),("assets/icon-512.png",512)):
+            bg = Image.new("RGBA",(n,n),(245,245,247,255)); r=lg.resize((n,n),Image.LANCZOS)
+            bg.paste(r,(0,0),r); bg.save(R/name, optimize=True)
+        lg.save(R/"favicon.ico", sizes=[(16,16),(32,32),(48,48)])
+    except Exception as ex:  # never fail the site build for a card image
+        print("og/favicon generation skipped:", ex)
+    (R/"site.webmanifest").write_text(_json.dumps({
+      "name":"Markhor","short_name":"Markhor","start_url":".","scope":".","display":"standalone",
+      "background_color":"#f5f5f7","theme_color":"#f5f5f7","lang":"en",
+      "description":"A macOS-inspired desktop environment for Linux (X11), written in Rust.",
+      "icons":[{"src":"assets/icon-192.png","sizes":"192x192","type":"image/png"},
+               {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"},
+               {"src":"assets/logo/markhor-circle.svg","sizes":"any","type":"image/svg+xml"}]}, indent=1)+"\n")
+    urls = "".join(f"  <url><loc>{SITE}/{'' if s=='index.html' else s}</loc>"
+      + f"<lastmod>2026-12-17</lastmod><changefreq>{'weekly' if s in ('index.html','blog.html','releases.html','downloads.html') else 'monthly'}</changefreq>"
+      + f"<priority>{'1.0' if s=='index.html' else '0.8' if s in ('downloads.html','preview.html','blog.html') else '0.6'}</priority></url>\n"
+      for s in PAGES if s!="404.html")
+    (R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+"</urlset>\n")
+    (R/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+
+def page(slug, title, desc, body, kind="page", post=None, qa=None):
+    PAGES.append(slug)
+    base = ""  # all paths relative: works at /markhor-website/ and at a custom-domain root
     nav = "".join(f'<a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 {"text-maccent dark:text-daccent" if u==slug else ""}" href="{u}">{t}</a>' for t,u in NAV)
     DRAWER = [("Preview","preview.html","image"),("Downloads","downloads.html","zap"),("Releases","releases.html","check"),
      ("Guides","guides.html","file-text"),("Blog","blog.html","globe"),("FAQ","faq.html","search"),
@@ -48,13 +200,7 @@ def page(slug, title, desc, body):
 <html lang="en">
 <head>
 {base}<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — Markhor</title>
-<meta name="description" content="{desc}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Markhor">
-<meta property="og:title" content="{title} — Markhor"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="assets/logo/markhor-circle-512.png">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+{seo_head(slug,title,desc,kind,post,qa)}
 <link rel="stylesheet" href="assets/site.css">
 <script>try{{var t=localStorage.getItem('markhor-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}}catch(e){{}}</script>
 </head>
@@ -137,16 +283,24 @@ def card(ic, t, d, href=""):
 BTN = "inline-flex items-center gap-2 rounded-full bg-maccent px-6 py-3 font-semibold text-white shadow-card transition hover:brightness-110 dark:bg-daccent"
 BTN2 = "glass inline-flex items-center gap-2 rounded-full border border-mborder px-6 py-3 font-semibold shadow-card dark:border-dborder"
 
+def chips(*items): return '<div class="chip-row">'+"".join(f'<span class="chip">{x}</span>' for x in items)+"</div>"
+def stats(*items):
+    return ('<div class="card-grid grid-cols-2 lg:grid-cols-4">'+"".join(
+      f'<div class="card"><p class="stat-num">{n}</p><p class="card-text text-sm text-msub dark:text-dsub">{d}</p></div>'
+      for n,d in items)+"</div>")
+def bullets(*items, cls="card-list text-sm leading-relaxed text-msub dark:text-dsub"):
+    return f'<ul class="{cls}">'+"".join(f"<li>{x}</li>" for x in items)+"</ul>"
+def ticks(*items):
+    return '<ul class="card-list text-sm leading-relaxed text-msub dark:text-dsub" style="list-style:none;padding-left:0">'+"".join(
+      f'<li class="flex gap-2"><span class="mt-0.5 shrink-0 text-maccent dark:text-daccent">{icon("check","h-4 w-4")}</span><span>{x}</span></li>' for x in items)+"</ul>"
+
 FEATURES = [
- ("folder","Minder","The file manager: tabs, icon, list, column and gallery views, tags, smart folders, Quick Peek, Trash, drag and drop."),
- ("search","Moonlight","Search apps, files, notes and contacts, with a calculator and unit conversion built in."),
- ("layout-grid","Markpad and Mission Deck","A full-screen app grid with search, and every window as a live thumbnail — with Places (workspaces) and Hot Edges."),
- ("sliders-horizontal","Control Hub and Notice Center","Honest status controls that only appear when the hardware exists, plus notifications from the clock."),
- ("settings","System Settings, no dead toggles","Real controls only. Multi-value fields open a preview modal with Apply and Cancel; Cancel writes nothing."),
- ("palette","Everything is a token","Every size, colour, radius, duration and spacing value lives in live-reloaded TOML — no hard-coded numbers, no restart."),
- ("lock","A login screen you can restructure","Real PAM lock screen: box position, card or minimal, clock, wallpaper, greeting, accent and power buttons, with live preview."),
- ("zap","Its own window manager","Traffic-light titlebars, tiling, the Magic Lamp minimise, per-Place wallpapers, and a clean compositor-off path for remote sessions."),
- ("shield","Never runs the GUI as root","The Markhor Store is apt/PackageKit-backed; privileged work goes through polkit, in Markhor's own authentication sheet."),
+ ("folder","Minder","Files: tabs, four views, tags, smart folders, Quick Peek, Trash."),
+ ("search","Moonlight","Search apps, files, notes and contacts. Calculator and units built in."),
+ ("layout-grid","Mission Deck","Every window as a live thumbnail, with Places and Hot Edges."),
+ ("settings","No dead toggles","Real Settings only. Multi-value fields preview first; Cancel writes nothing."),
+ ("palette","Everything is a token","Colours, sizes, radii and durations in live-reloaded TOML. No restart."),
+ ("lock","Your login screen","Real PAM lock: position, card or minimal, clock, wallpaper, accent."),
 ]
 APPS = "Notes, Calendar, Reminders, Photos, Music, Player, Podcasts, Voice Notes, Contacts, Maps, Clock, Weather, Calculator, Preview, Screenshot, Fonts, Sticky Notes, Widgets and the Markhor Store"
 
@@ -159,84 +313,103 @@ home = f"""
 <div class="m-gutter relative mx-auto m-shell pt-16 text-center sm:pt-24" style="padding-bottom:var(--section-gap)">
 <img src="assets/logo/markhor-circle.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto h-28 w-28 drop-shadow-lg dark:hidden sm:h-36 sm:w-36">
 <img src="assets/logo/markhor-circle-white.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto hidden h-28 w-28 drop-shadow-lg dark:block sm:h-36 sm:w-36">
-<p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">Markhor 0.1.1 · fresh-install fixes · 17 December 2026</p>
+<p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">0.1.1 released · 0.1.2 in development · 17 December 2026</p>
 <h1 class="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">A familiar desktop,<br>built from scratch in Rust.</h1>
-<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mtext/80 dark:text-dtext/85">Markhor is a macOS-inspired desktop environment for Linux (X11): its own window manager and compositor, menu bar, Dock and first-party apps — with every visual value in live-reloaded tokens you can change.</p>
+<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mtext/80 dark:text-dtext/85">Markhor is a macOS-inspired desktop for Linux (X11) — its own window manager, menu bar, Dock and apps, every visual value yours to change.</p>
 <div class="mt-8 flex flex-wrap justify-center gap-3">
 <a class="{BTN}" href="downloads.html">Download 0.1.1</a><a class="{BTN2}" href="preview.html">See it first</a></div>
-<p class="mt-4 text-sm text-mtext/75 dark:text-dtext/80">Free software, GPL-3.0-or-later · Debian / Ubuntu .deb · X11 · a hobby project, so expect rough edges<br><a class="underline" href="{REL011}">Markhor 0.1.1 on GitHub Releases</a> · <a class="underline" href="{DEB_URL}">markhor_0.1.1_amd64.deb</a></p>
-<div class="mx-auto mt-12 max-w-4xl text-left">{shot("desktop-light.png","Markhor 0.1 desktop in light mode: menu bar, aurora wallpaper, clock and calendar widgets, floating Dock")}</div>
+<p class="mt-4 text-sm text-mtext/75 dark:text-dtext/80">GPL-3.0-or-later · Debian / Ubuntu .deb · X11 · a hobby project, so expect rough edges</p>
+<div class="mx-auto mt-12 max-w-4xl text-left">{shot("desktop-light.png","Markhor desktop in light mode: menu bar, aurora wallpaper, widgets, floating Dock")}</div>
 </div></section>
 <div class="m-sections">
+<section>{stats(("220","metric tokens, live-reloaded"),("587","unit tests passing in 0.1.1"),("19","first-party apps included"),("0","dead toggles allowed"))}</section>
 <section>
 <h2 class="text-3xl font-bold tracking-tight">Its own names, its own code</h2>
-<p class="mt-3 max-w-2xl leading-relaxed text-msub dark:text-dsub">Close enough to feel familiar, ours enough to be honest. No Apple code, artwork, fonts or assets — Markhor is named for the spiral-horned wild goat of the Hindu Kush, the national animal of Pakistan.</p>
+<p class="mt-3 max-w-2xl leading-relaxed text-msub dark:text-dsub">Familiar enough for day one, honest enough to be ours. No Apple code, artwork, fonts or assets. <a class="underline" href="blog-the-names.html">Why the names?</a></p>
 <div class="card-grid sm:grid-cols-2 lg:grid-cols-3">{''.join(card(*f) for f in FEATURES)}</div>
+</section>
+<section>
+<h2 class="text-3xl font-bold tracking-tight">Look, don't read</h2>
+<div class="card-grid md:grid-cols-3">
+{shot("minder.png","Minder file manager","Minder — files, with Quick Peek.")}
+{shot("moonlight.png","Moonlight search","Moonlight — search and arithmetic.")}
+{shot("settings-appearance.png","System Settings, Appearance","Settings — real controls, live preview.")}
+</div>
+<a class="mt-5 inline-flex items-center gap-1 font-semibold text-maccent dark:text-daccent" href="preview.html">All screenshots {icon('chevron-right','h-4 w-4')}</a>
 </section>
 <section><div class="split-grid lg:grid-cols-2">
 <div><h2 class="text-3xl font-bold tracking-tight">A Dock that floats over your work</h2>
-<p class="mt-3 leading-relaxed text-msub dark:text-dsub">Pinned and running apps, magnification, drag to resize, auto-hide, Trash — and by default a floating overlay, so a maximised app uses the whole screen instead of stopping above a reserved band. Reserved space is one toggle away if you prefer it.</p>
-<p class="mt-3 leading-relaxed text-msub dark:text-dsub">First-party apps included: {APPS}.</p>
+{ticks("Maximised apps use the whole screen — no reserved band by default.","Magnification, drag to resize, auto-hide, Trash, Magic Lamp minimise.","Compositor-off remote sessions are first-class, not a fallback.","GUI never runs as root; privileged work goes through polkit.")}
 <a class="mt-5 inline-flex items-center gap-1 font-semibold text-maccent dark:text-daccent" href="guide-customisation.html">Make it yours {icon('chevron-right','h-4 w-4')}</a></div>
-{shot("dock-overlay.png","Markhor Dock floating over a maximised window in dark mode, compositor off","Real proof screenshot, dark, compositor off — the remote-session path.")}
+{shot("dock-overlay.png","Markhor Dock floating over maximised Notes","The Dock over maximised Notes — no reserved band.")}
 </div></section>
 <section>
-<h2 class="text-3xl font-bold tracking-tight">The everyday details are the point</h2>
-<p class="mt-3 max-w-2xl leading-relaxed text-msub dark:text-dsub">A desktop is not its screenshot. It is the password sheet at midnight, the terminal split you reach for without thinking, and whether a setting tells you the truth about your hardware.</p>
-<div class="card-grid sm:grid-cols-2 lg:grid-cols-3">
-{card("cpu","A terminal that splits","Ctrl+Alt+D splits side by side, Ctrl+Alt+E stacked, Ctrl+Shift+T opens a tab in the same folder. Each pane opens where you already are, and closing the window ends its panes — nothing is left running behind it.")}
-{card("shield","Passwords stay with polkit","When a system action needs an administrator, Markhor shows its own authentication sheet — but the password goes only to polkit's setuid helper, which checks it via PAM. Markhor never verifies or stores it, and the GUI never runs as root.")}
-{card("sliders-horizontal","Honest hardware, always","A Wi-Fi, Bluetooth, brightness or battery tile exists only when a probe says the hardware is really there. When it is not, the tile says so instead of faking a toggle. A control that changes nothing is a release blocker here.")}
-{card("search","Moonlight does arithmetic","Type 2+3*4, (1+2)^3, 10 km to mi or 100 c to f and the answer is the top result. The same box searches applications, files in your home directory, notes and contacts.")}
-{card("layout-grid","Places, not pile-ups","Mission Deck (F3) shows every window on the current Place as a live thumbnail. Ctrl+arrow switches Places, each can carry its own wallpaper, and Hot Edges put the overview in a corner of your screen.")}
-{card("zap","Scriptable from the shell","markhorctl drives a running session over IPC — tile a window, switch Place, open Notice Center, set dark mode, ask the session what it is running. Plugins are supervised processes, restarted if they crash.")}
-</div></section>
-<section>
-<h2 class="text-3xl font-bold tracking-tight">Is Markhor for you yet?</h2>
-<p class="mt-3 max-w-2xl leading-relaxed text-msub dark:text-dsub">An honest answer saves you an evening. Markhor 0.1.1 is a first release of a hobby project, and both columns below are true at the same time.</p>
+<h2 class="text-3xl font-bold tracking-tight">Is it for you yet?</h2>
 <div class="card-grid md:grid-cols-2">
-<div class="card"><h3>Try it now if</h3><ul class="card-list text-sm leading-relaxed text-msub dark:text-dsub">
-<li>You run Debian or Ubuntu on X11 and can keep your current session installed beside it.</li>
-<li>You like a familiar, calm desktop and want every colour, radius and spacing value in text files you control.</li>
-<li>You work over a remote session — the compositor-off path is first-class, not an afterthought.</li>
-<li>You enjoy finding bugs in young software and saying exactly what happened.</li></ul></div>
-<div class="card"><h3>Wait, or use a VM, if</h3><ul class="card-list text-sm leading-relaxed text-msub dark:text-dsub">
-<li>You need Wayland. Markhor is X11 only, and no Wayland session is promised.</li>
-<li>The machine must never surprise you. A mature desktop is the right tool for that job today.</li>
-<li>You depend on a Secret Service, wallpaper Span, per-display wallpapers or a matching login greeter — none of those exist yet.</li>
-<li>Your setup is an unusual distro, HiDPI mix or multi-GPU machine. It will probably find bugs; reports are welcome, patience required.</li></ul></div>
-</div></section>
+<div class="card"><h3>Try it now if</h3>{ticks("You run Debian or Ubuntu on X11, current session kept beside it.","You want every colour and radius in text files you control.","You enjoy reporting bugs in young software.")}</div>
+<div class="card"><h3>Wait, or use a VM, if</h3>{bullets("You need Wayland — Markhor is X11 only.","You need its own greeter, Secret Service, or wallpaper Span. None exist yet.","The machine must never surprise you.")}</div>
+</div>
+<p class="mt-4 text-sm text-msub dark:text-dsub">The full, unsoftened list: <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p>
+</section>
 <section>
-<div class="card">
+<h2 class="text-3xl font-bold tracking-tight">From the blog</h2>
+<div class="card-grid sm:grid-cols-3">
+{card("lock","The 0.1.2 login redesign","No box, one column, frosted glass.","blog-login-redesign.html")}
+{card("palette","Everything is a token","Why there are no hard-coded values.","blog-everything-a-token.html")}
+{card("zap","What a real server caught","0.1 broke on fresh install. Lessons.","blog-markhor-0-1-1.html")}
+</div></section>
+<section><div class="card">
 <h2 class="text-2xl font-bold tracking-tight">Read this before you install</h2>
-<p class="card-lead max-w-3xl text-msub dark:text-dsub">This project was started as a <strong class="text-mtext dark:text-dtext">hobby</strong>, so errors and issues are expected. It is built with <strong class="text-mtext dark:text-dtext">AI-assisted coding, human-directed by Mahtab (NXTSDEV)</strong> — the design decisions, testing and final say are human; a lot of the code is written with AI assistance, then built, tested and proof-gated. 0.1 was the first tagged release and 0.1.1 is a same-day fix release, not a stable one. Keep your previous session installed, or try it in a VM first.</p>
+<p class="card-lead max-w-3xl text-msub dark:text-dsub">A <strong class="text-mtext dark:text-dtext">hobby project</strong>, built with <strong class="text-mtext dark:text-dtext">AI-assisted coding, human-directed by Mahtab (NXTSDEV)</strong>. Errors are expected. No warranty, no liability. Keep your previous session, back up first.</p>
 <div class="mt-6 flex flex-wrap gap-3"><a class="{BTN}" href="guide-install.html">Install guide</a><a class="{BTN2}" href="faq.html">Honest FAQ</a></div>
 </div></section></div>"""
 page("index.html","Markhor desktop","Markhor 0.1.1 — a macOS-inspired desktop environment for Linux (X11), written in Rust. Free software, GPL-3.0-or-later, by NXTSDEV.",home)
 
+
 # ---------- Preview ----------
-SHOTS = [
- ("desktop-light.png","Markhor desktop, light mode","Desktop, light — menu bar, widgets, floating Dock. 0.1."),
- ("desktop-dark-comp-off.png","Markhor desktop, dark mode with compositor off","Desktop, dark, compositor off — as in a remote session. 0.1."),
- ("about-light.png","Settings About page showing Markhor 0.1, light","Settings, About. 0.1."),
- ("about-dark.png","Settings About page, dark","Settings, About, dark. 0.1."),
- ("settings-moonlight.png","Moonlight settings in System Settings","System Settings — Moonlight. 0.1."),
- ("start-menu.png","The Markhor menu open from the menu bar","The Markhor menu. 0.1."),
- ("lock-minimal.png","Minimal lock screen, light, demo user Alex","Lock screen, Minimal — no box, one centred column over a soft scrim, frosted-glass field. 0.1.2 (in development), demo user Alex."),
- ("lock-left-minimal.png","Left Minimal lock screen, demo user Alex","Lock screen, Left Minimal — date, clock, picture, name and field share one left edge. 0.1.2 (in development)."),
- ("lock-dark.png","Minimal lock screen, dark, compositor off","Lock screen, Minimal, dark, compositor off. 0.1.2 (in development)."),
- ("login-settings.png","Login Screen settings, Minimal preset, with live preview","Settings, Login Screen, Minimal preset, with live preview. 0.1.2 (in development)."),
- ("dock-overlay.png","Dock floating over a maximised window","Dock overlay over a maximised app, dark, compositor off."),
+GALLERY = [
+ ("The desktop",[
+  ("desktop-light.png","Markhor desktop, light mode","Desktop, light."),
+  ("desktop-dark-comp-off.png","Markhor desktop, dark, compositor off","Desktop, dark, compositor off."),
+  ("dock-overlay.png","Dock floating over a maximised window","Dock over a maximised app."),
+  ("start-menu.png","The Markhor menu open","The Markhor menu."),
+  ("widgets.png","Desktop widgets","Widgets."),
+  ("mission-deck.png","Mission Deck window overview","Mission Deck — windows across Spaces 1–4.")]),
+ ("Finding things",[
+  ("minder.png","Minder file manager","Minder — files."),
+  ("moonlight.png","Moonlight search","Moonlight — search."),
+  ("markpad.png","Markpad app grid","Markpad — app grid."),
+  ("control-hub.png","Control Hub","Control Hub — honest status tiles."),
+  ("notice-center.png","Notice Center","Notice Center — from the clock.")]),
+ ("Apps",[
+  ("notes-app.png","Notes app","Notes."),
+  ("calendar-app.png","Calendar app","Calendar."),
+  ("weather-app.png","Weather app","Weather."),
+  ("calculator.png","Calculator app","Calculator."),
+  ("store-app.png","Markhor Store","Markhor Store — apt, never root GUI.")]),
+ ("Settings and themes",[
+  ("settings-appearance.png","Settings, Appearance","Settings — Appearance."),
+  ("settings-moonlight.png","Settings, Moonlight","Settings — Moonlight."),
+  ("theme-editor.png","Theme Editor","Theme Editor — tokens, live."),
+  ("about-light.png","Settings About page, light","About, light."),
+  ("about-dark.png","Settings About page, dark","About, dark.")]),
+ ("Login — 0.1.2, in development",[
+  ("lock-minimal.png","Minimal lock screen, light, demo user Alex","Minimal, light. Demo user Alex."),
+  ("lock-left-minimal.png","Left Minimal lock screen, demo user Alex","Left Minimal — one left edge."),
+  ("lock-dark.png","Minimal lock screen, dark, compositor off","Minimal, dark, compositor off."),
+  ("login-settings.png","Login Screen settings with live preview","Login Screen settings, live preview.")]),
 ]
-page("preview.html","Preview","Real scripted proof screenshots of Markhor 0.1.1 and 0.1.2 in development — desktop, Settings, Dock and lock screen, light and dark.",
- f'<div class="m-page">{h1("Preview","Scripted proof screenshots of the real session, not mock-ups. Click any image for the full size. Compositor-off shots are included on purpose: remote sessions are a first-class path.")}'
- f'<div class="card-grid md:grid-cols-2">{"".join(shot(*s) for s in SHOTS)}</div>'
- '<div class="card block-top"><h3>What these screenshots do and do not prove</h3>'
- '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">They are output of the scripted proof gates in the repository, taken from a real session, so the spacing, radii and colours you see are real tokens — desktop and Settings from 0.1, the redesigned Minimal and Left Minimal login screens from 0.1.2, which is in development on the <code>dev</code> branch and not a published release yet (the download is still 0.1.1). Login screenshots use a demo user, Alex. Compositor-off shots are included, as a remote session renders it. What a screenshot cannot prove is your hardware: brightness keys, Bluetooth, printers and battery reporting are probe-, fixture- or simulation-proved on many setups rather than proved on a wide range of real machines. That list is kept honest on the <a class="underline" href="releases.html">releases page</a>, and the surest preview is a second session or a virtual machine.</p></div></div>')
+page("preview.html","Preview","Real scripted proof screenshots of Markhor — desktop, Minder, Moonlight, apps, Settings, Dock and lock screen, light and dark.",
+ f'<div class="m-page">{h1("Preview","Scripted proof screenshots of the real session, not mock-ups. Click any image for full size.")}'
+ + chips("Real session","Demo user Alex","Compositor-off included","Download is 0.1.1")
+ + "".join(f'<h2 class="block-top text-2xl font-bold tracking-tight">{g}</h2><div class="card-grid md:grid-cols-2">'
+           + "".join(shot(*s) for s in shots) + "</div>" for g,shots in GALLERY)
+ + '<div class="card block-top"><h3>What a screenshot cannot prove</h3>'
+ '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">Your hardware. Brightness, Bluetooth, printers and battery are probe- or fixture-proved on many setups, not proved on a wide range of machines. Login shots are 0.1.2 in development; the download is still 0.1.1. See <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div></div>')
 
 # ---------- Downloads ----------
 page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu (.deb, amd64), verify the SHA-256, and read the honest requirements.",
- wrap(h1("Downloads","Markhor 0.1.1, 17 December 2026 — fresh-install fixes for the first tagged release. Use this version, not 0.1.")+f"""
+ wrap(h1("Downloads","0.1.1, 17 December 2026. Use this version, not 0.1.")+f"""
 <div class="card block-top">
 <div class="flex flex-wrap items-center gap-4"><img src="assets/logo/markhor-circle.svg" alt="" class="h-14 w-14 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-14 w-14 dark:block">
 <div class="min-w-0"><p class="text-xl font-bold">Markhor 0.1.1</p><p class="text-sm text-msub dark:text-dsub">Debian / Ubuntu · amd64 · X11 session</p></div>
@@ -244,137 +417,299 @@ page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu 
 <dl class="mt-6 space-y-3 text-sm">
 <div><dt class="font-semibold">Package</dt><dd class="text-msub dark:text-dsub"><code>markhor_0.1.1_amd64.deb</code> — {SIZE}</dd></div>
 <div><dt class="font-semibold">SHA-256</dt><dd class="break-all font-mono text-xs leading-relaxed text-msub dark:text-dsub">{SHA}</dd></div>
-</dl><p class="card-note text-sm text-msub dark:text-dsub">Published as the <a class="underline" href="{REL011}"><strong>v0.1.1 GitHub Release</strong></a>. The package and its checksums are there: <a class="underline" href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a>, <a class="underline" href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a>; the <a class="underline" href="{MANUAL_URL}"><code>markhor-manual.pdf</code></a> (the 41-page 0.1 manual, login screenshots refreshed) is hosted on this site below and attached to the release. The checksum in <code>SHA256SUMS-0.1.1</code> is the one printed above; if the checksum you compute differs from it, do not install the file.</p></div>
-<h2>In development: 0.1.2</h2>
-<p>0.1.2 is on the <code>dev</code> branch, <strong>not a published GitHub Release and not a download here yet</strong> — 0.1.1 above remains the version to install. 0.1.2 redesigns the Minimal and Left Minimal login screens (no box, a soft scrim following one column, frosted-glass password field, quiet mark) and makes proof screenshots use a demo identity only. The login shots on the <a href="preview.html">preview page</a> are from 0.1.2, labelled as such.</p>
-<h2>Why not 0.1?</h2>
-<p>Plainly: the 0.1 .deb had a dependency (<code>Depends</code>) bug that made it not installable on Ubuntu, and on a fresh install the Dock could show black corners and the desktop widgets could stay hidden. 0.1.1 fixes those fresh-install problems (and a wrapping chip on the Settings About page). If you have a 0.1 package, do not install it — use 0.1.1.</p>
-<h2>What you are installing</h2>
-<p>One package, one extra session. The .deb brings the window manager and compositor, menu bar, Dock, Minder, Moonlight, Markpad, Mission Deck, Control Hub, Notice Center, System Settings, the PAM lock screen, the Markhor Store, the first-party apps, the <code>markhorctl</code> command and the shipped themes and wallpapers. It does not bring a display manager, it does not remove or reconfigure your current desktop, and it does not run anything as root: privileged work goes through polkit, in Markhor's own authentication sheet.</p>
-<p>Your configuration is plain TOML in <code>~/.config/markhor/</code>, created on first write. Copying that directory is a complete backup of your customisation; removing the package leaves it untouched.</p>
-<h2>Coming from the pre-rename builds?</h2>
-<p>If you ran the project under its earlier working name, your configuration and data are <strong>copied</strong> across automatically on first start, with old binary names in config files rewritten. The old directories are left untouched, nothing already in the new ones is overwritten, and the package declares the old name in <code>Provides</code>, <code>Replaces</code> and <code>Conflicts</code> so apt can sort it out.</p>
+</dl><p class="card-note text-sm text-msub dark:text-dsub"><a class="underline" href="{REL011}">v0.1.1 GitHub Release</a> · <a class="underline" href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> · <a class="underline" href="{MANUAL_URL}">manual PDF</a> (46 pages, 0.1.1). Checksum differs? Do not install.</p></div>
+{chips("One package","One extra session","Current desktop untouched","GUI never root")}
 <h2>Install</h2>
-<pre><code>sha256sum markhor_0.1.1_amd64.deb   # must match the SHA-256 above
-# or, with SHA256SUMS-0.1.1 downloaded beside it:
-sha256sum -c SHA256SUMS-0.1.1
+<pre><code>sha256sum -c SHA256SUMS-0.1.1   # must match the SHA-256 above
 sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
-<p><code>apt install ./…</code> pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils) for you; plain <code>dpkg -i</code> does not. Then log out and pick <strong>Markhor</strong> in your display manager's session menu. Your existing desktop stays installed and selectable. From a TTY, <code>markhor</code> starts the supervisor.</p>
-<p>To remove it: <code>sudo apt remove markhor</code> — your <code>~/.config/markhor</code> is left alone.</p>
-<h2>Requirements, honestly</h2>
-<ul><li><strong>X11 only.</strong> Markhor does not replace a Wayland compositor, and there is no Wayland session.</li>
-<li>Debian or Ubuntu for the .deb, amd64. Tested mainly there, including compositor-off remote (RDP/Xvfb) sessions. Other distros, HiDPI mixes and multi-GPU setups will find bugs.</li>
-<li>A display manager (for example LightDM). Markhor ships no greeter of its own yet, so the screen before you log in still belongs to your display manager; the customisable login screen is Markhor's PAM lock screen.</li>
-<li>Patience. 0.1.1 is a same-day fix release for a hobby project. Keep your previous session installed.</li></ul>
-<h2>Other architectures, or from source</h2>
-<p>The .deb is amd64. On another architecture, or if you would rather see what you are running, <a href="guide-development.html">build it from source</a> — branch <code>dev</code> at <a href="{GH}">github.com/mahtab2003/Markhor</a>.</p>
-<p>Older development builds are described in <a href="archives.html">Archives</a>; they were never published as releases, so there is nothing to download there.</p>
-{MANUAL_BLURB}
+<p>Log out, pick <strong>Markhor</strong> in the session menu. <code>apt</code> pulls dependencies; plain <code>dpkg -i</code> does not. Remove: <code>sudo apt remove markhor</code> — <code>~/.config/markhor</code> stays. Full walk-through: <a href="guide-install.html">install guide</a>.</p>
+<div class="card-grid md:grid-cols-2">
+<div class="card"><h3>Requirements, honestly</h3>{bullets("<strong>X11 only.</strong> No Wayland session.","Debian / Ubuntu, amd64. Other setups will find bugs.","A display manager — no Markhor greeter yet.","Patience. Keep your previous session installed.")}</div>
+<div class="card"><h3>Good to know</h3>{bullets("<strong>Not 0.1:</strong> its dependency bug blocked Ubuntu; fresh installs could show black Dock corners and hidden widgets.","<strong>0.1.2</strong> (login redesign) is on <code>dev</code>, not a download yet.","Pre-rename config is <strong>copied</strong> across automatically; old directories untouched.","Other architectures: <a class='underline' href='guide-development.html'>build from source</a>.")}</div>
+</div>
 <h2>Before you install: no warranty, no liability</h2>
 {LEGAL}"""))
 
 # ---------- Releases / Archives ----------
 page("releases.html","Releases","Markhor releases: 0.1.1 fixes the 0.1 fresh-install bugs; 0.1 was the first tagged release. Versioning continues 0.1, 0.1.1, 0.2.",
- wrap(h1("Releases","Versioning runs upward from 0.1: 0.1, 0.1.1, 0.2, and so on. The long 0.0.x series before it is development history.")+f"""
-<h2>0.1.2 — in development, not released</h2>
-<p>On <code>dev</code> only: redesigned Minimal and Left Minimal login screens, and a demo-identity privacy gate for proof screenshots. No GitHub Release or .deb download yet — <a href="downloads.html">0.1.1 is the download</a>.</p>
+ wrap(h1("Releases","Upward from 0.1. No promised dates — a date invented for a web page helps nobody.")+f"""
+{chips("0.1.1 — download","0.1.2 — in development","0.1 — superseded")}
+<h2>0.1.2 — in development</h2>
+<div class="card"><h3>On <code>dev</code> only · 588/588 tests</h3>{ticks("Minimal and Left Minimal login screens redesigned — no box, one column, frosted glass.","Proof screenshots use a demo identity only, enforced by a gate.","No Release or .deb yet. <a class='underline' href='blog-login-redesign.html'>The story</a>.")}</div>
 <h2>Markhor 0.1.1 — 17 December 2026</h2>
-<p>A same-day fix release for problems a fresh install exposed. <strong>Use 0.1.1, not 0.1.</strong></p>
-<ul><li><strong>Packaging:</strong> the 0.1 .deb had a dependency (<code>Depends</code>) bug — it named <code>libgobject-2.0-0</code>, which Ubuntu does not ship under that name — that made it not installable on Ubuntu. Fixed.</li>
-<li><strong>Black Dock corners</strong> on compositor-off surfaces (depth-24, as on older Xorg and in remote sessions). Fixed.</li>
-<li><strong>Hidden desktop widgets:</strong> widgets now sit above the desktop as they should. Fixed.</li>
-<li>A wrapping chip on the Settings About page. Fixed.</li></ul>
-<p>Package: <code>markhor_0.1.1_amd64.deb</code>, {SIZE}, SHA-256 <code>{SHA}</code>. Published as the <a href="{REL011}">v0.1.1 GitHub Release</a>, with <a href="{DEB_URL}">the .deb</a>, <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and <a href="{MANUAL_URL}">the manual PDF</a> (same clean PDF on the release and this site). The known issues listed under 0.1 below otherwise still apply, and the 41-page manual is still the 0.1 manual.</p>
-<p><a href="downloads.html">Download 0.1.1</a> · <a href="{DEB_URL}">markhor_0.1.1_amd64.deb</a> · <a href="{SUMS_URL}">SHA256SUMS-0.1.1</a> · <a href="{REL011}">GitHub Release v0.1.1</a></p>
+<p>Same-day fixes for what a fresh install exposed. <strong>Use 0.1.1, not 0.1.</strong></p>
+<div class="card"><h3>Fixed</h3>{ticks("<strong>Packaging:</strong> 0.1 named <code>libgobject-2.0-0</code>, which Ubuntu does not ship — not installable there.","<strong>Black Dock corners</strong> compositor-off, on older Xorg and remote sessions.","<strong>Hidden desktop widgets</strong> and a wrapping About chip.")}</div>
+<p><code>markhor_0.1.1_amd64.deb</code> · {SIZE}<br>SHA-256 <code>{SHA}</code></p>
+<p><a href="downloads.html">Download</a> · <a href="{REL011}">GitHub Release v0.1.1</a> · <a href="{SUMS_URL}">SHA256SUMS-0.1.1</a> · <a href="{MANUAL_URL}">Manual PDF</a> · <a href="blog-markhor-0-1-1.html">What a real server caught</a></p>
 <h2>Markhor 0.1 — 17 December 2026</h2>
-<p>The first tagged release, and the first under the Markhor name. A complete, token-driven desktop: framing window manager with its own compositor, menu bar, Dock, Minder, Moonlight, Markpad, Mission Deck, Control Hub, Notice Center, System Settings with real controls only, a customisable PAM login/lock screen, the Markhor Store, and first-party apps ({APPS}).</p>
-<p>Usable and heavily proof-tested — hundreds of unit tests plus scripted screenshot and interaction gates you can run yourself — but a first release, not a stable one.</p>
-<h3>Known issues in 0.1 (still true in 0.1.1, apart from the fixes above)</h3>
-<ul><li>No display-manager greeter of its own. Opt-in styling files ship in <code>/usr/share/markhor/greeter</code> (never auto-applied, not yet tested against a live LightDM/xrdp).</li>
-<li>X11 only. No Wayland session.</li>
-<li>No Secret Service of its own yet; GTK3 built-in choosers, Qt apps and ScreenCast get theme/portal integration, not a fully Markhor-drawn surface.</li>
-<li>Wallpaper Span and per-display wallpapers are deferred; login wallpaper slideshow and entrance animations too.</li>
-<li>Some hardware paths (brightness, Bluetooth, battery, printers, polkit correct-password on every setup) are probe-, fixture- or simulation-proved rather than proved on a wide range of real machines.</li>
-<li>Tested mainly on Debian/Ubuntu. Other setups will find bugs — please report them.</li></ul>
-<p><a href="downloads.html">Download 0.1.1 instead</a> · <a href="{REL}">GitHub releases</a> · <a href="blog-markhor-0-1.html">Release post</a></p>
-<h2>How to read this page</h2>
-<p>Version numbers go upward and mean what they say: <strong>0.1</strong> was the first tagged release, <strong>0.1.1</strong> is a fix release for what a fresh install exposed, and <strong>0.2</strong> will be the next feature step whenever it is ready. There is no long-term-support branch, no support contract and no promised date — this is one person's hobby project, and a date invented for a web page would help nobody.</p>
-<p>What you can rely on is the record. Every version, including the long 0.0.x series before 0.1, has an entry in <code>STATUS.md</code> saying what changed, which proofs ran and what was still broken. When a release has a bug worth warning you about — as 0.1 did — it is stated here in plain words rather than quietly replaced.</p>
-<h2>What comes next</h2>
-<p>Fixes from real use first. There is no published date for 0.2, and this page will not invent one.</p>"""))
+<p>First tagged release, first under the Markhor name: window manager and compositor, menu bar, Dock, Minder, Moonlight, Markpad, Mission Deck, Control Hub, Notice Center, Settings, PAM lock screen, Store, first-party apps. <a href="blog-markhor-0-1.html">Release post</a>.</p>
+<h3>Known issues — still true in 0.1.1</h3>
+<div class="card"><h3>Unsoftened</h3>{bullets("No own greeter. Opt-in styling in <code>/usr/share/markhor/greeter</code>, never auto-applied, not yet live-tested.","X11 only. No Wayland session.","No own Secret Service; GTK3 choosers, Qt and ScreenCast get theme/portal integration only.","Wallpaper Span, per-display wallpapers, login slideshow and entrance animations deferred.","Some hardware paths probe-, fixture- or simulation-proved, not proved on many real machines.","Tested mainly on Debian/Ubuntu.")}</div>
+<p>Every version's record, known limits included, is in <a href="{GH}/blob/dev/STATUS.md">STATUS.md</a>. Next: fixes from real use first.</p>"""))
 
 page("archives.html","Archives","The 0.0.x development history behind Markhor 0.1 — recorded version by version, known limits included.",
- wrap(h1("Archives","Before 0.1 there was a long 0.0.x series. It is history, not a download shelf.")+f"""
-<p>Markhor was developed in the open in small, numbered steps: well over two hundred 0.0.x development versions, each with its own entry — what changed, which proofs ran, and what was still broken — in <code>STATUS.md</code> in the repository. The project also carried an earlier working name before it became Markhor; configuration and data from those builds are copied across automatically on first start, and the old directories are left untouched.</p>
-<h2>What the 0.0.x record actually contains</h2>
-<p>Not a changelog of marketing lines. Each numbered version records the defect or feature it addressed, the tokens or components it touched, the unit tests and scripted screenshot or interaction gates that had to pass, and — the useful part — the known limits carried forward. Reading it end to end shows the desktop being argued into shape: spacing systems replaced because buttons touched borders, controls rebuilt because read-only is not a setting, a Dock that learned to float over maximised windows instead of reserving a band.</p>
-<p>That record is also the honest answer to "how was this made?" The proofs are in <code>scripts/</code>, the screenshots they produced are in <code>docs/screenshots</code>, and you can run both yourself.</p>
-<h2>Why there are no download links here</h2>
-<p>The 0.0.x packages were local test builds. They were never published as releases, several are known to contain bugs that later versions fix, and offering them now would only waste your time. This page will not fake links for builds that were never released.</p>
-<h2>Reading the history</h2>
-<ul><li><a href="{GH}/blob/dev/STATUS.md">STATUS.md</a> — the version-by-version record, known limits included.</li>
-<li><a href="{GH}/tree/dev/docs/screenshots">docs/screenshots</a> — proof screenshots per version, so you can watch the desktop change.</li>
-<li><a href="{GH}/tree/dev/scripts">scripts/</a> — the screenshot and interaction gates each version had to pass.</li></ul>
-<h2>Superseded releases</h2>
-<p><strong>Markhor 0.1</strong> (17 December 2026) — the first tagged release, superseded the same day by <a href="downloads.html">0.1.1</a>. Its .deb named a dependency Ubuntu does not ship, so it was not installable there, and a fresh install could show black Dock corners and hidden widgets. It was never published as a GitHub Release download, so there is no package or checksum to link honestly; the source tag is <a href="{GH}/tree/v0.1">v0.1</a>. Do not install a 0.1 package if you have one.</p>
-<p>When a future release is superseded, it will be listed here the same way, with its real release link and checksum where one exists.</p>"""))
+ wrap(h1("Archives","Before 0.1: a long 0.0.x series. History, not a download shelf.")+f"""
+{stats(("0.0.249","last development version"),("Dec 2026","the whole story so far"),("0","fake download links"),("1","superseded release"))}
+<div class="card-grid md:grid-cols-2">
+<div class="card"><h3>What the record contains</h3>{bullets("Well over two hundred numbered versions, each with changes, proofs and known limits.","An earlier working name; config from those builds copies across automatically.","Proofs in <code>scripts/</code>, screenshots in <code>docs/screenshots</code> — runnable yourself.")}</div>
+<div class="card"><h3>Why no downloads here</h3>{bullets("0.0.x packages were local test builds, never releases.","Several contain bugs later versions fix.","This page will not fake links for builds never released.")}</div>
+</div>
+<h2>Read it</h2>
+<ul><li><a href="{GH}/blob/dev/STATUS.md">STATUS.md</a> — version by version</li>
+<li><a href="{GH}/tree/dev/docs/screenshots">docs/screenshots</a> — watch it change</li>
+<li><a href="{GH}/tree/dev/scripts">scripts/</a> — the gates each version passed</li></ul>
+<h2>Superseded: 0.1</h2>
+<p>17 December 2026, replaced the same day by <a href="downloads.html">0.1.1</a>. Not installable on Ubuntu (dependency bug); fresh installs could show black Dock corners and hidden widgets. Never a GitHub Release download, so no package or checksum to link honestly; source tag <a href="{GH}/tree/v0.1">v0.1</a>. Do not install a 0.1 package.</p>"""))
+
 
 # ---------- Blog ----------
-page("blog.html","Blog","Notes from Markhor development, by NXTSDEV.",
- f'<div class="m-page">{h1("Blog","Written when there is something real to say.")}'
- f'<div class="card-grid md:grid-cols-2"><a class="card card-media card-link" href="blog-markhor-0-1-1.html">'
- f'<img src="assets/screenshots/lock-minimal.png" alt="Markhor Minimal lock screen, demo user Alex" class="w-full">'
- f'<div class="card-body"><p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Release</p>'
- f'<h2 class="card-heading text-2xl font-bold tracking-tight">0.1.1 is the download; 0.1.2 is in development</h2>'
- f'<p class="card-text text-msub dark:text-dsub">A real server caught what the proofs missed, the fix shipped the same day, and the Minimal login screen got redesigned properly.</p></div></a>'
- f'<a class="card card-media card-link" href="blog-markhor-0-1.html">'
- f'<img src="assets/screenshots/desktop-light.png" alt="Markhor 0.1 desktop in light mode" class="w-full">'
- f'<div class="card-body"><p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Release</p>'
- f'<h2 class="card-heading text-2xl font-bold tracking-tight">Markhor 0.1</h2>'
- f'<p class="card-text text-msub dark:text-dsub">The first tagged release of a hobby desktop: what it is, how it was made, what is still broken, and why that is stated on the front page.</p></div></a></div>'
- '<p class="block-top max-w-2xl leading-relaxed text-msub dark:text-dsub">Posts appear when a release or a real change deserves one — no schedule, no filler, no invented milestones. Day-to-day history lives in the repository, version by version, known limits included.</p></div>')
+# All posts are honestly dated 17 December 2026: the project is a December
+# 2026 project, 0.1/0.1.1/0.1.2 all land that day, and the retrospective
+# posts say they are retrospectives. No invented history, users or dates.
+POSTS = []
+def post(slug, cat, title, summary, img, alt, body):
+    POSTS.append(dict(slug=slug, cat=cat, title=title, summary=summary, img=img, alt=alt, body=body))
 
-page("blog-markhor-0-1.html","Markhor 0.1","Markhor 0.1 is out: a macOS-inspired Rust desktop for Linux (X11), a hobby project built with AI-assisted coding, human-directed.",
- wrap('<p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Mahtab, NXTSDEV</p><div class="mt-2">'+h1("Markhor 0.1")+"</div>"+f"""
-<p>Markhor 0.1 is the first tagged release. It is a macOS-inspired desktop environment for Linux, X11, written in Rust: its own framing window manager and compositor, a menu bar, a Dock that floats over maximised apps, Minder for files, Moonlight for search, Markpad, Mission Deck with Places and Hot Edges, Control Hub, Notice Center, System Settings, a login screen you can restructure, and a full set of first-party apps.</p>
-<p>The name is the markhor, the spiral-horned wild goat of the Hindu Kush and the national animal of Pakistan. The feature names are ours too. Familiar is the point; pretending to be something else is not.</p>
+post("blog-login-redesign.html","Design","The 0.1.2 login redesign: deleting the box",
+ "Minimal had a box, a stranded clock and two thirds of a dead screen. 0.1.2 replaces all three with one column.",
+ "lock-minimal.png","Minimal lock screen, demo user Alex", f"""
+<p>The verdict on the old Minimal login screen was short: it sucked, fix it. Looking at the proof screenshots, it was hard to argue. Left Minimal was a heavy dark slab with a hard outline, a clock centred over it but wider than the slab, and contents centred inside a left-hand box — so nothing on screen shared an edge with anything else. A tiny accent logo floated nearby, unrelated. Two thirds of the screen were dead. Minimal proper was worse in a different way: a flat dark gradient, a huge clock stranded at the top, a near-black avatar disc, a one-pixel underline field that nearly vanished, and an empty bottom half. There was a further embarrassment: no true Minimal screenshot had ever been captured by the proofs, so the preset had shipped effectively unseen.</p>
+<p>0.1.2, in development on the <code>dev</code> branch, is the redesign. The download is still 0.1.1; this post is about work you can see in screenshots but not yet install as a release.</p>
+{shot("lock-minimal.png","Minimal lock screen, light, demo user Alex","Minimal, light. No box — one column over a soft scrim. Demo user Alex.")}
+<h2>One column, no box</h2>
+<p>The central decision was subtraction. Both presets are now one intentional column sitting on your own blurred wallpaper, dimmed slightly, with no box at all. What replaces the box is a soft scrim that follows the composition: a page gradient behind a left or right column, a vignette behind a centred one. The old box-opacity setting was not deleted or left dead — it now sets the scrim strength, which is the same job described honestly.</p>
+<p>The clock travels with the column instead of being pinned to the top of the screen. That sounds like a small thing and it is the whole design. A login screen is read top to bottom — date, time, who, password — so those elements should be one stack with measured gaps, not furniture scattered across a wallpaper. At 1280×720 the measured rhythm is a 32-pixel step from clock to column, 22 to the avatar, 26 to the field, and a 252×38 password field. Numbers like that are in the proof output, not eyeballed afterwards.</p>
+<p>Details followed the same logic. The avatar is smoked glass with a hairline rather than a black disc. The name is your human display name, from GECOS, falling back to a raised username. The password field is frosted glass with one thin accent hairline — visible, calm, and obviously the thing you type into. Power buttons became faint glass. The logo became a quiet mark rather than a small bright badge asking for attention at the exact moment you want to type a password and leave.</p>
+<h2>Left Minimal is editorial</h2>
+{shot("lock-left-minimal.png","Left Minimal lock screen, demo user Alex","Left Minimal: date, clock, picture, name, field and mark share one left edge.")}
+<p>Left Minimal got the stricter treatment. Date, clock, picture, name, field, logo and chips all share one left edge, at a real page margin: 98 pixels at 1280 wide, 120 at 1920, 49 at 640. The proof measures the ink, not just the layout boxes — content at 98, clock ink at 104, name ink at 99, logo at 98 — because aligned boxes with unaligned glyphs still look wrong. Invisible boxes carry no padding, either. Padding belongs to a visible card; keeping it on an invisible one was part of why the old version drifted.</p>
+<h2>New settings, none of them dead</h2>
+<p>A redesign that only changes presets would break Markhor's own rules, so the new pieces are real settings in Settings, Login Screen, with live preview: column alignment (centred or left), the frosted-glass field, and the quiet mark. The underline field style is now one full hairline instead of a centred segment. Presets still keep your greeting, picture, wallpaper and accent when you switch.</p>
+{shot("login-settings.png","Login Screen settings with live preview","Settings, Login Screen — the preview is the real lock layout.")}
+<p>Capturing the new screenshots immediately caught a real bug, which is the argument for capturing them. Clicking a login preset dirtied only the clicked Settings strip, so the preview and the rows below kept showing the old preset. Login actions now repaint the page, and the proof asserts the preview actually changed — a difference of over a hundred thousand pixels in the test run, rather than a green exit code and a hope.</p>
+<h2>The demo-identity gate</h2>
+<p>0.1.2 also fixes a privacy mistake in how proof screenshots were made. Proof scripts had hard-set a real username, so real identity could end up in public images. Proofs now force a demo identity — Alex, on a machine called markhor-demo — typed-password captures stay in temporary directories and are never published, and an audit script fails any non-demo user or real-identity fixture. Every screenshot on this site showing a person shows Alex, who does not exist.</p>
+{shot("lock-dark.png","Minimal lock screen, dark, compositor off","Minimal, dark, compositor off — remote sessions get the same design.")}
+<h2>Where it stands</h2>
+<p>588 of 588 unit tests pass, the audits are green, and the proof drives true preset clicks for all four presets plus the real lock in light, dark, compositor-off, and narrow at large text. What it is not: a published release, or a greeter. This is Markhor's PAM lock screen. The screen before you log in still belongs to your display manager, and wallpaper slideshow and entrance animations remain deferred, stated rather than faked. The owner's playtest is still the acceptance gate.</p>""")
+
+post("blog-markhor-0-1-1.html","Release","What a real server caught: 0.1.1",
+ "Hundreds of tests passed. A fresh install on a machine that was not the build machine found three bugs in an afternoon.",
+ "desktop-dark-comp-off.png","Markhor dark, compositor off", f"""
+<p>0.1 went out on 17 December 2026, and then it was installed on a real Ubuntu server — which is where the bugs were. Hundreds of unit tests and scripted screenshot gates had passed. A fresh install, with fresh configuration, on a machine that was not the build machine found three defects in an afternoon. This post is the unflattering version, because the flattering version would teach nobody anything.</p>
+<h2>Bug one: the package did not install</h2>
+<p>The .deb named <code>libgobject-2.0-0</code> in its dependencies. Ubuntu does not ship a package under that name: on 22.04 the library belongs to <code>libglib2.0-0</code>, and on 24.04 to the t64-renamed package. So the first tagged release of a Debian-and-Ubuntu desktop was not installable on Ubuntu at all. Local proofs never caught it because they ran binaries, not a clean package installation on a second distribution. The fix is an alternatives chain in <code>Depends</code> covering all three names — one line, once you know. Knowing required a real machine.</p>
+<h2>Bug two: black Dock corners</h2>
+{shot("dock-overlay.png","Dock floating over maximised Notes","The Dock over a maximised app, corners clean.")}
+<p>With the compositor off, the Dock showed black corners. This one was interesting, because the client code was correct. A minimal probe on the failing host proved that Ubuntu 22.04's Xorg 21.1.4 paints a depth-32 window's rectangle black outside its bounding shape whatever the client does — correct shape rectangles, GC clipping, direct PutImage, no backing store, no background: all black. The identical depth-24 window clips correctly. Newer Xorg clips ARGB windows properly, which is exactly why it looked perfect locally.</p>
+<p>The fix is structural rather than a Dock patch. Compositor-off surfaces are now created depth-24 centrally, presents clip to the recorded shape, shaped windows drop backing store and background, and the Dock shapes itself before its first map. Compositor-on keeps ARGB. Remote sessions are a first-class path in Markhor, and this was a reminder that first-class means testing on the old Xorg people actually have, not only the new one on the build box.</p>
+<h2>Bug three: invisible widgets</h2>
+<p>Desktop widgets stayed hidden compositor-off. They were stacked below everything with no sibling, which put them under the full-screen desktop window. With the compositor on that window is transparent, so the widgets showed through and the proofs were happy. With it off, the desktop window paints the wallpaper — over the widgets. They now stack just above the desktop window. A wrapping chip on the Settings About page was fixed in the same round: CPU model strings are shortened of their noise, and About values wrap with the row growing instead of ellipsising.</p>
+{shot("widgets.png","Desktop widgets","Widgets, above the wallpaper where they belong.")}
+<h2>What changed in the process</h2>
+<p>The lesson is now a gate, not a memory. A standing proof starts from a completely fresh home directory, uses the release package's binaries, lets the compositor decide for itself, and asserts pixels: Dock corners are wallpaper, widgets are light where they should be light, the Dock is depth 24. Seeded configuration is banned from that proof, because seeded configuration is what hid all three bugs. Every release also gets a fresh-install dependency check on Debian and Ubuntu, an install on the test server, and a checklist that updates the website, README, manual and release notes together — a release with an unchecked box is not done.</p>
+{shot("about-dark.png","Settings About, dark","About, after the wrapping-chip fix.")}
+<h2>0.1.1 is the download</h2>
+<p><a href="{REL011}">Markhor 0.1.1</a> is the published release: <a href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a> ({SIZE}), <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and <a href="{MANUAL_URL}">the manual PDF</a>. SHA-256 <code>{SHA}</code>. 587 of 587 tests pass, and the motion proof reports zero dropouts compositor-on and off. If you have a 0.1 package, do not install it; the <a href="archives.html">archives page</a> says why in plain words, and the 0.1 tag was not moved to pretend otherwise.</p>
+<p>Still true, and still on the front page: a hobby project, AI-assisted coding under human direction, errors expected, no warranty and no liability. There will be a bug like these again, on hardware Markhor has not met. The useful response is the one this round tried to model — reproduce it, find the root cause, add the gate that would have caught it, and write it down where users can read it.</p>""")
+
+post("blog-markhor-0-1.html","Release","Markhor 0.1: the first tagged release",
+ "What it is, how it was made, what is still broken, and why all three are stated on the front page.",
+ "desktop-light.png","Markhor desktop, light", f"""
+<p>Markhor 0.1, tagged on 17 December 2026, is the first release of a macOS-inspired desktop environment for Linux, X11, written in Rust. Its own framing window manager and compositor, a menu bar, a Dock that floats over maximised apps, Minder for files, Moonlight for search, Markpad, Mission Deck with Places and Hot Edges, Control Hub, Notice Center, System Settings, a login screen you can restructure, the Markhor Store, and a full set of first-party apps. One package, one extra session in your display manager; your existing desktop stays exactly where it is.</p>
+<p>It is also, honestly, a December 2026 project. Before 0.1 there was a long 0.0.x series — well over two hundred numbered development versions, ending at 0.0.249 — but those were numbered steps in one intense month, not years of history, and this site will not dress them up as years. Each version has an entry in <code>STATUS.md</code> saying what changed, which proofs ran, and what was still broken.</p>
+{shot("desktop-light.png","Markhor desktop, light mode","The desktop, light. A proof screenshot, not a mock-up.")}
 <h2>How it was made, plainly</h2>
-<p>This started as a hobby, and it is built using AI-assisted coding, human-directed by me. The design decisions, the testing, the screenshots that get sent back with "fix the spacing", and the final say are human. A lot of the code is written with AI assistance, then built, tested and proof-gated before it ships.</p>
-<p>That is on the front page rather than in a footnote, because you should know what you are running. In practice it means the test suite and the scripted proofs are real and you can run them yourself, the known limits are written down instead of papered over, and there will still be bugs the proofs did not catch — especially on hardware and distros it has not been tried on.</p>
+<p>This started as a hobby, and it is built using AI-assisted coding, human-directed by Mahtab, working as NXTSDEV. The design decisions, the testing, the screenshots that get sent back with "fix the spacing", and the final say are human. A lot of the code is written with AI assistance, then built, tested and proof-gated before it ships.</p>
+<p>That belongs on the front page rather than in a footnote, because you should know what you are running. In practice it means three things. The test suite and scripted proofs are real and you can run them yourself — 586 unit tests at 0.1, plus screenshot and interaction gates. The known limits are written down instead of papered over. And there will still be bugs the proofs did not catch, especially on hardware and distributions it has not been tried on. That prediction came true the same day; see <a href="blog-markhor-0-1-1.html">what a real server caught</a>.</p>
 <h2>The rules it was built under</h2>
-<ul><li><strong>Tokens, not numbers.</strong> Every size, colour, radius, duration and spacing value lives in live-reloaded TOML.</li>
+<ul><li><strong>Tokens, not numbers.</strong> Every size, colour, radius, duration and spacing value lives in live-reloaded TOML, guarded by an audit.</li>
 <li><strong>No dead toggles.</strong> A control that changes nothing is a release blocker. If hardware is absent, the tile says so.</li>
 <li><strong>One balanced spacing system.</strong> Elements never touch borders — at default text, large text, and narrow windows.</li>
-<li><strong>Proofs are the definition of done.</strong> Scripted screenshot and interaction gates, and a human looking at the screenshots.</li>
-<li><strong>Remote sessions count.</strong> Compositor-off is a first-class path, not an afterthought.</li></ul>
+<li><strong>Proofs are the definition of done.</strong> Scripted gates, and a human looking at the screenshots they produce.</li>
+<li><strong>Remote sessions count.</strong> Compositor-off is a first-class path, not an afterthought.</li>
+<li><strong>The GUI never runs as root.</strong> Privileged work goes through polkit; Markhor never verifies or stores your password.</li></ul>
+{shot("mission-deck.png","Mission Deck","Mission Deck — every window, Spaces 1–4.")}
 <h2>What is still broken</h2>
-<p>No greeter of its own, X11 only, no Secret Service yet, wallpaper Span deferred, and some hardware paths proved by probe or fixture rather than on many real machines. The full list is on the <a href="releases.html">releases page</a>. If you need a desktop that never surprises you, use a mature one and try Markhor in a VM or a second session first.</p>
-<h2>Try it</h2>
-<p><strong>Update, same day:</strong> 0.1.1 fixes a packaging bug that made the 0.1 .deb not installable on Ubuntu, plus black Dock corners and hidden widgets on a fresh install — use 0.1.1. It is published as the <a href="{REL011}">v0.1.1 GitHub Release</a> — <a href="{DEB_URL}">the .deb</a>, <a href="{SUMS_URL}">SHA256SUMS-0.1.1</a> and <a href="{MANUAL_URL}">the manual PDF</a>. <a href="downloads.html">Download 0.1.1</a>, verify the checksum, and keep your previous session installed. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution.</p>"""))
+<p>No greeter of its own, so the screen before login belongs to your display manager. X11 only, with no Wayland session promised. No Secret Service of its own yet. Wallpaper Span and per-display wallpapers deferred. GTK3 built-in choosers, Qt apps and ScreenCast get theme and portal integration, not a fully Markhor-drawn surface. Some hardware paths are proved by probe, fixture or simulation rather than on many real machines. The long version is <a href="blog-honest-limits.html">Honest limits</a>, and the short list lives on the <a href="releases.html">releases page</a>.</p>
+{shot("start-menu.png","The Markhor menu","The Markhor menu. Its own name, its own code.")}
+<h2>Try it — but install 0.1.1</h2>
+<p><strong>Same-day update:</strong> 0.1's package had a dependency bug that made it not installable on Ubuntu, and fresh installs could show black Dock corners and hidden widgets. <a href="downloads.html">Download 0.1.1</a>, verify the checksum, keep your previous session installed, and back up first. If you need a desktop that never surprises you, use a mature one and try Markhor in a virtual machine. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution, not an annoyance.</p>""")
 
-page("blog-markhor-0-1-1.html","0.1.1 is the download; 0.1.2 is in development","Markhor 0.1.1 fixes the fresh-install bugs a real server caught in 0.1; 0.1.2 redesigns the Minimal login screens and is in development on dev.",
- wrap('<p class="text-sm font-semibold text-msub dark:text-dsub">17 December 2026 · Mahtab, NXTSDEV</p><div class="mt-2">'+h1("0.1.1 is the download; 0.1.2 is in development")+"</div>"+f"""
-<p>0.1 went out, and then it was installed on a real Ubuntu server — which is where the bugs were. The .deb named a dependency (<code>libgobject-2.0-0</code>) that Ubuntu does not ship under that name, so it was not installable there at all. On older Xorg with the compositor off, the Dock showed black corners. Desktop widgets stayed hidden. Hundreds of tests and screenshot gates had passed; a fresh install on a machine that was not the build machine found all three in an afternoon.</p>
-<h2>0.1.1 — use this one</h2>
-<p><a href="{REL011}">Markhor 0.1.1</a> fixes those, and it is the published download: <a href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a> ({SIZE}), <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and <a href="{MANUAL_URL}">the manual PDF</a>. SHA-256 <code>{SHA}</code>. If you have a 0.1 package, do not install it — the <a href="archives.html">archives page</a> says why in plain words.</p>
-<p>The lesson is now a rule, not a memory: every release gets a fresh-install check on Debian and Ubuntu and an install on the test server before it is called done, and the website, README, manual and release notes are updated together or the release is not finished.</p>
-<h2>0.1.2 — in development, not a download yet</h2>
-<p>On <code>dev</code>: the Minimal and Left Minimal login screens redesigned — no heavy dark slab, one intentional column over a soft scrim, the clock travelling with the column, a frosted-glass password field with one accent hairline, and new real settings for column alignment, frosted glass and the quiet mark. The <a href="preview.html">preview page</a> login shots are from 0.1.2 and labelled as such, with the demo user Alex: proof screenshots now use a demo identity only, enforced by a gate.</p>
-<p>Still true, and still on the front page: a hobby project, AI-assisted coding under human direction, errors expected, no warranty and no liability. <a href="downloads.html">Download 0.1.1</a>, verify the checksum, keep your previous session installed, and please report what breaks.</p>"""))
+
+post("blog-everything-a-token.html","Design","Everything is a token",
+ "Why no size, colour, radius or duration in Markhor is a number typed into a component — and what that costs.",
+ "theme-editor.png","Theme Editor", f"""
+<p>Most desktops let you change an accent colour and a wallpaper, then quietly stop. The radius of a card, the height of a list row, the time a menu takes to fade — those live as numbers inside components, reachable only by recompiling. Markhor's founding rule was the opposite: every visual value is a token, in live-reloaded TOML, and a number typed into a component is a bug even when it looks right. This is a retrospective on that decision, written in December 2026 with the first release out.</p>
+{shot("theme-editor.png","Theme Editor in Settings","The Theme Editor edits the same tokens the files do.")}
+<h2>What "everything" means here</h2>
+<p>There are 220 metric tokens, generated into the customisation guide so the documentation cannot drift from the code. Colours live in the theme; radii, spacing, row heights, panel and Dock geometry, shadow and translucency, scrollbar behaviour and animation durations live in metrics. Resolution order is built-in defaults, then <code>theme.toml</code>, then <code>metrics.toml</code>, and you only write the keys you change. Save a file and the panel, Dock, menus and apps repaint within a second. No logout, no restart, no recompile.</p>
+<p>An audit script guards the rule on every release. That matters more than the rule itself. Every codebase starts with good intentions; the question is what happens at version 0.0.180, at midnight, when one hard-coded 12 would finish the feature. In Markhor the audit fails, and you add a token and document it instead. The token list is the boundary of what can be customised, so keeping it complete is a release gate, not housekeeping.</p>
+<h2>Why it changes the feel of the software</h2>
+<p>Tokens make consistency mechanical. One spacing scale — 4, 8, 12, 16, 24 — feeds cards, rows, menus and this website, which uses the desktop's own colours and radii. When spacing was wrong during development, and it was wrong more than once, the fix was to correct the system and re-run the screenshot gates everywhere, not to nudge one app. Buttons touching borders stopped being a per-page argument and became a measurable defect class.</p>
+<p>It also makes accessibility real rather than a zoom hack. Large text is larger tokens: font size, row height, padding, reduced transparency, increased contrast. Layouts are proof-tested at default text, large text and narrow windows, because a token change that clips a label is a bug the gates can catch. Compact, roomy, square and flat are all just files.</p>
+{shot("settings-appearance.png","Settings, Appearance","Appearance: mode, accent, icons, text — all token-backed.")}
+<h2>The honest boundary</h2>
+<p>Positioning is token-level, and the guide says so plainly. You can move and resize the Dock, menu-bar items, widget stack, sidebars, panels and spacing everywhere. You cannot arbitrarily reposition elements inside an app — move Music's seek bar above the artwork, say — or invent a new layout. There is no CSS layer. If a value is not a token, it cannot be changed without code. Pretending otherwise would be the kind of fake flexibility Markhor's no-dead-toggles rule exists to prevent.</p>
+<p>There are costs, too. Every component must read tokens, watch files and repaint cleanly, including compositor-off. New features take longer because new values need names, defaults and documentation. Some tokens will turn out to be wrongly grained — one value that should have been two — and fixing that is a compatibility question, not a search-and-replace. A hobby project can afford these costs precisely because nobody's deadline is attached to it.</p>
+{shot("control-hub.png","Control Hub","Control Hub: same cards, same radii, same spacing scale.")}
+<h2>The companion rules</h2>
+<p>Tokens alone would not be enough. They sit beside: no dead toggles, so every control writes a real token; honest probes, so a Wi-Fi tile exists only when Wi-Fi does; preview with Apply and Cancel for multi-value fields, where Cancel writes nothing, byte for byte; human-readable names everywhere; and no black or white broken spaces in light, dark, compositor on or off. Each rule exists because breaking it shipped a visible defect at some point in the 0.0.x series.</p>
+<p>If you take one idea from Markhor, take the audit. A design system that is only a document will drift. A design system that fails the build has a chance.</p>""")
+
+post("blog-customisation-deep-dive.html","Guides","Customisation, deep dive",
+ "Three layers — Settings, TOML, direct manipulation — plus recipes for compact, large-text and square-and-flat.",
+ "settings-appearance.png","Settings, Appearance", f"""
+<p>Markhor can be changed at three depths, and they all edit the same tokens. Settings is the easiest layer, TOML files in <code>~/.config/markhor/</code> are the complete one, and direct manipulation — dragging the Dock's top edge, sidebar dividers, window edges, Dock icons — is the fastest. Nothing requires a restart. This post is the tour; the <a href="guide-customisation.html">customisation guide</a> and the repository's full token table are the reference.</p>
+<h2>Start with two files</h2>
+<pre><code># ~/.config/markhor/theme.toml
+[colors]
+accent = "#ff6482"
+selection = "#ff6482"</code></pre>
+<pre><code># ~/.config/markhor/metrics.toml
+list_row_height = 34
+spacing_md = 14
+dock_icon_size = 56</code></pre>
+<p>Save both and watch the desktop repaint. Files are created on first write, missing files mean built-in defaults, and you only write the keys you change — so your customisation stays a small, readable diff rather than a dumped configuration database. Copying <code>~/.config/markhor/</code> is a complete backup; copying it back restores everything exactly.</p>
+{shot("theme-editor.png","Theme Editor","Theme Editor: swatches, hex entry, geometry sliders, Revert.")}
+<h2>The Theme Editor, and Revert</h2>
+<p>Settings, Theme Editor does the same work with a mouse: click a swatch, pick a palette colour or type a hex value, drag geometry sliders, save presets. Two details matter. Revert restores the exact files from before you started editing — not an approximation, the files. Reset to defaults writes the built-in theme for the current mode and clears metric overrides, and Revert undoes that too. Experimenting is safe, which is the only way anyone actually experiments.</p>
+<p>A preset is a TOML file in <code>themes/</code>, not a package. Markhor Light and Dark ship as complete theme and metrics sets, with more examples in the repository. Sharing a theme means sending a text file someone can read before they apply it.</p>
+<h2>Recipes worth stealing</h2>
+<p>Compact, for small screens: smaller font, 24-pixel rows, tighter spacing, a 24-pixel panel and 40-pixel Dock icons. Large text: 16-point font, 40-pixel rows, wider row padding, reduced transparency and increased contrast — Settings, Accessibility writes the same tokens if files are not your thing. Square and flat: 4-pixel window and card radii, an 8-pixel Dock radius, faint shadows and full opacity. Each recipe is a few lines, and each is proof-tested territory: the gates run at default text, large text and narrow windows.</p>
+{shot("widgets.png","Desktop widgets","Widgets follow the same tokens as everything else.")}
+<h2>Beyond colour: Dock, wallpaper, corners</h2>
+<p>The Dock's file controls icon size, magnification, auto-hide, minimise effect and pins — and <code>reserve_space</code>, which defaults to false. That default was an owner decision worth explaining: the Dock floats over maximised apps, so a window uses the whole screen instead of stopping above a reserved band. Prefer reserved space? One toggle.</p>
+<p>Wallpaper is done properly or not at all: a preview at your screen's exact aspect ratio, Fill, Fit, Stretch, Centre and Tile, All Places or This Place scope, Recents, the built-in Aurora pair, your own PNG, JPEG or WebP, solid colours and gradients. Aurora swaps with appearance; a custom wallpaper is never replaced because you switched to dark. Desktop, lock screen and screen saver read the same file. The honest gap: one wallpaper covers the whole display. Per-display wallpapers and Span need a multi-display model Markhor does not have yet, and the page says so instead of offering a toggle that lies.</p>
+<p>Hot Edges assign actions to screen corners. Menu bar and Control Hub items can be shown or hidden. The login screen has its own file and, since 0.1.2 in development, a much better design to customise — see <a href="blog-login-redesign.html">the redesign post</a>.</p>
+{shot("login-settings.png","Login Screen settings","Login Screen: position, column, clock, field, mark — live preview.")}
+<h2>Where it stops</h2>
+<p>Token-level, as the guide states. No CSS layer, no rearranging elements inside an app, no inventing layouts. If a value is not among the 220 metric tokens or the theme colours, changing it means code — and a pull request adding the token, documented, is a genuinely welcome contribution.</p>""")
+
+post("blog-apps-tour.html","Desktop","The apps tour",
+ "Nineteen first-party apps, local files first, no accounts — what each one really does and where it stops.",
+ "notes-app.png","Notes app", f"""
+<p>A desktop with a window manager and no apps is a demo. Markhor ships nineteen first-party apps — {APPS} — plus a terminal that splits. The shared rules: local files first, no account to create, no telemetry, global menus in the menu bar, and honest empty states instead of fake content. This tour covers the ones you will touch daily, with the limits included.</p>
+{shot("minder.png","Minder file manager","Minder: tabs, four views, tags, Quick Peek.")}
+<h2>Minder and Moonlight</h2>
+<p>Minder is the file manager: tabs, icon, list, column and gallery views, tags, smart folders, Quick Peek previews, a real freedesktop Trash that restores to original paths, and drag and drop. Moonlight is the search box that also does arithmetic. Type <code>2+3*4</code>, <code>10 km to mi</code> or <code>100 c to f</code> and the answer is the top result, from a real recursive-descent calculator rather than an eval. The same box searches applications, files in your home directory, notes and contacts.</p>
+{shot("moonlight.png","Moonlight search","Moonlight — apps, files, notes, contacts, sums.")}
+<h2>Notes, Calendar, Reminders</h2>
+<p>Notes are real Markdown files with autosave, folders and nested subfolders, search, checklists, tables and inline images — rendered styled, stored plain, so your notes outlive the app. Calendar has Day, Week, Month and Year views, all-day and multi-day events, ICS import and export, and alarms that fire even when the app is closed, because the session checks. Reminders adds nested subtasks, tags, repeats and smart lists. The limits are stated in the feature matrix: no cloud sync, no CalDAV, no location reminders, because Markhor has no account system or location service and will not fake either.</p>
+{shot("calendar-app.png","Calendar app","Calendar — local store, ICS in and out.")}
+<h2>Weather, Calculator, Store</h2>
+<p>Weather uses Open-Meteo with no API key: current conditions, hourly and multi-day forecasts, radar tiles over OpenStreetMap, and severe alerts where a free feed exists — for US places, via the National Weather Service. Elsewhere it says alerts are unavailable rather than inventing them, and offline it shows its cache honestly. Calculator keeps a persistent history and a Convert mode; currency rates come from keyless public sources, cached with their dates labelled, never guessed.</p>
+<p>The Markhor Store is apt and PackageKit underneath. The GUI never runs as root: privileged work goes through polkit, in Markhor's own authentication sheet, and your password goes only to polkit's helper. Previews list what will actually change.</p>
+{shot("weather-app.png","Weather app","Weather — no key, no account, honest offline state.")}
+<h2>The rest of the shelf</h2>
+<p>Music plays a local library with playlists and a ten-band equaliser. Photos, Player, Podcasts and Voice Notes cover media without a streaming account. Contacts, Maps, Clock, Preview, Screenshot, Fonts, Sticky Notes and Widgets fill the corners. The terminal splits side by side or stacked, each pane opening where you already are; without tmux it opens as a single pane and says so. <code>markhorctl</code> scripts the session over IPC, and plugins are supervised processes, restarted if they crash.</p>
+{shot("store-app.png","Markhor Store","The Store. apt underneath, polkit for privilege.")}
+<h2>What the apps are not</h2>
+<p>They are not clones of anyone's cloud suite, and the per-app feature matrix in the repository lists every gap with a technical or legal reason — a row with no reason is treated as a defect. Your existing X11 applications run alongside them; Markhor is a session, not a walled garden. If an app is too basic for your work, use yours, and tell us what was missing.</p>""")
+
+
+post("blog-honest-limits.html","Desktop","Honest limits: X11, the greeter, your hardware",
+ "Everything Markhor does not do yet, in one place, before you spend an evening finding out.",
+ "desktop-dark-comp-off.png","Markhor dark, compositor off", f"""
+<p>Small projects usually bury this page. Markhor puts it in the blog, links it from the home page, and repeats the short version on the releases page — because a hobby desktop that hides its limits wastes other people's evenings. Everything below is true of 0.1.1, the current download, unless it says otherwise.</p>
+<h2>X11 only</h2>
+<p>Markhor is an X11 session with its own window manager and compositor. It does not replace a Wayland compositor, there is no Wayland session, and none is promised. That is a scope decision, not an oversight: one person, one display protocol, done as well as possible. The upside is a genuinely good compositor-off path — remote and virtual sessions render cleanly, with their own proof screenshots — and mature tooling underneath. The downside is real too: if your distribution or hardware has moved to Wayland-only, Markhor is not for that machine today.</p>
+{shot("desktop-dark-comp-off.png","Desktop, dark, compositor off","Compositor off, as in a remote session. First-class, tested.")}
+<h2>No greeter of its own</h2>
+<p>The customisable login screen you see in screenshots is Markhor's PAM lock screen. The screen before you log in still belongs to your display manager — LightDM will look like LightDM. Opt-in styling files ship in <code>/usr/share/markhor/greeter</code>, never auto-applied, and not yet tested against a live LightDM or xrdp. An own greeter is a recorded plan, not a shipped feature, and this site will not blur that line for a prettier screenshot.</p>
+{shot("lock-dark.png","Lock screen, dark","The PAM lock screen. The greeter before it is not ours yet.")}
+<h2>Secrets, choosers, portals</h2>
+<p>There is no Markhor Secret Service yet — an owner decision to do it properly or not at all. GTK3 built-in file choosers, Qt applications and ScreenCast get theme and portal integration, not a fully Markhor-drawn surface. Your apps work; they may not all look like they were born here. Wallpaper Span and per-display wallpapers are deferred because the multi-display model does not exist yet, as are login wallpaper slideshow and entrance animations.</p>
+<h2>Hardware we have not met</h2>
+<p>This is the big one. Brightness keys, Bluetooth, battery reporting, printers, and the polkit correct-password path on every setup are probe-, fixture- or simulation-proved on many configurations, rather than proved on a wide range of real machines. Testing has mainly happened on Debian and Ubuntu, including remote sessions. Unusual distributions, HiDPI mixes and multi-GPU machines will find bugs. The 0.1 fresh-install story — a dependency Ubuntu does not ship, black Dock corners on older Xorg — is what that looks like in practice, and it will not be the last example.</p>
+<p>What the design does about it: honest probes. A Wi-Fi, Bluetooth, brightness or battery tile exists only when a probe says the hardware is really there; otherwise the tile says why not, instead of faking a toggle. If the authentication agent cannot register with polkit, the session falls back and says so in the log. If tmux is missing, the terminal is single-pane. Degradation is labelled, never disguised.</p>
+{shot("control-hub.png","Control Hub","Control Hub tiles exist only when the hardware does.")}
+<h2>Scale, support and promises</h2>
+<p>NXTSDEV is one person's work, not a company with a support desk. No employees, no telemetry, no account, no support contract, no long-term-support branch, no promised dates. No user counts or download figures are claimed, because there are none worth claiming. The code is built with AI-assisted coding under human direction, tested and proof-gated, and there will still be bugs the proofs did not catch. It is provided as-is, without warranty, with no liability — the full notice is on the <a href="licence.html">licence page</a> and it means what it says.</p>
+<h2>So should you install it?</h2>
+<p>If you run Debian or Ubuntu on X11, can keep your current session beside it, and enjoy young software: yes, and please report what breaks, with version, distribution, compositor state and a screenshot. If the machine must never surprise you: use a mature desktop, and try Markhor in a virtual machine. Both answers are fine. The only bad outcome is installing it expecting something this page told you it is not.</p>""")
+
+post("blog-the-names.html","Project","Close but ours: the markhor and the names",
+ "Why a familiar desktop needed its own animal, its own vocabulary, and no one else's assets.",
+ "markpad.png","Markpad app grid", f"""
+<p>Markhor spent most of December 2026 under an earlier working name, with feature names borrowed from the desktop that inspired it. That is normal for a private hobby build and wrong for a public release. Before 0.1, the project was renamed properly — product, features, configuration paths, package — and this retrospective explains the thinking, because names are where honesty in a look-alike project either happens or does not.</p>
+<h2>The animal</h2>
+<p>The markhor is the spiral-horned wild goat of the Hindu Kush and the national animal of Pakistan: an animal that climbs where other things do not. For a desktop built by Mahtab, working as NXTSDEV, it said the right things at once — local, distinctive, slightly improbable, and nobody's trademark. The logo is a leaping markhor in a circle, drawn for this project, in light and white variants that the README, website, lock screen and About page all share. It is not a fruit, it is not a parody of a fruit, and it does not need you to think of anything else to work.</p>
+{shot("about-light.png","Settings About, light","About: the mark, the version, the licence.")}
+<h2>Close but ours</h2>
+<p>Feature names follow one rule: familiar enough to use on day one, ours enough to be honest. Minder looks after your files. Moonlight is the search that finds things in the dark, and does arithmetic. Markpad is the app grid. Mission Deck shows every window; Places are workspaces; Hot Edges are screen corners that do something. Control Hub holds the status tiles, Notice Center the notifications, Quick Peek the preview, the Magic Lamp the minimise effect, and the Markhor Store installs software. Sticky Notes and Voice Notes say exactly what they are.</p>
+<p>Notice what the names avoid. None is another company's product name with a letter changed. None claims compatibility it does not have. A new user can guess what Minder does; nobody can reasonably think Apple made it. That gap — guessable, not confusable — is the whole craft.</p>
+{shot("markpad.png","Markpad","Markpad. You know what it does; you know whose it is.")}
+<h2>The legal part, in plain words</h2>
+<p>Markhor is an independent open-source project by NXTSDEV. It is not affiliated with, endorsed by, or sponsored by Apple Inc. macOS is a trademark of Apple Inc., mentioned on this site only to describe what inspired the design. Markhor contains no Apple code, artwork, fonts or assets — not in the desktop, not in the manual, not here. Bundled third-party assets, like the WhiteSur and MacTahoe icon themes, Lucide icons and Inter, keep their own licences and are credited with pinned commits and hashes in the repository.</p>
+<p>Design inspiration is not a secret and does not need to be. Traffic-light titlebars, a menu bar, a Dock: these are ideas, implemented from scratch in Rust, with our own tokens, spacing and behaviour — including decisions the inspiration would not make, like a Dock that floats over maximised apps by default and 220 user-editable metric tokens.</p>
+{shot("notice-center.png","Notice Center","Notice Center, from the clock.")}
+<h2>Renames have a cost, paid properly</h2>
+<p>A rename that strands early users' configuration is vanity. Markhor copies configuration and data from the pre-rename builds across automatically on first start, rewrites old binary names inside config files, leaves the old directories untouched, and overwrites nothing already in the new ones. The package declares the old name in <code>Provides</code>, <code>Replaces</code> and <code>Conflicts</code> so apt can sort it out. The proof gates assert the migration, because "should migrate" is not a feature.</p>
+<p>The result is a project that can be described in one honest sentence: a macOS-inspired desktop for Linux, named for a Pakistani wild goat, built from scratch. Everything else on this site is detail.</p>""")
+
+post("blog-roadmap-contributing.html","Project","Roadmap, without the promises",
+ "Fixes from real use first, a greeter when it is ready, and how to help without writing Rust.",
+ "mission-deck.png","Mission Deck", f"""
+<p>There is no published date for 0.2, and this post will not invent one. Markhor is one person's hobby project, released for the first time on 17 December 2026, with 0.1.1 the same day and 0.1.2 in development. A roadmap with quarters and commitments would be fiction. What can be stated honestly is the order of work, the known gaps it is aimed at, and the gates anything must pass before it is called done.</p>
+<h2>First: fixes from real use</h2>
+<p>0.1.1 existed because a real server caught what seeded proofs missed. Expect more of that, on hardware and distributions Markhor has not met, and expect it to outrank features. The standing release routine now includes a fresh-home proof from the release package, dependency checks on Debian and Ubuntu, an install on the test server, and updating every surface — website, README, manual, release notes — together. The owner's playtest remains the acceptance gate; a release never claims acceptance it has not been given.</p>
+{shot("settings-appearance.png","Settings, Appearance","Settings depth came from playtests, not a roadmap.")}
+<h2>The named gaps</h2>
+<ul><li><strong>An own greeter.</strong> Today the pre-login screen belongs to your display manager, with opt-in styling files not yet live-tested. The plan is recorded; the lock screen shows the design language it would use.</li>
+<li><strong>A Secret Service</strong> of its own, done properly or not at all.</li>
+<li><strong>Multi-display model</strong>, which unlocks per-display wallpapers and Span honestly, instead of as toggles that lie.</li>
+<li><strong>Login slideshow and entrance animations</strong>, deferred from the login work and stated as deferred.</li>
+<li><strong>Hardware breadth:</strong> brightness, Bluetooth, printers, battery and polkit paths proved on more real machines, fewer fixtures.</li></ul>
+<p>Not on the list: a Wayland session, accounts, telemetry, a paid edition, or AI features bolted onto the desktop. A separate Markhor OS has been mentioned as a later idea; there is no ISO today and this site is the desktop.</p>
+{shot("calculator.png","Calculator","Small apps, finished properly, beat big promises.")}
+<h2>Contributing without writing Rust</h2>
+<p>Test on real hardware — a clear report from a machine Markhor has never met is worth more than a feature. Share a theme; a preset is a TOML file, and readable-in-both-modes is the bar. Fix documentation where it made you guess. Screenshot defects with version and text size noted; spacing arguments end quickly with a picture.</p>
+<p>For code: branch from <code>dev</code>, pull request to <code>dev</code>, one change per request, and say how you tested it. Tokens, not numbers. No dead toggles, no faked readings. One spacing system, measured in screenshots. The GUI never runs as root. No Apple code, artwork, fonts or assets, ever. A sensible first change is a token, not a subsystem: add or adjust a metric, document it, run the nearest proofs, and look at the screenshots at default text, large text and a narrow window.</p>
+{shot("theme-editor.png","Theme Editor","A theme is a text file. Send one.")}
+<h2>How you will know</h2>
+<p>Every version gets a <code>STATUS.md</code> entry with changes, proofs and known limits carried forward. Releases get a post here, a GitHub Release with checksums, and updated downloads, archives and preview pages — or the unchecked box is stated plainly. Small, honest and finished in numbered steps beats a roadmap of promises. That is the roadmap.</p>""")
+
+# --- generate posts + index (SEO/JSON-LD handled in page()) ---
+import math as _math
+def _words(h): return len(re.sub(r"<[^>]+>"," ",h).split())
+for _p in POSTS:
+    _p["words"] = _words(_p["body"]); _p["mins"] = max(1, _math.ceil(_p["words"]/200))
+    page(_p["slug"], _p["title"], _p["summary"],
+      wrap(f'<article><p class="post-meta text-sm font-semibold text-msub dark:text-dsub"><span class="chip">{_p["cat"]}</span>'
+           f'<time datetime="2026-12-17">17 December 2026</time><span>· {_p["mins"]} min read · Mahtab, NXTSDEV</span></p>'
+           f'<div class="mt-3">{h1(_p["title"], _p["summary"])}</div>{_p["body"]}'
+           f'<div class="card block-top"><h3>More from the blog</h3><p class="card-lead text-sm text-msub dark:text-dsub">'
+           + " · ".join(f'<a class="underline" href="{q["slug"]}">{q["title"].split(":")[0]}</a>' for q in POSTS if q is not _p)
+           + "</p></div></article>"),
+      kind="blog", post=_p)
+
+page("blog.html","Blog","Notes from Markhor development: releases, design rules, customisation, apps and honest limits, by NXTSDEV.",
+ f'<div class="m-page">{h1("Blog","Releases, design rules and honest limits. Markhor is a December 2026 project, so these posts are dated like it — several written on release day, retrospectives labelled as such.")}'
+ + chips(*sorted({p["cat"] for p in POSTS}))
+ + '<div class="card-grid md:grid-cols-2 lg:grid-cols-3">'
+ + "".join(f'<a class="card card-media card-link blog-card" href="{p["slug"]}">'
+    f'<img src="assets/screenshots/{p["img"]}" alt="{p["alt"]}" loading="lazy" class="w-full">'
+    f'<div class="card-body"><p class="text-xs font-semibold text-msub dark:text-dsub">{p["cat"]} · <time datetime="2026-12-17">17 Dec 2026</time> · {p["mins"]} min</p>'
+    f'<h2 class="card-heading text-lg font-bold tracking-tight">{p["title"]}</h2>'
+    f'<p class="card-text text-sm text-msub dark:text-dsub">{p["summary"]}</p></div></a>' for p in POSTS)
+ + "</div></div>")
+
 
 # ---------- Guides ----------
-guides = [("file-text","The complete manual (PDF)","Getting started, instruction, operating, reference, and service and repair — one 41-page A4 PDF, no-liability notice included.","assets/markhor-manual.pdf"),
- ("zap","Install Markhor","The .deb, the checksum, picking the session, removing it cleanly.","guide-install.html"),
- ("palette","Customisation","Tokens, presets, the Theme Editor, Dock and login screen — live, no restart.","guide-customisation.html"),
- ("cpu","Development","Build from source, crate layout, IPC, plugins, and the proof gates.","guide-development.html"),
- ("users","Contributing","Issues, pull requests to dev, and the house rules that exist because breaking them shipped bugs.","contributing.html")]
-page("guides.html","Guides","Install, customise, build and contribute to Markhor.",
- f'<div class="m-page">{h1("Guides","Short versions here; the full guides live in the repository and are linked from each page.")}'
- '<p class="block-top max-w-2xl leading-relaxed text-msub dark:text-dsub">New here? Read them in this order: <strong>install</strong> it beside your current desktop, spend an evening in it, then <strong>customise</strong> the tokens, and only then open the <strong>development</strong> guide. The manual PDF is the complete reference when a web page is not enough.</p>'
- f'<div class="card-grid sm:grid-cols-2">{"".join(card(*g) for g in guides)}</div></div>')
+guides = [("zap","1 · Install",".deb, checksum, session, clean removal.","guide-install.html"),
+ ("palette","2 · Customisation","Tokens, presets, Theme Editor, Dock, login.","guide-customisation.html"),
+ ("cpu","3 · Development","Source build, crates, IPC, plugins, proofs.","guide-development.html"),
+ ("users","Contributing","Issues and pull requests to dev.","contributing.html"),
+ ("file-text","Complete manual (PDF)","46 pages, A4: getting started to service and repair.","assets/markhor-manual.pdf"),
+ ("globe","Blog deep dives","Tokens, customisation recipes, the apps tour.","blog.html")]
+page("guides.html","Guides","Install, customise, build and contribute to Markhor — short guides plus the complete 41-page manual.",
+ f'<div class="m-page">{h1("Guides","In order: install it beside your desktop, spend an evening in it, then customise.")}'
+ f'<div class="card-grid sm:grid-cols-2 lg:grid-cols-3">{"".join(card(*g) for g in guides)}</div></div>')
+
 
 page("guide-install.html","Install guide","Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.",
- wrap(h1("Install Markhor")+f"""
+ wrap(h1("Install Markhor","One package, one extra session, your current desktop untouched.")+chips("Debian / Ubuntu","amd64","X11","Back up first")+f"""
 <h2>Before you start</h2>
 <p>Debian or Ubuntu, amd64, an X11-capable display manager, and your current desktop left exactly where it is. Markhor installs as an additional session; it does not replace anything.</p>
 <h2>1. Download and verify</h2>
@@ -385,6 +720,7 @@ page("guide-install.html","Install guide","Install Markhor 0.1.1 on Debian or Ub
 <p>Use <code>apt</code>, not plain <code>dpkg -i</code>: apt pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils).</p>
 <h2>3. Log in</h2>
 <p>Log out, open your display manager's session menu, and pick <strong>Markhor</strong>. From a TTY, <code>markhor</code> starts the supervisor. The screen before login still belongs to your display manager — Markhor has no greeter of its own yet.</p>
+{shot("desktop-light.png","Markhor desktop at first login, light mode","First login, light.")}
 <h2>Your first login</h2>
 <p>The supervisor starts the components in <code>~/.config/markhor/session.toml</code> — or the built-in default set — and restarts any that crash, so one component failing should not take the session with it. A short tour worth doing in order:</p>
 <ul><li><strong>Menu bar:</strong> the Markhor menu, the focused app's real menus, Control Hub and Moonlight buttons, and the clock — click it for Notice Center.</li>
@@ -404,6 +740,7 @@ page("guide-install.html","Install guide","Install Markhor 0.1.1 on Debian or Ub
 
 page("guide-customisation.html","Customisation guide","Markhor tokens: theme.toml, metrics.toml, presets, Theme Editor, Dock and login screen, all live-reloaded.",
  wrap(h1("Customisation","Everything visual is a token. Save a file, and the desktop repaints — no logout, no restart.")+f"""
+{shot("theme-editor.png","Theme Editor in System Settings","Theme Editor — the same tokens, with a mouse.")}
 <h2>Quick start</h2>
 <pre><code># ~/.config/markhor/theme.toml
 [colors]
@@ -469,6 +806,7 @@ cargo build --release   # CARGO_BUILD_JOBS=2 on small machines
 cargo test
 sh scripts/package.sh   # builds markhor_&lt;version&gt;_&lt;arch&gt;.deb</code></pre>
 <p><code>cargo test</code> does not rebuild binary targets — run an explicit <code>cargo build</code> before executing a binary after a test-only run. That one has bitten us.</p>
+<div class="card"><h3>The loop</h3><p class="card-lead text-sm text-msub dark:text-dsub">Token, proof, screenshot, honest limit written down. Branch <code>dev</code> only; a green exit code with an ugly screenshot is not done.</p></div>
 <h2>Layout</h2>
 <table><tr><th>Crate</th><th>Role</th></tr>
 <tr><td>markhor-core</td><td>Paths, TOML config, hardware probes, .desktop scanning</td></tr>
@@ -498,107 +836,86 @@ sh scripts/package.sh   # builds markhor_&lt;version&gt;_&lt;arch&gt;.deb</code>
 <p>Technical traps in full: <a href="{GH}/blob/dev/docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a>.</p>"""))
 
 page("contributing.html","Contributing","Report issues, send fixes and themes to Markhor — branch from dev, pull request to dev.",
- wrap(h1("Contributing","Finding a bug and reporting it clearly is a real contribution, not an annoyance.")+f"""
-<p>Markhor started as a hobby and is developed with AI-assisted coding, directed and tested by a human. Errors are expected. Issues, fixes, themes, docs and screenshots are all welcome. Contributions are licensed GPL-3.0-or-later.</p>
-<h2>Reporting an issue</h2>
-<ul><li>Markhor version (<code>markhor --version</code>), distro and version, and whether the compositor is on or off.</li>
-<li>What you did, what you expected, what happened. A screenshot is worth a paragraph for anything visual.</li>
-<li>Whether it also happens with default config (rename <code>~/.config/markhor</code> aside — never delete it).</li>
-<li>Log lines with passwords, tokens and private details removed.</li></ul>
-<h2>Pull requests</h2>
-<ul><li>Branch from <strong>dev</strong>, open the pull request against <strong>dev</strong>. There is no main workflow.</li>
-<li>One change per pull request, and say how you tested it: test counts, proofs run, screenshots for visual work.</li>
-<li>No build output, .deb files, logs, secrets or private addresses.</li>
-<li>Update the docs in the same pull request, including known limits.</li></ul>
-<h2>Contributing without writing Rust</h2>
-<ul><li><strong>Test on real hardware.</strong> Brightness keys, Bluetooth, printers, battery, unusual displays — a clear report from a machine Markhor has never met is worth more than a feature.</li>
-<li><strong>Share a theme.</strong> A preset is a TOML file, not a package. If it stays readable in light and dark, it is a candidate for the shipped examples.</li>
-<li><strong>Fix the documentation.</strong> If a guide made you guess, the guide is wrong. Say where you got stuck.</li>
-<li><strong>Screenshot the defect.</strong> Spacing, clipping and contrast arguments end quickly when there is a picture with the version and text size noted.</li></ul>
-<h2>House rules</h2>
-<ul><li>Tokens, not numbers. New value? Add a token and document it.</li>
-<li>One balanced spacing system; measure it in screenshots.</li>
-<li>No dead toggles, no faked readings, no fake success messages.</li>
-<li>Real controls with preview and Apply/Cancel; human-readable names.</li>
-<li>Never ask for permission unless genuinely required. The GUI never runs as root.</li>
-<li>No black or white broken spaces, light or dark, compositor on or off.</li>
-<li>No Apple code, artwork, fonts or assets, ever.</li></ul>
-<p>Full text: <a href="{GH}/blob/dev/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>"""))
+ wrap(h1("Contributing","A clear bug report is a real contribution, not an annoyance.")+f"""
+{chips("Branch: dev","GPL-3.0-or-later","Hobby project","Errors expected")}
+<div class="card-grid md:grid-cols-2">
+<div class="card"><h3>Report an issue</h3>{bullets("Version (<code>markhor --version</code>), distro, compositor on or off.","What you did, expected, got. Screenshot for anything visual.","Also with default config? Rename <code>~/.config/markhor</code> aside — never delete it.","Logs with passwords and private details removed.")}</div>
+<div class="card"><h3>Pull requests</h3>{bullets("From <strong>dev</strong>, to <strong>dev</strong>. No main workflow.","One change; say how you tested it — counts, proofs, screenshots.","No build output, .debs, logs, secrets or private addresses.","Docs and known limits in the same request.")}</div>
+<div class="card"><h3>Without writing Rust</h3>{bullets("<strong>Real hardware:</strong> brightness, Bluetooth, printers, battery.","<strong>Themes:</strong> a TOML file, readable in light and dark.","<strong>Docs:</strong> if a guide made you guess, the guide is wrong.","<strong>Screenshots:</strong> version and text size noted.")}</div>
+<div class="card"><h3>House rules</h3>{bullets("Tokens, not numbers. One spacing system, measured.","No dead toggles, faked readings or fake success.","Preview with Apply/Cancel; human-readable names.","GUI never root. No Apple code, artwork, fonts or assets.")}</div>
+</div>
+<p>Full text: <a href="{GH}/blob/dev/CONTRIBUTING.md">CONTRIBUTING.md</a> · <a href="blog-roadmap-contributing.html">Roadmap, without the promises</a></p>"""))
+
 
 # ---------- Donate / FAQ / Licence / About / 404 ----------
 page("donate.html","Donate","Markhor donation links are not set up yet. Here is what actually helps right now.",
  wrap(h1("Donate","Honest answer first: there is nowhere to send money yet.")+f"""
-<p>Donation links for Markhor have not been set up. Rather than invent a button, an account, or a payment link that goes somewhere unverified, this page says so. When Mahtab sets up official links, they will appear here and in the repository — and only there. If you see a Markhor donation link anywhere else, it is not ours.</p>
-<h2>What helps more than money right now</h2>
+<p>No donation links exist, so this page invents none. When Mahtab sets up official links they will appear here and in the repository — only there. A Markhor donation link anywhere else is not ours.</p>
 <div class="card-grid sm:grid-cols-3">
-{card("sparkles","Star it","A star on GitHub is how other people find a small project.",GH)}
-{card("monitor","Test it","Real hardware and other distros are exactly what 0.1.1 has not seen enough of.","guide-install.html")}
-{card("users","Fix something","Issues, themes, docs and code, all to the dev branch.","contributing.html")}
+{card("sparkles","Star it","How other people find a small project.",GH)}
+{card("monitor","Test it","Real hardware is what 0.1.1 lacks most.","guide-install.html")}
+{card("users","Fix something","Issues, themes, docs, code — to dev.","contributing.html")}
 </div>
-<h2>What support would actually buy</h2>
-<p>Not salaries and not a roadmap. The realistic list for a project this size is test hardware Markhor has never met — laptops with brightness keys, Bluetooth and printers attached — plus the ordinary costs of keeping builds and downloads available. That is stated now, before any link exists, so that if one appears you already know what it is for. No feature will ever be held back for donors: the licence makes that impossible anyway.</p>
-<h2>Why no links yet</h2>
-<p>Markhor is a hobby project by one person, and 0.1 shipped in December 2026. Taking money before there is a proper, verified channel for it would be the wrong order. This page is structured so the links can be added the day they exist.</p>
-<p>Markhor is free software and stays that way either way: GPL-3.0-or-later, no paid edition, nothing held back.</p>"""))
+<div class="card block-top"><h3>If links ever appear</h3>{bullets("For test hardware and keeping builds available — not salaries, not a roadmap.","No feature held back for donors. GPL-3.0-or-later makes that impossible anyway.","Free software either way: no paid edition, nothing held back.")}</div>"""))
 
 QA = [
- ("Where do I download it?",f"Markhor 0.1.1 is published as the <a class=\"underline\" href=\"{REL011}\">v0.1.1 GitHub Release</a>: <a class=\"underline\" href=\"{DEB_URL}\">markhor_0.1.1_amd64.deb</a> ({SIZE}), <a class=\"underline\" href=\"{SUMS_URL}\">SHA256SUMS-0.1.1</a> and <a class=\"underline\" href=\"{MANUAL_URL}\">markhor-manual.pdf</a>. Verify the SHA-256 (<code class=\"break-all\">{SHA}</code>) before installing — the <a class=\"underline\" href=\"downloads.html\">downloads page</a> has the requirements and the no-warranty notice. Do not use a 0.1 package."),
- ("Is it stable?","No — 0.1 was the first tagged release of a hobby project and 0.1.1 is a same-day fix release. It is usable and heavily proof-tested, with hundreds of unit tests and scripted screenshot gates, but expect rough edges and bugs the proofs did not catch. Keep your previous session installed."),
- ("Does it support Wayland?","No. Markhor is an X11 session with its own window manager and compositor. It does not replace a Wayland compositor, and no Wayland session is promised."),
- ("Which distros?","The .deb targets Debian and Ubuntu, amd64, and that is where testing has mainly happened — including compositor-off remote sessions. You can build from source elsewhere; expect to find bugs, and please report them."),
- ("Is there a Markhor operating system?","Not yet, and not on this site. This is the desktop. A separate Markhor OS is planned for later and will have its own site when there is something real to show; there is no ISO to download today."),
- ("Is this affiliated with Apple?","No. Markhor is an independent open-source project by NXTSDEV, not affiliated with, endorsed by, or sponsored by Apple Inc. It is macOS-inspired and contains no Apple code, artwork, fonts or assets. Its name, logo and feature names are its own."),
- ("Was it written by AI?","Partly, and stated plainly. AI-assisted coding, human-directed by Mahtab: design decisions, testing, screenshots sent back for fixes, and the final say are human; a lot of the code is written with AI assistance, then built, tested and proof-gated. You can run the tests and proofs yourself."),
- ("Will it replace my current desktop?","No. It installs as an extra session in your display manager. Your existing desktop stays installed and selectable, and removing Markhor leaves your configuration alone."),
- ("Why does the login screen still look like LightDM?","Markhor ships no display-manager greeter yet. The customisable login screen is its PAM lock screen; opt-in greeter styling files ship in /usr/share/markhor/greeter, never auto-applied."),
- ("Can I change how it looks?","Almost everything. Colours, radii, spacing, row heights, durations, Dock behaviour, hot corners and the lock screen are live-reloaded TOML tokens, with a Theme Editor in Settings. See the customisation guide."),
- ("Does it work in a remote or virtual session?","Yes, and that path is tested on purpose. Compositor-off rendering — as in RDP or Xvfb sessions — is a first-class configuration with its own proof screenshots, not a degraded fallback. comp_mode in ~/.config/markhor/wm.toml takes auto, on or off."),
- ("What happens if a component crashes?","The session supervisor restarts it. Markhor is many small processes rather than one monolith, and plugins get the same supervision. That is not a promise that nothing can go wrong — it is a first release — but one component failing should not end your session."),
- ("Where is my configuration, and can I back it up?","Plain TOML in ~/.config/markhor/, created on first write, with data in ~/.local/share/markhor/. Copying the config directory is a complete backup of your customisation, and removing the package leaves both alone."),
- ("Can I use my own apps?","Yes. Markhor is a session, not a walled garden: your existing X11 applications run in it, the Markhor Store installs from apt through PackageKit, and GTK3 choosers, Qt apps and ScreenCast get theme and portal integration — honestly, not a fully Markhor-drawn surface yet."),
+ ("Where do I download it?",f"The <a class=\"underline\" href=\"{REL011}\">v0.1.1 GitHub Release</a>: <a class=\"underline\" href=\"{DEB_URL}\">markhor_0.1.1_amd64.deb</a> ({SIZE}), <a class=\"underline\" href=\"{SUMS_URL}\">SHA256SUMS-0.1.1</a>, <a class=\"underline\" href=\"{MANUAL_URL}\">manual PDF</a>. Verify SHA-256 <code class=\"break-all\">{SHA}</code>. Not 0.1."),
+ ("Is it stable?","No. 0.1 was the first release of a hobby project; 0.1.1 is a same-day fix. Proof-tested, but expect rough edges. Keep your previous session."),
+ ("Does it support Wayland?","No. X11 only, its own window manager and compositor. No Wayland session is promised."),
+ ("Which distros?","Debian and Ubuntu, amd64, for the .deb — where testing mainly happened. Build from source elsewhere; expect bugs, please report them."),
+ ("Is there a Markhor operating system?","Not yet. This is the desktop; there is no ISO today."),
+ ("Is this affiliated with Apple?","No. Independent, by NXTSDEV; not affiliated with, endorsed by, or sponsored by Apple Inc. No Apple code, artwork, fonts or assets."),
+ ("Was it written by AI?","Partly, stated plainly: AI-assisted coding, human-directed by Mahtab. Design, testing and the final say are human; run the tests and proofs yourself."),
+ ("Will it replace my current desktop?","No. An extra session in your display manager. Removing it leaves your configuration alone."),
+ ("Why does login still look like LightDM?","No own greeter yet. The customisable screen is the PAM lock screen; opt-in styling ships in /usr/share/markhor/greeter, never auto-applied."),
+ ("Can I change how it looks?","Almost everything: 220 metric tokens plus theme colours, live-reloaded, with a Theme Editor. See the customisation guide."),
+ ("Remote or virtual session?","Yes, tested on purpose. Compositor-off is first-class; comp_mode in ~/.config/markhor/wm.toml takes auto, on or off."),
+ ("What if a component crashes?","The supervisor restarts it — many small processes, plugins included. Not a promise nothing can go wrong."),
+ ("Where is my configuration?","Plain TOML in ~/.config/markhor/, data in ~/.local/share/markhor/. Copying the config directory is a complete backup."),
+ ("Can I use my own apps?","Yes. Existing X11 apps run in it; the Store uses apt/PackageKit. GTK3 choosers, Qt and ScreenCast get theme/portal integration, not a fully Markhor-drawn surface."),
  ("How much does it cost?","Nothing. GPL-3.0-or-later, no paid edition. Donation links are not set up yet."),
 ]
 page("faq.html","FAQ","Is Markhor stable, does it do Wayland, is there an OS, was it AI-assisted — answered honestly.",
  f'<div class="m-page">{h1("Questions","Short answers, including the ones that are no.")}<div class="card-grid">'
  + "".join(f'<details class="card"><summary class="cursor-pointer font-semibold">{q}</summary><p class="card-lead text-msub dark:text-dsub">{a}</p></details>' for q,a in QA)
- + "</div></div>")
+ + f'</div><p class="block-top text-sm text-msub dark:text-dsub">Longer version: <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div>',
+ kind="faq", qa=QA)
 
 page("licence.html","Licence and credits","Markhor is GPL-3.0-or-later. WhiteSur, MacTahoe, Lucide, Feather, Bootstrap Icons and Inter credits.",
  wrap(h1("Licence and credits")+f"""
-<p>Markhor's own code, artwork, wallpapers, app icons and logo are <strong>GPL-3.0-or-later</strong>, © NXTSDEV and contributors. This website is GPL-3.0. Bundled third-party assets keep their own licences; every one allows redistribution and modification, and share-alike assets stay under their own licence.</p>
+<p>Markhor's code, artwork, wallpapers, icons and logo: <strong>GPL-3.0-or-later</strong>, © NXTSDEV and contributors. This website: GPL-3.0. Bundled assets keep their own licences.</p>
 <table><tr><th>Project</th><th>Author</th><th>Licence</th></tr>
 <tr><td><a href="https://github.com/vinceliuice/WhiteSur-icon-theme">WhiteSur icon theme</a></td><td>Vince Liuice</td><td>GPL-3.0</td></tr>
 <tr><td><a href="https://github.com/vinceliuice/MacTahoe-icon-theme">MacTahoe icon theme</a></td><td>Vince Liuice</td><td>GPL-3.0</td></tr>
 <tr><td><a href="https://github.com/vinceliuice/WhiteSur-cursors">WhiteSur cursors</a></td><td>Vince Liuice</td><td>GPL-3.0</td></tr>
 <tr><td><a href="https://github.com/lucide-icons/lucide">Lucide icons</a></td><td>Lucide Contributors</td><td>ISC</td></tr>
-<tr><td><a href="https://github.com/feathericons/feather">Feather icons</a> (Lucide subset)</td><td>Cole Bemis</td><td>MIT</td></tr>
+<tr><td><a href="https://github.com/feathericons/feather">Feather icons</a></td><td>Cole Bemis</td><td>MIT</td></tr>
 <tr><td><a href="https://github.com/twbs/icons">Bootstrap Icons</a></td><td>The Bootstrap Authors</td><td>MIT</td></tr>
-<tr><td><a href="https://github.com/rsms/inter">Inter</a> (system font, not bundled)</td><td>Rasmus Andersson</td><td>SIL OFL 1.1</td></tr>
-<tr><td>Rust dependencies</td><td>crates.io authors</td><td>MIT / Apache-2.0 / BSD / Zlib and others</td></tr></table>
-<p>No sounds, fonts or third-party source code are bundled with the desktop. Full audit, pinned commits and hashes: <a href="{GH}/blob/dev/THIRD_PARTY.md">THIRD_PARTY.md</a>. This site uses a Lucide icon subset (ISC), Markhor's own logo, wallpapers and screenshots, and Tailwind CSS (MIT) at build time.</p>
+<tr><td><a href="https://github.com/rsms/inter">Inter</a> (system font)</td><td>Rasmus Andersson</td><td>SIL OFL 1.1</td></tr>
+<tr><td>Rust dependencies</td><td>crates.io authors</td><td>MIT / Apache-2.0 / BSD / Zlib, others</td></tr></table>
+<p>No sounds, fonts or third-party source bundled. Pinned commits and hashes: <a href="{GH}/blob/dev/THIRD_PARTY.md">THIRD_PARTY.md</a>. This site: Lucide subset (ISC), Markhor's own art, Tailwind CSS (MIT) at build time.</p>
 <h2>No warranty and no liability</h2>
 {LEGAL}
-{MANUAL_BLURB}
+<p><a href="{MANUAL_URL}"><strong>Complete manual (PDF)</strong></a> — 46 pages, licence and no-liability terms included.</p>
 <h2>Disclaimer</h2>
-<p>Markhor is an independent open-source project by NXTSDEV. It is not affiliated with, endorsed by, or sponsored by Apple Inc. macOS and other Apple product names are trademarks of Apple Inc., mentioned only to describe what inspired the design. Third-party names and icons in the credited icon themes belong to their respective owners and are used only to identify the applications they launch.</p>"""))
+<p>Independent open-source project by NXTSDEV, not affiliated with, endorsed by, or sponsored by Apple Inc. macOS and other Apple names are trademarks of Apple Inc., mentioned only to describe inspiration. Third-party names in credited icon themes belong to their owners.</p>"""))
 
 page("about.html","About NXTSDEV","Markhor is made by Mahtab, NXTSDEV — a hobby desktop, human-directed, AI-assisted.",
  wrap(h1("About","Markhor is made by Mahtab, working as NXTSDEV.")+f"""
-<p>It began as a hobby: could one person build the desktop they actually wanted — familiar, calm, and customisable down to the last radius — instead of theming someone else's? Well over two hundred numbered development versions later, 0.1 is the first release with a name of its own.</p>
-<p>The name matters. The markhor is the national animal of Pakistan, a wild goat that climbs where other things do not. Minder, Moonlight, Markpad, Mission Deck, Places, Hot Edges and the Magic Lamp follow the same idea: familiar enough to use on day one, honest enough to be ours.</p>
-<h2>How the work is done</h2>
-<p>AI-assisted coding, human-directed. Design, direction, testing and the final say are human; a lot of the code is written with AI assistance and then has to survive unit tests, scripted screenshot gates, spacing audits and a person looking at the result and saying no. Known limits are written down in the repository rather than smoothed over, on this site as well.</p>
-<h2>What NXTSDEV is, and is not</h2>
-<p>A name for one person's work, not a company with a support desk. There are no employees, no investors, no telemetry, no account to create and nothing to sell you. Markhor exists because its author wanted this desktop to exist, it is GPL-3.0-or-later so it can outlive his interest in it, and the known limits are published because a hobby project that hides them wastes other people's evenings.</p>
-<p>If that sounds small, it is — deliberately. Small, honest and finished in numbered steps beats a roadmap of promises.</p>
+{stats(("Dec 2026","started, and released"),("0.0.249","development versions first"),("1","person, no support desk"),("0","telemetry, accounts, ads"))}
+<div class="card-grid md:grid-cols-2">
+<div class="card"><h3>Why</h3><p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">A hobby question: could one person build the desktop they actually wanted — familiar, calm, customisable to the last radius — instead of theming someone else's? The markhor, Pakistan's national animal, climbs where other things do not.</p></div>
+<div class="card"><h3>How</h3><p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">AI-assisted coding, human-directed. Design, testing and the final say are human; code must survive tests, screenshot gates, spacing audits and a person saying no. Known limits are published, not smoothed over.</p></div>
+</div>
 <h2>Find the project</h2>
 <ul><li><a href="{GH}">github.com/mahtab2003/Markhor</a> — branch <code>dev</code></li>
-<li><a href="{GH}/issues">Issues</a> — bug reports welcome</li>
-<li><a href="contributing.html">Contributing</a> — how to help</li></ul>
-<p>No user counts, download figures or testimonials are claimed here, because there are none to claim yet. 0.1 is where it starts.</p>"""))
+<li><a href="{GH}/issues">Issues</a> · <a href="contributing.html">Contributing</a> · <a href="blog-the-names.html">Why the names?</a></li></ul>
+<p>No user counts, downloads or testimonials claimed — there are none to claim yet. GPL-3.0-or-later, so it can outlive its author's interest.</p>"""))
+
 
 page("404.html","Page not found","That page is not here.",
  f'<div class="m-page text-center"><img src="assets/logo/markhor-circle.svg" alt="" class="mx-auto h-24 w-24 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="mx-auto hidden h-24 w-24 dark:block">'
  f'<h1 class="mt-6 text-4xl font-bold tracking-tight">This Place is empty.</h1><p class="mt-3 text-msub dark:text-dsub">That page does not exist — or does not exist yet.</p>'
  f'<div class="mt-8 flex flex-wrap justify-center gap-3"><a class="{BTN}" href="index.html">Home</a><a class="{BTN2}" href="downloads.html">Downloads</a></div></div>')
-print("built")
+make_assets()
+print("built", len(PAGES), "pages")

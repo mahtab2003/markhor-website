@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The apps tour — Markhor</title>
+<meta name="description" content="Nineteen first-party apps, local files first, no accounts — what each one really does and where it stops.">
+<link rel="canonical" href="https://markhor.nxtsdev.com/blog-apps-tour.html">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="Mahtab Hassan (NXTSDEV)">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Markhor">
+<meta property="og:locale" content="en_GB"><meta property="og:url" content="https://markhor.nxtsdev.com/blog-apps-tour.html">
+<meta property="og:title" content="The apps tour — Markhor"><meta property="og:description" content="Nineteen first-party apps, local files first, no accounts — what each one really does and where it stops.">
+<meta property="og:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Markhor desktop in light mode, with menu bar and widgets">
+<meta property="article:published_time" content="2026-12-17"><meta property="article:modified_time" content="2026-12-17"><meta property="article:author" content="Mahtab Hassan"><meta property="article:section" content="Desktop"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The apps tour — Markhor"><meta name="twitter:description" content="Nineteen first-party apps, local files first, no accounts — what each one really does and where it stops.">
+<meta name="twitter:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta name="twitter:image:alt" content="The Markhor desktop in light mode">
+<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://markhor.nxtsdev.com/#nxtsdev","name":"NXTSDEV","url":"https://markhor.nxtsdev.com/about.html","logo":{"@type":"ImageObject","url":"https://markhor.nxtsdev.com/assets/logo/markhor-circle-512.png"},"sameAs":["https://github.com/mahtab2003/Markhor"]},{"@type":"WebSite","@id":"https://markhor.nxtsdev.com/#website","url":"https://markhor.nxtsdev.com/","name":"Markhor","description":"Markhor, a macOS-inspired desktop environment for Linux (X11), written in Rust, by NXTSDEV.","inLanguage":"en","publisher":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markhor.nxtsdev.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markhor.nxtsdev.com/blog.html"},{"@type":"ListItem","position":3,"name":"The apps tour","item":"https://markhor.nxtsdev.com/blog-apps-tour.html"}]},{"@type":"BlogPosting","headline":"The apps tour","description":"Nineteen first-party apps, local files first, no accounts — what each one really does and where it stops.","url":"https://markhor.nxtsdev.com/blog-apps-tour.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://markhor.nxtsdev.com/blog-apps-tour.html"},"datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Person","name":"Mahtab Hassan","worksFor":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"}},"publisher":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"},"image":"https://markhor.nxtsdev.com/assets/screenshots/notes-app.png","articleSection":"Desktop","wordCount":579,"inLanguage":"en","isPartOf":{"@id":"https://markhor.nxtsdev.com/#website"},"about":{"@id":"https://markhor.nxtsdev.com/#markhor"}}]}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('markhor-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body class="bg-mbg text-mtext antialiased dark:bg-dbg dark:text-dtext">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-msurface focus:p-3 dark:focus:bg-dsurface">Skip to content</a>
+<header class="glass sticky top-0 z-40 border-b border-mborder/70 dark:border-dborder/70">
+<div class="m-gutter mx-auto flex h-14 m-shell items-center gap-2">
+<a href="index.html" class="flex shrink-0 items-center gap-2.5 font-bold tracking-tight">
+<img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">
+<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1.1</span></a>
+<nav class="ml-auto hidden items-center lg:flex" aria-label="Main"><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="preview.html">Preview</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="downloads.html">Downloads</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="releases.html">Releases</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="guides.html">Guides</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="blog.html">Blog</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="faq.html">FAQ</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="donate.html">Donate</a>
+<a class="ml-2 rounded-full bg-maccent px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110 dark:bg-daccent" href="https://github.com/mahtab2003/Markhor">GitHub</a></nav>
+<div class="ml-auto flex items-center gap-1 lg:ml-2">
+<button id="theme" type="button" aria-label="Toggle light or dark theme" class="rounded-full p-2 hover:bg-black/5 dark:hover:bg-white/10"><span class="dark:hidden"><svg
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+</svg></span><span class="hidden dark:inline"><svg
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg></span></button>
+<button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" aria-haspopup="dialog" class="rounded-full p-2 hover:bg-black/5 dark:hover:bg-white/10 lg:hidden"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div>
+</header>
+<div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+<div class="flex items-center gap-2.5 border-b border-mborder/70 p-4 dark:border-dborder/70">
+<img src="assets/logo/markhor-circle.svg" alt="" class="h-9 w-9 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-9 w-9 dark:block">
+<div class="leading-tight"><p class="font-bold tracking-tight">Markhor</p><p class="text-xs text-msub dark:text-dsub">0.1.1 · Linux (X11) · Rust</p></div>
+<button id="drawer-close" type="button" aria-label="Close menu" class="ml-auto rounded-full bg-black/5 p-2 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav class="space-y-1 p-3" aria-label="Menu"><a class="drawer-link" href="preview.html"><span class="drawer-icon"><svg
+  class="lucide lucide-image"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+</svg></span>Preview<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a><a class="drawer-link" href="downloads.html"><span class="drawer-icon"><svg
+  class="lucide lucide-zap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+</svg></span>Downloads<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a><a class="drawer-link" href="releases.html"><span class="drawer-icon"><svg
+  class="lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" />
+</svg></span>Releases<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a><a class="drawer-link" href="guides.html"><span class="drawer-icon"><svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg></span>Guides<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a><a class="drawer-link" href="blog.html"><span class="drawer-icon"><svg
+  class="lucide lucide-globe"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</svg></span>Blog<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a><a class="drawer-link" href="faq.html"><span class="drawer-icon"><svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></span>FAQ<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a><a class="drawer-link" href="donate.html"><span class="drawer-icon"><svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg></span>Donate<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a><a class="drawer-link" href="archives.html"><span class="drawer-icon"><svg
+  class="lucide lucide-folder"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg></span>Archives<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a><a class="drawer-link" href="contributing.html"><span class="drawer-icon"><svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+</svg></span>Contributing<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a><a class="drawer-link" href="about.html"><span class="drawer-icon"><svg
+  class="lucide lucide-monitor"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" />
+</svg></span>About NXTSDEV<span class="ml-auto text-msub dark:text-dsub"><svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></a></nav>
+<div class="mt-auto border-t border-mborder/70 p-4 dark:border-dborder/70">
+<a class="flex items-center justify-center gap-2 rounded-full bg-maccent px-5 py-3 font-semibold text-white dark:bg-daccent" href="https://github.com/mahtab2003/Markhor"><svg
+  class="lucide lucide-cpu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="16" height="16" x="4" y="4" rx="2" />
+  <rect width="6" height="6" x="9" y="9" rx="1" />
+  <path d="M15 2v2" />
+  <path d="M15 20v2" />
+  <path d="M2 15h2" />
+  <path d="M2 9h2" />
+  <path d="M20 15h2" />
+  <path d="M20 9h2" />
+  <path d="M9 2v2" />
+  <path d="M9 20v2" />
+</svg> Markhor on GitHub</a>
+<p class="mt-3 text-center text-xs leading-relaxed text-msub dark:text-dsub">Free software, GPL-3.0-or-later.<br>A hobby project by NXTSDEV.</p>
+</div></aside>
+<main id="main"><div class="prose-m m-page"><article><p class="post-meta text-sm font-semibold text-msub dark:text-dsub"><span class="chip">Desktop</span><time datetime="2026-12-17">17 December 2026</time><span>· 3 min read · Mahtab, NXTSDEV</span></p><div class="mt-3"><h1 class="text-4xl font-bold tracking-tight sm:text-5xl">The apps tour</h1><p class="mt-4 text-lg leading-relaxed text-msub dark:text-dsub">Nineteen first-party apps, local files first, no accounts — what each one really does and where it stops.</p></div>
+<p>A desktop with a window manager and no apps is a demo. Markhor ships nineteen first-party apps — Notes, Calendar, Reminders, Photos, Music, Player, Podcasts, Voice Notes, Contacts, Maps, Clock, Weather, Calculator, Preview, Screenshot, Fonts, Sticky Notes, Widgets and the Markhor Store — plus a terminal that splits. The shared rules: local files first, no account to create, no telemetry, global menus in the menu bar, and honest empty states instead of fake content. This tour covers the ones you will touch daily, with the limits included.</p>
+<figure class="overflow-hidden rounded-card border border-mborder bg-msurface shadow-window dark:border-dborder dark:bg-dsurface"><div class="flex items-center gap-2 border-b border-mborder px-3.5 py-2.5 dark:border-dborder" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-close"></span><span class="h-3 w-3 rounded-full bg-min"></span><span class="h-3 w-3 rounded-full bg-max"></span></div><a href="assets/screenshots/minder.png"><img src="assets/screenshots/minder.png" alt="Minder file manager" loading="lazy" class="w-full"></a><figcaption class="shot-caption text-sm text-msub dark:text-dsub">Minder: tabs, four views, tags, Quick Peek.</figcaption></figure>
+<h2>Minder and Moonlight</h2>
+<p>Minder is the file manager: tabs, icon, list, column and gallery views, tags, smart folders, Quick Peek previews, a real freedesktop Trash that restores to original paths, and drag and drop. Moonlight is the search box that also does arithmetic. Type <code>2+3*4</code>, <code>10 km to mi</code> or <code>100 c to f</code> and the answer is the top result, from a real recursive-descent calculator rather than an eval. The same box searches applications, files in your home directory, notes and contacts.</p>
+<figure class="overflow-hidden rounded-card border border-mborder bg-msurface shadow-window dark:border-dborder dark:bg-dsurface"><div class="flex items-center gap-2 border-b border-mborder px-3.5 py-2.5 dark:border-dborder" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-close"></span><span class="h-3 w-3 rounded-full bg-min"></span><span class="h-3 w-3 rounded-full bg-max"></span></div><a href="assets/screenshots/moonlight.png"><img src="assets/screenshots/moonlight.png" alt="Moonlight search" loading="lazy" class="w-full"></a><figcaption class="shot-caption text-sm text-msub dark:text-dsub">Moonlight — apps, files, notes, contacts, sums.</figcaption></figure>
+<h2>Notes, Calendar, Reminders</h2>
+<p>Notes are real Markdown files with autosave, folders and nested subfolders, search, checklists, tables and inline images — rendered styled, stored plain, so your notes outlive the app. Calendar has Day, Week, Month and Year views, all-day and multi-day events, ICS import and export, and alarms that fire even when the app is closed, because the session checks. Reminders adds nested subtasks, tags, repeats and smart lists. The limits are stated in the feature matrix: no cloud sync, no CalDAV, no location reminders, because Markhor has no account system or location service and will not fake either.</p>
+<figure class="overflow-hidden rounded-card border border-mborder bg-msurface shadow-window dark:border-dborder dark:bg-dsurface"><div class="flex items-center gap-2 border-b border-mborder px-3.5 py-2.5 dark:border-dborder" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-close"></span><span class="h-3 w-3 rounded-full bg-min"></span><span class="h-3 w-3 rounded-full bg-max"></span></div><a href="assets/screenshots/calendar-app.png"><img src="assets/screenshots/calendar-app.png" alt="Calendar app" loading="lazy" class="w-full"></a><figcaption class="shot-caption text-sm text-msub dark:text-dsub">Calendar — local store, ICS in and out.</figcaption></figure>
+<h2>Weather, Calculator, Store</h2>
+<p>Weather uses Open-Meteo with no API key: current conditions, hourly and multi-day forecasts, radar tiles over OpenStreetMap, and severe alerts where a free feed exists — for US places, via the National Weather Service. Elsewhere it says alerts are unavailable rather than inventing them, and offline it shows its cache honestly. Calculator keeps a persistent history and a Convert mode; currency rates come from keyless public sources, cached with their dates labelled, never guessed.</p>
+<p>The Markhor Store is apt and PackageKit underneath. The GUI never runs as root: privileged work goes through polkit, in Markhor's own authentication sheet, and your password goes only to polkit's helper. Previews list what will actually change.</p>
+<figure class="overflow-hidden rounded-card border border-mborder bg-msurface shadow-window dark:border-dborder dark:bg-dsurface"><div class="flex items-center gap-2 border-b border-mborder px-3.5 py-2.5 dark:border-dborder" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-close"></span><span class="h-3 w-3 rounded-full bg-min"></span><span class="h-3 w-3 rounded-full bg-max"></span></div><a href="assets/screenshots/weather-app.png"><img src="assets/screenshots/weather-app.png" alt="Weather app" loading="lazy" class="w-full"></a><figcaption class="shot-caption text-sm text-msub dark:text-dsub">Weather — no key, no account, honest offline state.</figcaption></figure>
+<h2>The rest of the shelf</h2>
+<p>Music plays a local library with playlists and a ten-band equaliser. Photos, Player, Podcasts and Voice Notes cover media without a streaming account. Contacts, Maps, Clock, Preview, Screenshot, Fonts, Sticky Notes and Widgets fill the corners. The terminal splits side by side or stacked, each pane opening where you already are; without tmux it opens as a single pane and says so. <code>markhorctl</code> scripts the session over IPC, and plugins are supervised processes, restarted if they crash.</p>
+<figure class="overflow-hidden rounded-card border border-mborder bg-msurface shadow-window dark:border-dborder dark:bg-dsurface"><div class="flex items-center gap-2 border-b border-mborder px-3.5 py-2.5 dark:border-dborder" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-close"></span><span class="h-3 w-3 rounded-full bg-min"></span><span class="h-3 w-3 rounded-full bg-max"></span></div><a href="assets/screenshots/store-app.png"><img src="assets/screenshots/store-app.png" alt="Markhor Store" loading="lazy" class="w-full"></a><figcaption class="shot-caption text-sm text-msub dark:text-dsub">The Store. apt underneath, polkit for privilege.</figcaption></figure>
+<h2>What the apps are not</h2>
+<p>They are not clones of anyone's cloud suite, and the per-app feature matrix in the repository lists every gap with a technical or legal reason — a row with no reason is treated as a defect. Your existing X11 applications run alongside them; Markhor is a session, not a walled garden. If an app is too basic for your work, use yours, and tell us what was missing.</p><div class="card block-top"><h3>More from the blog</h3><p class="card-lead text-sm text-msub dark:text-dsub"><a class="underline" href="blog-login-redesign.html">The 0.1.2 login redesign</a> · <a class="underline" href="blog-markhor-0-1-1.html">What a real server caught</a> · <a class="underline" href="blog-markhor-0-1.html">Markhor 0.1</a> · <a class="underline" href="blog-everything-a-token.html">Everything is a token</a> · <a class="underline" href="blog-customisation-deep-dive.html">Customisation, deep dive</a> · <a class="underline" href="blog-honest-limits.html">Honest limits</a> · <a class="underline" href="blog-the-names.html">Close but ours</a> · <a class="underline" href="blog-roadmap-contributing.html">Roadmap, without the promises</a></p></div></article></div></main>
+<footer class="border-t border-mborder dark:border-dborder">
+<div class="m-page grid m-shell gap-8 sm:grid-cols-2 lg:grid-cols-5">
+<div><div class="flex items-center gap-2.5 font-bold"><img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">Markhor</div>
+<p class="mt-3 text-sm leading-relaxed text-msub dark:text-dsub">A macOS-inspired desktop environment for Linux (X11), written in Rust. By NXTSDEV.</p></div>
+<nav aria-label="Desktop"><h2 class="text-sm font-semibold">Desktop</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub"><li><a class="hover:underline" href="preview.html">Preview</a></li><li><a class="hover:underline" href="downloads.html">Downloads</a></li><li><a class="hover:underline" href="releases.html">Releases</a></li><li><a class="hover:underline" href="archives.html">Archives</a></li></ul></nav><nav aria-label="Learn"><h2 class="text-sm font-semibold">Learn</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub"><li><a class="hover:underline" href="guides.html">Guides</a></li><li><a class="hover:underline" href="guide-install.html">Install guide</a></li><li><a class="hover:underline" href="guide-customisation.html">Customisation</a></li><li><a class="hover:underline" href="guide-development.html">Development</a></li></ul></nav><nav aria-label="Project"><h2 class="text-sm font-semibold">Project</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub"><li><a class="hover:underline" href="blog.html">Blog</a></li><li><a class="hover:underline" href="contributing.html">Contributing</a></li><li><a class="hover:underline" href="donate.html">Donate</a></li><li><a class="hover:underline" href="faq.html">FAQ</a></li></ul></nav><nav aria-label="About"><h2 class="text-sm font-semibold">About</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub"><li><a class="hover:underline" href="about.html">NXTSDEV</a></li><li><a class="hover:underline" href="licence.html">Licence and credits</a></li><li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor">GitHub</a></li><li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor/issues">Issues</a></li></ul></nav></div>
+<div class="m-gutter mx-auto m-shell space-y-2 border-t border-mborder py-6 text-xs leading-relaxed text-msub dark:border-dborder dark:text-dsub">
+<p>Markhor is free software under the GPL-3.0-or-later. This website is GPL-3.0. UI icons: Lucide (ISC). See <a class="underline" href="licence.html">licence and credits</a>.</p>
+<p><strong>No warranty, no liability.</strong> Markhor is a hobby project, provided “AS IS” without warranty of any kind. NXTSDEV, Mahtab Hassan and the contributors retain no liability for any damages of any sort — including data loss, system or hardware damage and financial loss — even if advised of the possibility. Use it entirely at your own risk and back up your data first. <a class="underline" href="licence.html">Full notice</a> · <a class="underline" href="assets/markhor-manual.pdf">Manual (PDF)</a></p>
+<p>Markhor is an independent open-source project by NXTSDEV. It is not affiliated with, endorsed by, or sponsored by Apple Inc. macOS is a trademark of Apple Inc., mentioned only to describe what inspired the design. Markhor contains no Apple code, artwork, fonts or assets.</p>
+</div></footer>
+<script>
+document.getElementById('theme').onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('markhor-theme',d?'dark':'light')}catch(e){}};
+var m=document.getElementById('menu'),d=document.getElementById('drawer'),
+ bd=document.getElementById('drawer-backdrop'),x=document.getElementById('drawer-close'),open=false;
+function setDrawer(o){open=o;d.classList.toggle('open',o);bd.classList.toggle('open',o);
+ d.setAttribute('aria-hidden',String(!o));m.setAttribute('aria-expanded',String(o));
+ document.body.classList.toggle('drawer-locked',o);
+ ['header','main','footer'].forEach(function(s){var e=document.querySelector(s);if(e&&'inert' in e)e.inert=o});
+ if(o){x.focus()}else{m.focus()}}
+m.onclick=function(){setDrawer(true)};
+x.onclick=function(){setDrawer(false)};
+bd.onclick=function(){setDrawer(false)};
+d.addEventListener('click',function(e){if(e.target.closest('a'))setDrawer(false)});
+document.addEventListener('keydown',function(e){if(!open)return;
+ if(e.key==='Escape'){setDrawer(false);return}
+ if(e.key!=='Tab')return;
+ var f=[].slice.call(d.querySelectorAll('a[href],button')).filter(function(el){return el.offsetParent!==null});
+ if(!f.length)return;var first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+addEventListener('resize',function(){if(open&&innerWidth>=1024)setDrawer(false)});
+</script>
+</body></html>
