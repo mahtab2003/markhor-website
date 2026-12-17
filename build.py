@@ -105,6 +105,16 @@ def seo_head(slug, title, desc, kind="page", post=None, qa=None):
          "primaryImageOfPage":SITE+"/assets/og-image.png"})
     if slug in ("index.html","downloads.html","releases.html","preview.html"): graph.append(_app())
     if slug in ("index.html","guide-development.html","contributing.html"): graph.append(_source())
+    if slug=="index.html":
+        graph.append({"@type":"VideoObject","@id":SITE+"/#elements-video",
+         "name":"Markhor Desktop — Elements",
+         "description":"An 85-second animated tour of the Markhor design system: tokens, the glass Dock, Settings, wallpapers and apps. Motion graphics rendered from the desktop's real tokens, logo, icons and wallpapers, with burned-in captions; not a live screen recording.",
+         "thumbnailUrl":SITE+"/assets/markhor-elements-poster.jpg",
+         "contentUrl":SITE+"/assets/markhor-elements-720p.mp4",
+         "uploadDate":"2026-12-17","duration":"PT1M25S","width":1280,"height":720,
+         "inLanguage":"en","isAccessibleForFree":True,
+         "license":"https://www.gnu.org/licenses/gpl-3.0.html",
+         "publisher":{"@id":SITE+"/#nxtsdev"},"about":{"@id":SITE+"/#markhor"}})
     if kind=="faq" and qa:
         graph.append({"@type":"FAQPage","mainEntity":[
           {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":_plain(a)}} for q,a in qa]})
@@ -323,6 +333,18 @@ home = f"""
 </div></section>
 <div class="m-sections">
 <section>{stats(("220","metric tokens, live-reloaded"),("587","unit tests passing in 0.1.1"),("19","first-party apps included"),("0","dead toggles allowed"))}</section>
+<section id="video">
+<h2 class="text-3xl font-bold tracking-tight">Watch the elements</h2>
+<p class="mt-3 max-w-2xl leading-relaxed text-msub dark:text-dsub">85 seconds of the design system itself — tokens, the glass Dock assembling, Settings, wallpapers, apps. Animated from Markhor's real tokens, logo and icons, honestly not a live screen recording.</p>
+<figure class="video-frame mx-auto overflow-hidden rounded-card border border-mborder bg-msurface shadow-window dark:border-dborder dark:bg-dsurface">
+<div class="flex items-center gap-2 border-b border-mborder px-3.5 py-2.5 dark:border-dborder" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-close"></span><span class="h-3 w-3 rounded-full bg-min"></span><span class="h-3 w-3 rounded-full bg-max"></span></div>
+<video controls playsinline preload="none" poster="assets/markhor-elements-poster.jpg" width="1280" height="720" aria-label="Markhor Desktop — Elements: animated tour of the Markhor design system, 85 seconds, captions burned in">
+<source src="assets/markhor-elements-720p.mp4" type="video/mp4">
+Your browser cannot play this video. <a href="assets/markhor-elements-720p.mp4">Download markhor-elements-720p.mp4</a> (5.2 MB).
+</video>
+<figcaption class="shot-caption text-sm text-msub dark:text-dsub">Markhor Desktop — Elements · 1:25 · 720p · voiceover with captions burned in, so it works muted. Nothing loads or plays until you press play. <a class="underline" href="assets/markhor-elements-720p.mp4">Download the MP4</a> (5.2 MB).</figcaption>
+</figure>
+</section>
 <section>
 <h2 class="text-3xl font-bold tracking-tight">Its own names, its own code</h2>
 <p class="mt-3 max-w-2xl leading-relaxed text-msub dark:text-dsub">Familiar enough for day one, honest enough to be ours. No Apple code, artwork, fonts or assets. <a class="underline" href="blog-the-names.html">Why the names?</a></p>

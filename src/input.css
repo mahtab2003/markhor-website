@@ -148,3 +148,7 @@ details.card p{max-width:var(--prose)}
 .prose-m .card-grid figure{margin:0;max-width:none}
 .post-meta{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center}
 .blog-card img{aspect-ratio:16/9;object-fit:cover}
+/* Homepage video (2026-12-17): same window chrome as screenshots,
+   heading-to-content gap is --block-gap like every card grid. */
+.video-frame{margin-top:var(--block-gap);max-width:56rem}
+.video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#14142b}
