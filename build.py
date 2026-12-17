@@ -10,6 +10,12 @@ REL = GH + "/releases"
 SHA = "11e703b4b6ea9f82c02059fc9ab1ccefcc6a9bdc6b187d0779aa8fbfebe291aa"  # markhor_0.1_amd64.deb, computed locally 2026-12-17
 SIZE = "24,971,232 bytes (23.8 MiB)"
 
+MANUAL = "assets/markhor-manual.pdf"  # 43 pages, 2.2 MB, Markhor 0.1
+LEGAL = '<div class="not-prose mt-6 rounded-widget border border-mborder bg-msurface p-6 text-sm leading-relaxed shadow-card dark:border-dborder dark:bg-dsurface"><p class="font-bold">No warranty. No liability.</p><p class="mt-3"><strong>Markhor is a hobby project</strong>, developed with AI-assisted coding under human\ndirection by Mahtab Hassan (NXTSDEV). <strong>Errors and issues are expected.</strong> It is a first\nrelease, not a stable or commercially supported product, and no support, maintenance or fitness for\nany particular purpose is promised.</p>\n<p class="mt-3">Markhor, this manual and the Markhor website are provided <strong>“AS IS”, without warranty of any\nkind, express or implied</strong> — including, but not limited to, any implied warranties of\nmerchantability, fitness for a particular purpose, title or non-infringement. The entire risk as to\nthe quality and performance of the software is with you.</p>\n<p class="mt-3"><strong>NXTSDEV, Mahtab Hassan and the contributors retain no liability whatsoever for damages of\nany sort arising from the use, installation, inability to use, or misuse of Markhor</strong> — including\ndata loss or corruption, system or hardware damage, loss of profits or any other financial loss,\nbusiness interruption, loss of goodwill, and any indirect, incidental, special, exemplary or\nconsequential damages — <strong>even if advised of the possibility of such damages</strong>. If the\nsoftware proves defective, you assume the entire cost of any servicing, repair or correction.</p>\n<p class="mt-3"><strong>Use it entirely at your own risk. Back up your data before installing</strong>, keep your\nexisting desktop session installed, and try Markhor in a virtual machine or a second session first if\nthe machine matters to you.</p>\n<p class="mt-3">This notice is aligned with <strong>sections 15 (Disclaimer of Warranty) and 16 (Limitation of\nLiability) of the GNU General Public License, version 3</strong>, under which Markhor is licensed\n(GPL-3.0-or-later). The full licence text is in the repository. Where applicable law does not allow a\nlimitation of liability in full, liability is limited to the greatest extent that law permits.</p></div>'
+MANUAL_BLURB = """<h2>The complete manual (PDF)</h2>
+<p>One document, five books: <strong>Getting Started Guide, Instruction Manual and Guide, Operating Instructions, Reference Manual</strong> (every configuration file, all 220 metric tokens, <code>markhorctl</code>) and <strong>Service and Repair Manual</strong> — plus the licence and the no-liability terms. 43 pages, A4, for Markhor 0.1.</p>
+<p><a href="assets/markhor-manual.pdf"><strong>Download markhor-manual.pdf</strong></a> (2.2 MB). Read the notice on page 3 before installing.</p>"""
+
 def icon(name, cls="h-5 w-5"):
     s = (R/"assets/icons"/f"{name}.svg").read_text()
     s = re.sub(r'<!--.*?-->', '', s, flags=re.S).strip()
@@ -66,6 +72,7 @@ def page(slug, title, desc, body):
 {foot}</div>
 <div class="mx-auto max-w-6xl space-y-2 border-t border-mborder px-4 py-6 text-xs leading-relaxed text-msub dark:border-dborder dark:text-dsub sm:px-6">
 <p>Markhor is free software under the GPL-3.0-or-later. This website is GPL-3.0. UI icons: Lucide (ISC). See <a class="underline" href="licence.html">licence and credits</a>.</p>
+<p><strong>No warranty, no liability.</strong> Markhor is a hobby project, provided “AS IS” without warranty of any kind. NXTSDEV, Mahtab Hassan and the contributors retain no liability for any damages of any sort — including data loss, system or hardware damage and financial loss — even if advised of the possibility. Use it entirely at your own risk and back up your data first. <a class="underline" href="licence.html">Full notice</a> · <a class="underline" href="assets/markhor-manual.pdf">Manual (PDF)</a></p>
 <p>Markhor is an independent open-source project by NXTSDEV. It is not affiliated with, endorsed by, or sponsored by Apple Inc. macOS is a trademark of Apple Inc., mentioned only to describe what inspired the design. Markhor contains no Apple code, artwork, fonts or assets.</p>
 </div></footer>
 <script>
@@ -183,7 +190,10 @@ sudo apt install ./markhor_0.1_amd64.deb</code></pre>
 <li>Patience. 0.1 is a first release of a hobby project. Keep your previous session installed.</li></ul>
 <h2>Other architectures, or from source</h2>
 <p>The .deb is amd64. On another architecture, or if you would rather see what you are running, <a href="guide-development.html">build it from source</a> — branch <code>dev</code> at <a href="{GH}">github.com/mahtab2003/Markhor</a>.</p>
-<p>Older development builds are described in <a href="archives.html">Archives</a>; they were never published as releases, so there is nothing to download there.</p>"""))
+<p>Older development builds are described in <a href="archives.html">Archives</a>; they were never published as releases, so there is nothing to download there.</p>
+{MANUAL_BLURB}
+<h2>Before you install: no warranty, no liability</h2>
+{LEGAL}"""))
 
 # ---------- Releases / Archives ----------
 page("releases.html","Releases","Markhor releases: 0.1 is the first tagged release; versioning continues 0.1, 0.1.1, 0.2.",
@@ -241,7 +251,8 @@ page("blog-markhor-0-1.html","Markhor 0.1","Markhor 0.1 is out: a macOS-inspired
 <p><a href="downloads.html">Download 0.1</a>, verify the checksum, and keep your previous session installed. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution.</p>"""))
 
 # ---------- Guides ----------
-guides = [("zap","Install Markhor","The .deb, the checksum, picking the session, removing it cleanly.","guide-install.html"),
+guides = [("file-text","The complete manual (PDF)","Getting started, instruction, operating, reference, and service and repair — one 43-page A4 PDF, no-liability notice included.","assets/markhor-manual.pdf"),
+ ("zap","Install Markhor","The .deb, the checksum, picking the session, removing it cleanly.","guide-install.html"),
  ("palette","Customisation","Tokens, presets, the Theme Editor, Dock and login screen — live, no restart.","guide-customisation.html"),
  ("cpu","Development","Build from source, crate layout, IPC, plugins, and the proof gates.","guide-development.html"),
  ("users","Contributing","Issues, pull requests to dev, and the house rules that exist because breaking them shipped bugs.","contributing.html")]
@@ -395,6 +406,9 @@ page("licence.html","Licence and credits","Markhor is GPL-3.0-or-later. WhiteSur
 <tr><td><a href="https://github.com/rsms/inter">Inter</a> (system font, not bundled)</td><td>Rasmus Andersson</td><td>SIL OFL 1.1</td></tr>
 <tr><td>Rust dependencies</td><td>crates.io authors</td><td>MIT / Apache-2.0 / BSD / Zlib and others</td></tr></table>
 <p>No sounds, fonts or third-party source code are bundled with the desktop. Full audit, pinned commits and hashes: <a href="{GH}/blob/dev/THIRD_PARTY.md">THIRD_PARTY.md</a>. This site uses a Lucide icon subset (ISC), Markhor's own logo, wallpapers and screenshots, and Tailwind CSS (MIT) at build time.</p>
+<h2>No warranty and no liability</h2>
+{LEGAL}
+{MANUAL_BLURB}
 <h2>Disclaimer</h2>
 <p>Markhor is an independent open-source project by NXTSDEV. It is not affiliated with, endorsed by, or sponsored by Apple Inc. macOS and other Apple product names are trademarks of Apple Inc., mentioned only to describe what inspired the design. Third-party names and icons in the credited icon themes belong to their respective owners and are used only to identify the applications they launch.</p>"""))
 
