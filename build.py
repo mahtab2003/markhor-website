@@ -24,6 +24,7 @@ FOOT = [("Desktop",[("Preview","preview.html"),("Downloads","downloads.html"),("
  ("About",[("NXTSDEV","about.html"),("Licence and credits","licence.html"),("GitHub",GH),("Issues",GH+"/issues")])]
 
 def page(slug, title, desc, body):
+    base = '<base href="/markhor-website/">' if slug == "404.html" else ""  # Pages serves 404 at any depth
     nav = "".join(f'<a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 {"text-maccent dark:text-daccent" if u==slug else ""}" href="{u}">{t}</a>' for t,u in NAV)
     mnav = "".join(f'<a class="block rounded-card px-4 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10" href="{u}">{t}</a>' for t,u in NAV+[("Archives","archives.html"),("Contributing","contributing.html"),("About","about.html"),("GitHub",GH)])
     foot = "".join(f'<nav aria-label="{h}"><h2 class="text-sm font-semibold">{h}</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub">' +
@@ -31,7 +32,7 @@ def page(slug, title, desc, body):
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{base}<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — Markhor</title>
 <meta name="description" content="{desc}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Markhor">
@@ -169,7 +170,7 @@ page("downloads.html","Downloads","Download Markhor 0.1 for Debian and Ubuntu (.
 <dl class="mt-6 space-y-3 text-sm">
 <div><dt class="font-semibold">Package</dt><dd class="text-msub dark:text-dsub"><code>markhor_0.1_amd64.deb</code> — {SIZE}</dd></div>
 <div><dt class="font-semibold">SHA-256</dt><dd class="break-all font-mono text-xs leading-relaxed text-msub dark:text-dsub">{SHA}</dd></div>
-</dl><p class="mt-4 text-sm text-msub dark:text-dsub">Downloads live on the GitHub releases page, with a <code>SHA256SUMS</code> file beside the package. If the checksum you compute differs from the one above, do not install it.</p></div>
+</dl><p class="mt-4 text-sm text-msub dark:text-dsub">The 0.1 tag is public; the package and its <code>SHA256SUMS</code> are published on the GitHub releases page — if the .deb asset is not attached there yet, its upload is still in progress, and the checksum above is the one it must match. If the checksum you compute differs from the one above, do not install it.</p></div>
 <h2>Install</h2>
 <pre><code>sha256sum -c SHA256SUMS
 sudo apt install ./markhor_0.1_amd64.deb</code></pre>
