@@ -376,11 +376,11 @@
 <div class="card block-top">
 <div class="flex flex-wrap items-center gap-4"><img src="assets/logo/markhor-circle.svg" alt="" class="h-14 w-14 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-14 w-14 dark:block">
 <div class="min-w-0"><p class="text-xl font-bold">Markhor 0.1.1</p><p class="text-sm text-msub dark:text-dsub">Debian / Ubuntu · amd64 · X11 session</p></div>
-<a class="inline-flex items-center gap-2 rounded-full bg-maccent px-6 py-3 font-semibold text-white shadow-card transition hover:brightness-110 dark:bg-daccent w-full justify-center sm:ml-auto sm:w-auto" href="https://github.com/mahtab2003/Markhor/releases">Check GitHub Releases</a></div>
+<a class="inline-flex items-center gap-2 rounded-full bg-maccent px-6 py-3 font-semibold text-white shadow-card transition hover:brightness-110 dark:bg-daccent w-full justify-center sm:ml-auto sm:w-auto" href="https://github.com/mahtab2003/Markhor/releases/download/v0.1.1/markhor_0.1.1_amd64.deb">Download the .deb</a></div>
 <dl class="mt-6 space-y-3 text-sm">
 <div><dt class="font-semibold">Package</dt><dd class="text-msub dark:text-dsub"><code>markhor_0.1.1_amd64.deb</code> — 25,029,046 bytes (23.9 MiB)</dd></div>
 <div><dt class="font-semibold">SHA-256</dt><dd class="break-all font-mono text-xs leading-relaxed text-msub dark:text-dsub">92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9</dd></div>
-</dl><p class="card-note text-sm text-msub dark:text-dsub"><strong>Asset upload still pending:</strong> the <code>v0.1.1</code> tag is public on GitHub, but when this page was updated on 17 December 2026 no GitHub Release with the .deb attached had been published yet, so there is no direct package link to give you here. Check the releases page above; when the asset appears, the checksum printed here is the one it must match. If the checksum you compute differs from the one above, do not install it. Until then, you can build from source from the public <code>v0.1.1</code> tag.</p></div>
+</dl><p class="card-note text-sm text-msub dark:text-dsub">Published as the <a class="underline" href="https://github.com/mahtab2003/Markhor/releases/tag/v0.1.1"><strong>v0.1.1 GitHub Release</strong></a>. All three files are there: <a class="underline" href="https://github.com/mahtab2003/Markhor/releases/download/v0.1.1/markhor_0.1.1_amd64.deb"><code>markhor_0.1.1_amd64.deb</code></a>, <a class="underline" href="https://github.com/mahtab2003/Markhor/releases/download/v0.1.1/SHA256SUMS-0.1.1"><code>SHA256SUMS-0.1.1</code></a> and <a class="underline" href="https://github.com/mahtab2003/Markhor/releases/download/v0.1.1/markhor-manual.pdf"><code>markhor-manual.pdf</code></a> (the 43-page 0.1 manual, also hosted on this site below). The checksum in <code>SHA256SUMS-0.1.1</code> is the one printed above; if the checksum you compute differs from it, do not install the file.</p></div>
 <h2>Why not 0.1?</h2>
 <p>Plainly: the 0.1 .deb had a dependency (<code>Depends</code>) bug that made it not installable on Ubuntu, and on a fresh install the Dock could show black corners and the desktop widgets could stay hidden. 0.1.1 fixes those fresh-install problems (and a wrapping chip on the Settings About page). If you have a 0.1 package, do not install it — use 0.1.1.</p>
 <h2>What you are installing</h2>
@@ -390,6 +390,8 @@
 <p>If you ran the project under its earlier working name, your configuration and data are <strong>copied</strong> across automatically on first start, with old binary names in config files rewritten. The old directories are left untouched, nothing already in the new ones is overwritten, and the package declares the old name in <code>Provides</code>, <code>Replaces</code> and <code>Conflicts</code> so apt can sort it out.</p>
 <h2>Install</h2>
 <pre><code>sha256sum markhor_0.1.1_amd64.deb   # must match the SHA-256 above
+# or, with SHA256SUMS-0.1.1 downloaded beside it:
+sha256sum -c SHA256SUMS-0.1.1
 sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 <p><code>apt install ./…</code> pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils) for you; plain <code>dpkg -i</code> does not. Then log out and pick <strong>Markhor</strong> in your display manager's session menu. Your existing desktop stays installed and selectable. From a TTY, <code>markhor</code> starts the supervisor.</p>
 <p>To remove it: <code>sudo apt remove markhor</code> — your <code>~/.config/markhor</code> is left alone.</p>

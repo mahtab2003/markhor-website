@@ -376,8 +376,8 @@
 <h2>Before you start</h2>
 <p>Debian or Ubuntu, amd64, an X11-capable display manager, and your current desktop left exactly where it is. Markhor installs as an additional session; it does not replace anything.</p>
 <h2>1. Download and verify</h2>
-<p>Get <code>markhor_0.1.1_amd64.deb</code> from <a href="https://github.com/mahtab2003/Markhor/releases">GitHub Releases</a> once the release asset is published — the <code>v0.1.1</code> tag is public, and the asset upload was still pending when this page was updated on 17 December 2026. Do not use a 0.1 package: its dependency bug made it not installable on Ubuntu. The package SHA-256 is printed on the <a href="downloads.html">downloads page</a>; check yours against it.</p>
-<pre><code>sha256sum markhor_0.1.1_amd64.deb</code></pre>
+<p>Download <a href="https://github.com/mahtab2003/Markhor/releases/download/v0.1.1/markhor_0.1.1_amd64.deb"><code>markhor_0.1.1_amd64.deb</code></a> from the <a href="https://github.com/mahtab2003/Markhor/releases/tag/v0.1.1">v0.1.1 GitHub Release</a>, together with <a href="https://github.com/mahtab2003/Markhor/releases/download/v0.1.1/SHA256SUMS-0.1.1"><code>SHA256SUMS-0.1.1</code></a> and, if you want it, <a href="https://github.com/mahtab2003/Markhor/releases/download/v0.1.1/markhor-manual.pdf">the manual PDF</a>. Do not use a 0.1 package: its dependency bug made it not installable on Ubuntu. The package SHA-256 — <code>92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9</code> — is also printed on the <a href="downloads.html">downloads page</a>; check yours against it, and do not install a file whose checksum differs.</p>
+<pre><code>sha256sum -c SHA256SUMS-0.1.1   # or: sha256sum markhor_0.1.1_amd64.deb</code></pre>
 <h2>2. Install</h2>
 <pre><code>sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 <p>Use <code>apt</code>, not plain <code>dpkg -i</code>: apt pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils).</p>

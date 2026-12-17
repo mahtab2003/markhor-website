@@ -7,6 +7,11 @@ import pathlib, re
 R = pathlib.Path(__file__).parent
 GH = "https://github.com/mahtab2003/Markhor"
 REL = GH + "/releases"
+REL011 = GH + "/releases/tag/v0.1.1"  # published 2026-12-17; assets verified by HEAD (200) 2026-12-17
+DL011 = GH + "/releases/download/v0.1.1"
+DEB_URL = DL011 + "/markhor_0.1.1_amd64.deb"   # 25,029,046 bytes
+SUMS_URL = DL011 + "/SHA256SUMS-0.1.1"          # 90 bytes; contains the SHA below
+MANUAL_URL = DL011 + "/markhor-manual.pdf"      # 2,279,646 bytes, same file as assets/markhor-manual.pdf
 SHA = "92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9"  # markhor_0.1.1_amd64.deb, computed locally 2026-12-17
 SIZE = "25,029,046 bytes (23.9 MiB)"
 
@@ -159,7 +164,7 @@ home = f"""
 <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mtext/80 dark:text-dtext/85">Markhor is a macOS-inspired desktop environment for Linux (X11): its own window manager and compositor, menu bar, Dock and first-party apps — with every visual value in live-reloaded tokens you can change.</p>
 <div class="mt-8 flex flex-wrap justify-center gap-3">
 <a class="{BTN}" href="downloads.html">Download 0.1.1</a><a class="{BTN2}" href="preview.html">See it first</a></div>
-<p class="mt-4 text-sm text-mtext/75 dark:text-dtext/80">Free software, GPL-3.0-or-later · Debian / Ubuntu .deb · X11 · a hobby project, so expect rough edges</p>
+<p class="mt-4 text-sm text-mtext/75 dark:text-dtext/80">Free software, GPL-3.0-or-later · Debian / Ubuntu .deb · X11 · a hobby project, so expect rough edges<br><a class="underline" href="{REL011}">Markhor 0.1.1 on GitHub Releases</a> · <a class="underline" href="{DEB_URL}">markhor_0.1.1_amd64.deb</a></p>
 <div class="mx-auto mt-12 max-w-4xl text-left">{shot("desktop-light.png","Markhor 0.1 desktop in light mode: menu bar, aurora wallpaper, clock and calendar widgets, floating Dock")}</div>
 </div></section>
 <div class="m-sections">
@@ -234,11 +239,11 @@ page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu 
 <div class="card block-top">
 <div class="flex flex-wrap items-center gap-4"><img src="assets/logo/markhor-circle.svg" alt="" class="h-14 w-14 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-14 w-14 dark:block">
 <div class="min-w-0"><p class="text-xl font-bold">Markhor 0.1.1</p><p class="text-sm text-msub dark:text-dsub">Debian / Ubuntu · amd64 · X11 session</p></div>
-<a class="{BTN} w-full justify-center sm:ml-auto sm:w-auto" href="{REL}">Check GitHub Releases</a></div>
+<a class="{BTN} w-full justify-center sm:ml-auto sm:w-auto" href="{DEB_URL}">Download the .deb</a></div>
 <dl class="mt-6 space-y-3 text-sm">
 <div><dt class="font-semibold">Package</dt><dd class="text-msub dark:text-dsub"><code>markhor_0.1.1_amd64.deb</code> — {SIZE}</dd></div>
 <div><dt class="font-semibold">SHA-256</dt><dd class="break-all font-mono text-xs leading-relaxed text-msub dark:text-dsub">{SHA}</dd></div>
-</dl><p class="card-note text-sm text-msub dark:text-dsub"><strong>Asset upload still pending:</strong> the <code>v0.1.1</code> tag is public on GitHub, but when this page was updated on 17 December 2026 no GitHub Release with the .deb attached had been published yet, so there is no direct package link to give you here. Check the releases page above; when the asset appears, the checksum printed here is the one it must match. If the checksum you compute differs from the one above, do not install it. Until then, you can build from source from the public <code>v0.1.1</code> tag.</p></div>
+</dl><p class="card-note text-sm text-msub dark:text-dsub">Published as the <a class="underline" href="{REL011}"><strong>v0.1.1 GitHub Release</strong></a>. All three files are there: <a class="underline" href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a>, <a class="underline" href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and <a class="underline" href="{MANUAL_URL}"><code>markhor-manual.pdf</code></a> (the 43-page 0.1 manual, also hosted on this site below). The checksum in <code>SHA256SUMS-0.1.1</code> is the one printed above; if the checksum you compute differs from it, do not install the file.</p></div>
 <h2>Why not 0.1?</h2>
 <p>Plainly: the 0.1 .deb had a dependency (<code>Depends</code>) bug that made it not installable on Ubuntu, and on a fresh install the Dock could show black corners and the desktop widgets could stay hidden. 0.1.1 fixes those fresh-install problems (and a wrapping chip on the Settings About page). If you have a 0.1 package, do not install it — use 0.1.1.</p>
 <h2>What you are installing</h2>
@@ -248,6 +253,8 @@ page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu 
 <p>If you ran the project under its earlier working name, your configuration and data are <strong>copied</strong> across automatically on first start, with old binary names in config files rewritten. The old directories are left untouched, nothing already in the new ones is overwritten, and the package declares the old name in <code>Provides</code>, <code>Replaces</code> and <code>Conflicts</code> so apt can sort it out.</p>
 <h2>Install</h2>
 <pre><code>sha256sum markhor_0.1.1_amd64.deb   # must match the SHA-256 above
+# or, with SHA256SUMS-0.1.1 downloaded beside it:
+sha256sum -c SHA256SUMS-0.1.1
 sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 <p><code>apt install ./…</code> pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils) for you; plain <code>dpkg -i</code> does not. Then log out and pick <strong>Markhor</strong> in your display manager's session menu. Your existing desktop stays installed and selectable. From a TTY, <code>markhor</code> starts the supervisor.</p>
 <p>To remove it: <code>sudo apt remove markhor</code> — your <code>~/.config/markhor</code> is left alone.</p>
@@ -272,8 +279,8 @@ page("releases.html","Releases","Markhor releases: 0.1.1 fixes the 0.1 fresh-ins
 <li><strong>Black Dock corners</strong> on compositor-off surfaces (depth-24, as on older Xorg and in remote sessions). Fixed.</li>
 <li><strong>Hidden desktop widgets:</strong> widgets now sit above the desktop as they should. Fixed.</li>
 <li>A wrapping chip on the Settings About page. Fixed.</li></ul>
-<p>Package: <code>markhor_0.1.1_amd64.deb</code>, {SIZE}, SHA-256 <code>{SHA}</code>. The <code>v0.1.1</code> tag is public; when this page was updated on 17 December 2026 the GitHub Release asset upload was still pending, so check the <a href="{REL}">releases page</a> rather than trusting any direct link. The known issues listed under 0.1 below otherwise still apply, and the 43-page manual is still the 0.1 manual.</p>
-<p><a href="downloads.html">Download 0.1.1</a> · <a href="{REL}">GitHub releases</a></p>
+<p>Package: <code>markhor_0.1.1_amd64.deb</code>, {SIZE}, SHA-256 <code>{SHA}</code>. Published as the <a href="{REL011}">v0.1.1 GitHub Release</a>, with <a href="{DEB_URL}">the .deb</a>, <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and <a href="{MANUAL_URL}">the manual PDF</a> attached. The known issues listed under 0.1 below otherwise still apply, and the 43-page manual is still the 0.1 manual.</p>
+<p><a href="downloads.html">Download 0.1.1</a> · <a href="{DEB_URL}">markhor_0.1.1_amd64.deb</a> · <a href="{SUMS_URL}">SHA256SUMS-0.1.1</a> · <a href="{REL011}">GitHub Release v0.1.1</a></p>
 <h2>Markhor 0.1 — 17 December 2026</h2>
 <p>The first tagged release, and the first under the Markhor name. A complete, token-driven desktop: framing window manager with its own compositor, menu bar, Dock, Minder, Moonlight, Markpad, Mission Deck, Control Hub, Notice Center, System Settings with real controls only, a customisable PAM login/lock screen, the Markhor Store, and first-party apps ({APPS}).</p>
 <p>Usable and heavily proof-tested — hundreds of unit tests plus scripted screenshot and interaction gates you can run yourself — but a first release, not a stable one.</p>
@@ -331,7 +338,7 @@ page("blog-markhor-0-1.html","Markhor 0.1","Markhor 0.1 is out: a macOS-inspired
 <h2>What is still broken</h2>
 <p>No greeter of its own, X11 only, no Secret Service yet, wallpaper Span deferred, and some hardware paths proved by probe or fixture rather than on many real machines. The full list is on the <a href="releases.html">releases page</a>. If you need a desktop that never surprises you, use a mature one and try Markhor in a VM or a second session first.</p>
 <h2>Try it</h2>
-<p><strong>Update, same day:</strong> 0.1.1 fixes a packaging bug that made the 0.1 .deb not installable on Ubuntu, plus black Dock corners and hidden widgets on a fresh install — use 0.1.1. <a href="downloads.html">Download 0.1.1</a>, verify the checksum, and keep your previous session installed. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution.</p>"""))
+<p><strong>Update, same day:</strong> 0.1.1 fixes a packaging bug that made the 0.1 .deb not installable on Ubuntu, plus black Dock corners and hidden widgets on a fresh install — use 0.1.1. It is published as the <a href="{REL011}">v0.1.1 GitHub Release</a> — <a href="{DEB_URL}">the .deb</a>, <a href="{SUMS_URL}">SHA256SUMS-0.1.1</a> and <a href="{MANUAL_URL}">the manual PDF</a>. <a href="downloads.html">Download 0.1.1</a>, verify the checksum, and keep your previous session installed. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution.</p>"""))
 
 # ---------- Guides ----------
 guides = [("file-text","The complete manual (PDF)","Getting started, instruction, operating, reference, and service and repair — one 43-page A4 PDF, no-liability notice included.","assets/markhor-manual.pdf"),
@@ -349,8 +356,8 @@ page("guide-install.html","Install guide","Install Markhor 0.1.1 on Debian or Ub
 <h2>Before you start</h2>
 <p>Debian or Ubuntu, amd64, an X11-capable display manager, and your current desktop left exactly where it is. Markhor installs as an additional session; it does not replace anything.</p>
 <h2>1. Download and verify</h2>
-<p>Get <code>markhor_0.1.1_amd64.deb</code> from <a href="{REL}">GitHub Releases</a> once the release asset is published — the <code>v0.1.1</code> tag is public, and the asset upload was still pending when this page was updated on 17 December 2026. Do not use a 0.1 package: its dependency bug made it not installable on Ubuntu. The package SHA-256 is printed on the <a href="downloads.html">downloads page</a>; check yours against it.</p>
-<pre><code>sha256sum markhor_0.1.1_amd64.deb</code></pre>
+<p>Download <a href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a> from the <a href="{REL011}">v0.1.1 GitHub Release</a>, together with <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and, if you want it, <a href="{MANUAL_URL}">the manual PDF</a>. Do not use a 0.1 package: its dependency bug made it not installable on Ubuntu. The package SHA-256 — <code>{SHA}</code> — is also printed on the <a href="downloads.html">downloads page</a>; check yours against it, and do not install a file whose checksum differs.</p>
+<pre><code>sha256sum -c SHA256SUMS-0.1.1   # or: sha256sum markhor_0.1.1_amd64.deb</code></pre>
 <h2>2. Install</h2>
 <pre><code>sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
 <p>Use <code>apt</code>, not plain <code>dpkg -i</code>: apt pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils).</p>
@@ -513,6 +520,7 @@ page("donate.html","Donate","Markhor donation links are not set up yet. Here is 
 <p>Markhor is free software and stays that way either way: GPL-3.0-or-later, no paid edition, nothing held back.</p>"""))
 
 QA = [
+ ("Where do I download it?",f"Markhor 0.1.1 is published as the <a class=\"underline\" href=\"{REL011}\">v0.1.1 GitHub Release</a>: <a class=\"underline\" href=\"{DEB_URL}\">markhor_0.1.1_amd64.deb</a> ({SIZE}), <a class=\"underline\" href=\"{SUMS_URL}\">SHA256SUMS-0.1.1</a> and <a class=\"underline\" href=\"{MANUAL_URL}\">markhor-manual.pdf</a>. Verify the SHA-256 (<code class=\"break-all\">{SHA}</code>) before installing — the <a class=\"underline\" href=\"downloads.html\">downloads page</a> has the requirements and the no-warranty notice. Do not use a 0.1 package."),
  ("Is it stable?","No — 0.1 was the first tagged release of a hobby project and 0.1.1 is a same-day fix release. It is usable and heavily proof-tested, with hundreds of unit tests and scripted screenshot gates, but expect rough edges and bugs the proofs did not catch. Keep your previous session installed."),
  ("Does it support Wayland?","No. Markhor is an X11 session with its own window manager and compositor. It does not replace a Wayland compositor, and no Wayland session is promised."),
  ("Which distros?","The .deb targets Debian and Ubuntu, amd64, and that is where testing has mainly happened — including compositor-off remote sessions. You can build from source elsewhere; expect to find bugs, and please report them."),
