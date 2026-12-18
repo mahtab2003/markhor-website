@@ -15,11 +15,11 @@ MANUAL_URL = "assets/markhor-manual.pdf"  # 46-page PDF, 0.1.1, screenshots from
 SHA = "92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9"  # markhor_0.1.1_amd64.deb, computed locally 2026-12-17
 SIZE = "25,029,046 bytes (23.9 MiB)"
 
-MANUAL = "assets/markhor-manual.pdf"  # 46 pages, 2.6 MB, Markhor 0.1.1
-LEGAL = '<div class="card card-flow block-top text-sm leading-relaxed"><p class="font-bold">No warranty. No liability.</p><p class="mt-3"><strong>Markhor is a hobby project</strong>, developed with AI-assisted coding under human\ndirection by Mahtab Hassan (NXTSDEV). <strong>Errors and issues are expected.</strong> It is a first\nrelease, not a stable or commercially supported product, and no support, maintenance or fitness for\nany particular purpose is promised.</p>\n<p class="mt-3">Markhor, this manual and the Markhor website are provided <strong>“AS IS”, without warranty of any\nkind, express or implied</strong> — including, but not limited to, any implied warranties of\nmerchantability, fitness for a particular purpose, title or non-infringement. The entire risk as to\nthe quality and performance of the software is with you.</p>\n<p class="mt-3"><strong>NXTSDEV, Mahtab Hassan and the contributors retain no liability whatsoever for damages of\nany sort arising from the use, installation, inability to use, or misuse of Markhor</strong> — including\ndata loss or corruption, system or hardware damage, loss of profits or any other financial loss,\nbusiness interruption, loss of goodwill, and any indirect, incidental, special, exemplary or\nconsequential damages — <strong>even if advised of the possibility of such damages</strong>. If the\nsoftware proves defective, you assume the entire cost of any servicing, repair or correction.</p>\n<p class="mt-3"><strong>Use it entirely at your own risk. Back up your data before installing</strong>, keep your\nexisting desktop session installed, and try Markhor in a virtual machine or a second session first if\nthe machine matters to you.</p>\n<p class="mt-3">This notice is aligned with <strong>sections 15 (Disclaimer of Warranty) and 16 (Limitation of\nLiability) of the GNU General Public License, version 3</strong>, under which Markhor is licensed\n(GPL-3.0-or-later). The full licence text is in the repository. Where applicable law does not allow a\nlimitation of liability in full, liability is limited to the greatest extent that law permits.</p></div>'
+MANUAL = "assets/markhor-manual.pdf"  # 46 pages, 2.5 MB, Markhor 0.1.1
+LEGAL = '<div class="card card-flow block-top text-sm leading-relaxed"><p class="font-bold">No warranty. No liability.</p><p class="mt-3"><strong>Markhor is a hobby project</strong>, developed with AI-assisted coding under human\ndirection by Mehtab Hassan (NXTSDEV). <strong>Errors and issues are expected.</strong> It is a first\nrelease, not a stable or commercially supported product, and no support, maintenance or fitness for\nany particular purpose is promised.</p>\n<p class="mt-3">Markhor, this manual and the Markhor website are provided <strong>“AS IS”, without warranty of any\nkind, express or implied</strong> — including, but not limited to, any implied warranties of\nmerchantability, fitness for a particular purpose, title or non-infringement. The entire risk as to\nthe quality and performance of the software is with you.</p>\n<p class="mt-3"><strong>NXTSDEV, Mehtab Hassan and the contributors retain no liability whatsoever for damages of\nany sort arising from the use, installation, inability to use, or misuse of Markhor</strong> — including\ndata loss or corruption, system or hardware damage, loss of profits or any other financial loss,\nbusiness interruption, loss of goodwill, and any indirect, incidental, special, exemplary or\nconsequential damages — <strong>even if advised of the possibility of such damages</strong>. If the\nsoftware proves defective, you assume the entire cost of any servicing, repair or correction.</p>\n<p class="mt-3"><strong>Use it entirely at your own risk. Back up your data before installing</strong>, keep your\nexisting desktop session installed, and try Markhor in a virtual machine or a second session first if\nthe machine matters to you.</p>\n<p class="mt-3">This notice is aligned with <strong>sections 15 (Disclaimer of Warranty) and 16 (Limitation of\nLiability) of the GNU General Public License, version 3</strong>, under which Markhor is licensed\n(GPL-3.0-or-later). The full licence text is in the repository. Where applicable law does not allow a\nlimitation of liability in full, liability is limited to the greatest extent that law permits.</p></div>'
 MANUAL_BLURB = """<h2>The complete manual (PDF)</h2>
 <p>One document, five books: <strong>Getting Started Guide, Instruction Manual and Guide, Operating Instructions, Reference Manual</strong> (every configuration file, all 220 metric tokens, <code>markhorctl</code>) and <strong>Service and Repair Manual</strong> — plus the licence and the no-liability terms. 46 pages, A4, for Markhor 0.1.1.</p>
-<p><a href="assets/markhor-manual.pdf"><strong>Download markhor-manual.pdf</strong></a> (2.6 MB). Read the notice on page 3 before installing.</p>"""
+<p><a href="assets/markhor-manual.pdf"><strong>Download markhor-manual.pdf</strong></a> (2.5 MB). Read the notice on page 3 before installing.</p>"""
 
 def icon(name, cls="h-5 w-5"):
     s = (R/"assets/icons"/f"{name}.svg").read_text()
@@ -45,7 +45,7 @@ PAGES = []
 ORG = {"@type":"Organization","@id":SITE+"/#nxtsdev","name":"NXTSDEV",
  "url":SITE+"/about.html","logo":{"@type":"ImageObject","url":SITE+"/assets/logo/markhor-circle-512.png"},
  "sameAs":[GH]}
-PERSON = {"@type":"Person","name":"Mahtab Hassan","worksFor":{"@id":SITE+"/#nxtsdev"}}
+PERSON = {"@type":"Person","name":"Mehtab Hassan","worksFor":{"@id":SITE+"/#nxtsdev"}}
 def _plain(h): return re.sub(r"\s+"," ",_html.unescape(re.sub(r"<[^>]+>"," ",h))).strip()
 def _app():
     return {"@type":"SoftwareApplication","@id":SITE+"/#markhor","name":"Markhor",
@@ -122,12 +122,12 @@ def seo_head(slug, title, desc, kind="page", post=None, qa=None):
     robots = "noindex, follow" if slug=="404.html" else "index, follow, max-image-preview:large"
     art = ('<meta property="article:published_time" content="2026-12-17">'
            '<meta property="article:modified_time" content="2026-12-17">'
-           '<meta property="article:author" content="Mahtab Hassan">'
+           '<meta property="article:author" content="Mehtab Hassan">'
            f'<meta property="article:section" content="{e(post["cat"])}">') if kind=="blog" and post else ""
     return f'''<title>{e(tag)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="robots" content="{robots}"><meta name="author" content="Mahtab Hassan (NXTSDEV)">
+<meta name="robots" content="{robots}"><meta name="author" content="Mehtab Hassan (NXTSDEV)">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
 <meta name="color-scheme" content="light dark">
@@ -248,7 +248,7 @@ def page(slug, title, desc, body, kind="page", post=None, qa=None):
 {foot}</div>
 <div class="m-gutter mx-auto m-shell space-y-2 border-t border-mborder py-6 text-xs leading-relaxed text-msub dark:border-dborder dark:text-dsub">
 <p>Markhor is free software under the GPL-3.0-or-later. This website is GPL-3.0. UI icons: Lucide (ISC). See <a class="underline" href="licence.html">licence and credits</a>.</p>
-<p><strong>No warranty, no liability.</strong> Markhor is a hobby project, provided “AS IS” without warranty of any kind. NXTSDEV, Mahtab Hassan and the contributors retain no liability for any damages of any sort — including data loss, system or hardware damage and financial loss — even if advised of the possibility. Use it entirely at your own risk and back up your data first. <a class="underline" href="licence.html">Full notice</a> · <a class="underline" href="assets/markhor-manual.pdf">Manual (PDF)</a></p>
+<p><strong>No warranty, no liability.</strong> Markhor is a hobby project, provided “AS IS” without warranty of any kind. NXTSDEV, Mehtab Hassan and the contributors retain no liability for any damages of any sort — including data loss, system or hardware damage and financial loss — even if advised of the possibility. Use it entirely at your own risk and back up your data first. <a class="underline" href="licence.html">Full notice</a> · <a class="underline" href="assets/markhor-manual.pdf">Manual (PDF)</a></p>
 <p>Markhor is an independent open-source project by NXTSDEV. It is not affiliated with, endorsed by, or sponsored by Apple Inc. macOS is a trademark of Apple Inc., mentioned only to describe what inspired the design. Markhor contains no Apple code, artwork, fonts or assets.</p>
 </div></footer>
 <script>
@@ -382,7 +382,7 @@ Your browser cannot play this video. <a href="assets/markhor-elements-720p.mp4">
 </div></section>
 <section><div class="card">
 <h2 class="text-2xl font-bold tracking-tight">Read this before you install</h2>
-<p class="card-lead max-w-3xl text-msub dark:text-dsub">A <strong class="text-mtext dark:text-dtext">hobby project</strong>, built with <strong class="text-mtext dark:text-dtext">AI-assisted coding, human-directed by Mahtab (NXTSDEV)</strong>. Errors are expected. No warranty, no liability. Keep your previous session, back up first.</p>
+<p class="card-lead max-w-3xl text-msub dark:text-dsub">A <strong class="text-mtext dark:text-dtext">hobby project</strong>, built with <strong class="text-mtext dark:text-dtext">AI-assisted coding, human-directed by Mehtab (NXTSDEV)</strong>. Errors are expected. No warranty, no liability. Keep your previous session, back up first.</p>
 <div class="mt-6 flex flex-wrap gap-3"><a class="{BTN}" href="guide-install.html">Install guide</a><a class="{BTN2}" href="faq.html">Honest FAQ</a></div>
 </div></section></div>"""
 page("index.html","Markhor desktop","Markhor 0.1.1 — a macOS-inspired desktop environment for Linux (X11), written in Rust. Free software, GPL-3.0-or-later, by NXTSDEV.",home)
@@ -568,7 +568,7 @@ post("blog-markhor-0-1.html","Release","Markhor 0.1: the first tagged release",
 <p>It is also, honestly, a December 2026 project. Before 0.1 there was a long 0.0.x series — well over two hundred numbered development versions, ending at 0.0.249 — but those were numbered steps in one intense month, not years of history, and this site will not dress them up as years. Each version has an entry in <code>STATUS.md</code> saying what changed, which proofs ran, and what was still broken.</p>
 {shot("desktop-light.png","Markhor desktop, light mode","The desktop, light. A proof screenshot, not a mock-up.")}
 <h2>How it was made, plainly</h2>
-<p>This started as a hobby, and it is built using AI-assisted coding, human-directed by Mahtab, working as NXTSDEV. The design decisions, the testing, the screenshots that get sent back with "fix the spacing", and the final say are human. A lot of the code is written with AI assistance, then built, tested and proof-gated before it ships.</p>
+<p>This started as a hobby, and it is built using AI-assisted coding, human-directed by Mehtab, working as NXTSDEV. The design decisions, the testing, the screenshots that get sent back with "fix the spacing", and the final say are human. A lot of the code is written with AI assistance, then built, tested and proof-gated before it ships.</p>
 <p>That belongs on the front page rather than in a footnote, because you should know what you are running. In practice it means three things. The test suite and scripted proofs are real and you can run them yourself — 586 unit tests at 0.1, plus screenshot and interaction gates. The known limits are written down instead of papered over. And there will still be bugs the proofs did not catch, especially on hardware and distributions it has not been tried on. That prediction came true the same day; see <a href="blog-markhor-0-1-1.html">what a real server caught</a>.</p>
 <h2>The rules it was built under</h2>
 <ul><li><strong>Tokens, not numbers.</strong> Every size, colour, radius, duration and spacing value lives in live-reloaded TOML, guarded by an audit.</li>
@@ -682,7 +682,7 @@ post("blog-the-names.html","Project","Close but ours: the markhor and the names"
  "markpad.png","Markpad app grid", f"""
 <p>Markhor spent most of December 2026 under an earlier working name, with feature names borrowed from the desktop that inspired it. That is normal for a private hobby build and wrong for a public release. Before 0.1, the project was renamed properly — product, features, configuration paths, package — and this retrospective explains the thinking, because names are where honesty in a look-alike project either happens or does not.</p>
 <h2>The animal</h2>
-<p>The markhor is the spiral-horned wild goat of the Hindu Kush and the national animal of Pakistan: an animal that climbs where other things do not. For a desktop built by Mahtab, working as NXTSDEV, it said the right things at once — local, distinctive, slightly improbable, and nobody's trademark. The logo is a leaping markhor in a circle, drawn for this project, in light and white variants that the README, website, lock screen and About page all share. It is not a fruit, it is not a parody of a fruit, and it does not need you to think of anything else to work.</p>
+<p>The markhor is the spiral-horned wild goat of the Hindu Kush and the national animal of Pakistan: an animal that climbs where other things do not. For a desktop built by Mehtab, working as NXTSDEV, it said the right things at once — local, distinctive, slightly improbable, and nobody's trademark. The logo is a leaping markhor in a circle, drawn for this project, in light and white variants that the README, website, lock screen and About page all share. It is not a fruit, it is not a parody of a fruit, and it does not need you to think of anything else to work.</p>
 {shot("about-light.png","Settings About, light","About: the mark, the version, the licence.")}
 <h2>Close but ours</h2>
 <p>Feature names follow one rule: familiar enough to use on day one, ours enough to be honest. Minder looks after your files. Moonlight is the search that finds things in the dark, and does arithmetic. Markpad is the app grid. Mission Deck shows every window; Places are workspaces; Hot Edges are screen corners that do something. Control Hub holds the status tiles, Notice Center the notifications, Quick Peek the preview, the Magic Lamp the minimise effect, and the Markhor Store installs software. Sticky Notes and Voice Notes say exactly what they are.</p>
@@ -725,7 +725,7 @@ for _p in POSTS:
     _p["words"] = _words(_p["body"]); _p["mins"] = max(1, _math.ceil(_p["words"]/200))
     page(_p["slug"], _p["title"], _p["summary"],
       wrap(f'<article><p class="post-meta text-sm font-semibold text-msub dark:text-dsub"><span class="chip">{_p["cat"]}</span>'
-           f'<time datetime="2026-12-17">17 December 2026</time><span>· {_p["mins"]} min read · Mahtab, NXTSDEV</span></p>'
+           f'<time datetime="2026-12-17">17 December 2026</time><span>· {_p["mins"]} min read · Mehtab, NXTSDEV</span></p>'
            f'<div class="mt-3">{h1(_p["title"], _p["summary"])}</div>{_p["body"]}'
            f'<div class="card block-top"><h3>More from the blog</h3><p class="card-lead text-sm text-msub dark:text-dsub">'
            + " · ".join(f'<a class="underline" href="{q["slug"]}">{q["title"].split(":")[0]}</a>' for q in POSTS if q is not _p)
@@ -898,7 +898,7 @@ page("contributing.html","Contributing","Report issues, send fixes and themes to
 # ---------- Donate / FAQ / Licence / About / 404 ----------
 page("donate.html","Donate","Markhor donation links are not set up yet. Here is what actually helps right now.",
  wrap(h1("Donate","Honest answer first: there is nowhere to send money yet.")+f"""
-<p>No donation links exist, so this page invents none. When Mahtab sets up official links they will appear here and in the repository — only there. A Markhor donation link anywhere else is not ours.</p>
+<p>No donation links exist, so this page invents none. When Mehtab sets up official links they will appear here and in the repository — only there. A Markhor donation link anywhere else is not ours.</p>
 <div class="card-grid sm:grid-cols-3">
 {card("sparkles","Star it","How other people find a small project.",GH)}
 {card("monitor","Test it","Real hardware is what 0.1.1 lacks most.","guide-install.html")}
@@ -913,7 +913,7 @@ QA = [
  ("Which distros?","Debian and Ubuntu, amd64, for the .deb — where testing mainly happened. Build from source elsewhere; expect bugs, please report them."),
  ("Is there a Markhor operating system?","Not yet. This is the desktop; there is no ISO today."),
  ("Is this affiliated with Apple?","No. Independent, by NXTSDEV; not affiliated with, endorsed by, or sponsored by Apple Inc. No Apple code, artwork, fonts or assets."),
- ("Was it written by AI?","Partly, stated plainly: AI-assisted coding, human-directed by Mahtab. Design, testing and the final say are human; run the tests and proofs yourself."),
+ ("Was it written by AI?","Partly, stated plainly: AI-assisted coding, human-directed by Mehtab. Design, testing and the final say are human; run the tests and proofs yourself."),
  ("Will it replace my current desktop?","No. An extra session in your display manager. Removing it leaves your configuration alone."),
  ("Why does login still look like LightDM?","No own greeter yet. The customisable screen is the PAM lock screen; opt-in styling ships in /usr/share/markhor/greeter, never auto-applied."),
  ("Can I change how it looks?","Almost everything: 220 metric tokens plus theme colours, live-reloaded, with a Theme Editor. See the customisation guide."),
@@ -948,8 +948,8 @@ page("licence.html","Licence and credits","Markhor is GPL-3.0-or-later. WhiteSur
 <h2>Disclaimer</h2>
 <p>Independent open-source project by NXTSDEV, not affiliated with, endorsed by, or sponsored by Apple Inc. macOS and other Apple names are trademarks of Apple Inc., mentioned only to describe inspiration. Third-party names in credited icon themes belong to their owners.</p>"""))
 
-page("about.html","About NXTSDEV","Markhor is made by Mahtab, NXTSDEV — a hobby desktop, human-directed, AI-assisted.",
- wrap(h1("About","Markhor is made by Mahtab, working as NXTSDEV.")+f"""
+page("about.html","About NXTSDEV","Markhor is made by Mehtab, NXTSDEV — a hobby desktop, human-directed, AI-assisted.",
+ wrap(h1("About","Markhor is made by Mehtab, working as NXTSDEV.")+f"""
 {stats(("Dec 2026","started, and released"),("0.0.249","development versions first"),("1","person, no support desk"),("0","telemetry, accounts, ads"))}
 <div class="card-grid md:grid-cols-2">
 <div class="card"><h3>Why</h3><p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">A hobby question: could one person build the desktop they actually wanted — familiar, calm, customisable to the last radius — instead of theming someone else's? The markhor, Pakistan's national animal, climbs where other things do not.</p></div>

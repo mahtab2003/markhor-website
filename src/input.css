@@ -126,7 +126,7 @@ body{font-family:var(--font-sans)}
 body.drawer-locked{overflow:hidden}
 @media (min-width:1024px){.drawer,.drawer-backdrop{display:none}}
 /* A list keeps its spacing wherever it sits. This was ".card .card-list"
-   until 2026-12-17, when Mahtab spotted the homepage Dock heading: that
+   until 2026-12-17, when Mehtab spotted the homepage Dock heading: that
    tick list is the one list NOT in a card, so it got margin 0, display
    block and 0px between items - heading touching the first tick. */
 /* Both selectors: plain .card-list alone loses margin to the
