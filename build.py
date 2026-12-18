@@ -203,7 +203,7 @@ def page(slug, title, desc, body, kind="page", post=None, qa=None):
      ("Guides","guides.html","file-text"),("Blog","blog.html","globe"),("FAQ","faq.html","search"),
      ("Donate","donate.html","sparkles"),("Archives","archives.html","folder"),
      ("Contributing","contributing.html","users"),("About NXTSDEV","about.html","monitor")]
-    mnav = "".join(f'<a class="drawer-link" href="{u}"{" aria-current=\"page\"" if u==slug else ""}><span class="drawer-icon">{icon(i,"h-5 w-5")}</span>{t}<span class="ml-auto text-msub dark:text-dsub">{icon("chevron-right","h-4 w-4")}</span></a>' for t,u,i in DRAWER)
+    mnav = "".join(f'<a class="drawer-link" href="{u}"{" aria-current=\"page\"" if u==slug else ""}>{t}</a>' for t,u,i in DRAWER)
     foot = "".join(f'<nav aria-label="{h}"><h2 class="text-sm font-semibold">{h}</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub">' +
         "".join(f'<li><a class="hover:underline" href="{u}">{t}</a></li>' for t,u in ls) + "</ul></nav>" for h,ls in FOOT)
     html = f"""<!DOCTYPE html>
@@ -230,16 +230,11 @@ def page(slug, title, desc, body, kind="page", post=None, qa=None):
 </header>
 <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
 <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
-<div class="flex items-center gap-2.5 border-b border-mborder/70 p-4 dark:border-dborder/70">
-<img src="assets/logo/markhor-circle.svg" alt="" class="h-9 w-9 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-9 w-9 dark:block">
-<div class="leading-tight"><p class="font-bold tracking-tight">Markhor</p><p class="text-xs text-msub dark:text-dsub">0.1.1 · Linux (X11) · Rust</p></div>
-<button id="drawer-close" type="button" aria-label="Close menu" class="ml-auto rounded-full bg-black/5 p-2 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="drawer-head">Menu
+<button id="drawer-close" type="button" aria-label="Close menu" class="drawer-close"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
-<nav class="space-y-1 p-3" aria-label="Menu">{mnav}</nav>
-<div class="mt-auto border-t border-mborder/70 p-4 dark:border-dborder/70">
-<a class="flex items-center justify-center gap-2 rounded-full bg-maccent px-5 py-3 font-semibold text-white dark:bg-daccent" href="{GH}">{icon('cpu','h-5 w-5')} Markhor on GitHub</a>
-<p class="mt-3 text-center text-xs leading-relaxed text-msub dark:text-dsub">Free software, GPL-3.0-or-later.<br>A hobby project by NXTSDEV.</p>
-</div></aside>
+<nav aria-label="Menu">{mnav}<a class="drawer-link" href="{GH}">GitHub</a></nav>
+</aside>
 <main id="main">{body}</main>
 <footer class="border-t border-mborder dark:border-dborder">
 <div class="m-page grid m-shell gap-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -317,19 +312,17 @@ APPS = "Notes, Calendar, Reminders, Photos, Music, Player, Podcasts, Voice Notes
 # ---------- Home ----------
 home = f"""
 <section class="relative overflow-hidden">
-<img src="assets/aurora-light.png" alt="" class="absolute inset-0 h-full w-full object-cover dark:hidden">
-<img src="assets/aurora-dark.png" alt="" class="absolute inset-0 hidden h-full w-full object-cover dark:block">
-<div class="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-mbg dark:from-black/20 dark:to-dbg"></div>
+<img src="assets/highlands.png" alt="" class="absolute inset-0 h-full w-full object-cover">
+<div class="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-mbg dark:to-dbg"></div>
 <div class="m-gutter relative mx-auto m-shell pt-16 text-center sm:pt-24" style="padding-bottom:var(--section-gap)">
-<img src="assets/logo/markhor-circle.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto h-28 w-28 drop-shadow-lg dark:hidden sm:h-36 sm:w-36">
-<img src="assets/logo/markhor-circle-white.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto hidden h-28 w-28 drop-shadow-lg dark:block sm:h-36 sm:w-36">
-<p class="glass mx-auto mt-6 w-fit rounded-full border border-mborder px-3.5 py-1 text-xs font-semibold dark:border-dborder sm:text-sm">0.1.1 released · 0.1.4 in development · 17 December 2026</p>
-<h1 class="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">A familiar desktop,<br>built from scratch in Rust.</h1>
-<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mtext/80 dark:text-dtext/85">Markhor is a macOS-inspired desktop for Linux (X11) — its own window manager, menu bar, Dock and apps, every visual value yours to change.</p>
+<img src="assets/logo/markhor-circle-white.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto h-28 w-28 drop-shadow-lg sm:h-36 sm:w-36">
+<p class="mx-auto mt-6 w-fit rounded-full border border-white/35 bg-black/25 px-3.5 py-1 text-xs font-semibold text-white sm:text-sm">0.1.1 released · 0.1.4 in development · 17 December 2026</p>
+<h1 class="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl">A familiar desktop,<br>built from scratch in Rust.</h1>
+<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/85">Markhor is a macOS-inspired desktop for Linux (X11) — its own window manager, menu bar, Dock and apps, every visual value yours to change.</p>
 <div class="mt-8 flex flex-wrap justify-center gap-3">
-<a class="{BTN}" href="downloads.html">Download 0.1.1</a><a class="{BTN2}" href="preview.html">See it first</a></div>
-<p class="mt-4 text-sm text-mtext/75 dark:text-dtext/80">GPL-3.0-or-later · Debian / Ubuntu .deb · X11 · a hobby project, so expect rough edges</p>
-<div class="mx-auto mt-12 max-w-4xl text-left">{shot("desktop-light.png","Markhor desktop in light mode: menu bar, aurora wallpaper, widgets, floating Dock")}</div>
+<a class="{BTN}" href="downloads.html">Download 0.1.1</a><a class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/25 px-6 py-3 font-semibold text-white shadow-card transition hover:bg-black/35" href="preview.html">See it first</a></div>
+<p class="mt-4 text-sm text-white/80">GPL-3.0-or-later · Debian / Ubuntu .deb · X11 · a hobby project, so expect rough edges</p>
+<div class="mx-auto mt-12 max-w-4xl text-left">{shot("desktop-light.png","Markhor desktop in light mode: menu bar, Markhor Highlands wallpaper, widgets, floating Dock","Current development desktop (0.1.4, Markhor Highlands default). The 0.1.1 download still opens on Aurora.")}</div>
 </div></section>
 <div class="m-sections">
 <section>{stats(("220","metric tokens, live-reloaded"),("587","unit tests passing in 0.1.1"),("19","first-party apps included"),("0","dead toggles allowed"))}</section>
@@ -402,11 +395,11 @@ GALLERY = [
   ("moonlight.png","Moonlight search","Moonlight — search."),
   ("markpad.png","Markpad app grid","Markpad — app grid."),
   ("control-hub.png","Control Hub","Control Hub — honest status tiles."),
-  ("notice-center.png","Notice Center, 0.1.3 in development","Notice Center — cards sized by their text (0.1.3).")]),
+  ("notice-center.png","Notice Center","Notice Center — cards sized by their text.")]),
  ("Apps",[
   ("notes-app.png","Notes app","Notes."),
   ("calendar-app.png","Calendar app","Calendar."),
-  ("weather-app.png","Weather app, 0.1.3 in development","Weather — real spacing in the stat cards (0.1.3)."),
+  ("weather-app.png","Weather app","Weather — real spacing in the stat cards."),
   ("calculator.png","Calculator app","Calculator."),
   ("store-app.png","Markhor Store","Markhor Store — apt, never root GUI.")]),
  ("Settings and themes",[
@@ -415,26 +408,26 @@ GALLERY = [
   ("theme-editor.png","Theme Editor","Theme Editor — tokens, live."),
   ("about-light.png","Settings About page, light","About, light."),
   ("about-dark.png","Settings About page, dark","About, dark.")]),
- ("0.1.4 — in development",[
+ ("Motion — 0.1.4 in development",[
   ("settings-motion-014.png","Settings Motion and Animation sliders, 0.1.4 in development","Motion &amp; Animation — speed, intensity, frame rate, per-surface durations (0.1.4)."),
   ("dock-magnified-014.png","Dock magnification compositor-on, 0.1.4 in development","Dock magnification, compositor-on, no black halo (0.1.4).")]),
- ("0.1.3 — in development",[
-  ("wallpaper-gallery.png","Wallpaper gallery with six new Markhor logo wallpapers","Six new logo wallpapers, Built-in."),
+ ("Wallpapers and widgets",[
+  ("wallpaper-gallery.png","Wallpaper settings showing Markhor Highlands, Fill Screen","Wallpaper settings — Highlands, the new default."),
   ("settings-widgets.png","Settings Desktop Widgets switches","Desktop Widgets — master and per-card switches."),
-  ("desktop-new-wallpaper.png","Desktop with the Markhor Highlands wallpaper","Markhor Highlands on the desktop.")]),
- ("Login — 0.1.2, in development",[
+  ("desktop-new-wallpaper.png","Desktop with the Markhor Highlands default wallpaper, widgets off","Markhor Highlands, the new default, widgets off.")]),
+ ("Login",[
   ("lock-minimal.png","Minimal lock screen, light, demo user Alex","Minimal, light. Demo user Alex."),
   ("lock-left-minimal.png","Left Minimal lock screen, demo user Alex","Left Minimal — one left edge."),
   ("lock-dark.png","Minimal lock screen, dark, compositor off","Minimal, dark, compositor off."),
   ("login-settings.png","Login Screen settings with live preview","Login Screen settings, live preview.")]),
 ]
 page("preview.html","Preview","Real scripted proof screenshots of Markhor — desktop, Minder, Moonlight, apps, Settings, Dock and lock screen, light and dark.",
- f'<div class="m-page">{h1("Preview","Scripted proof screenshots of the real session, not mock-ups. Click any image for full size.")}'
+ f'<div class="m-page">{h1("Preview","Scripted proof screenshots of the real session, not mock-ups — all re-captured 18 December 2026 from current development (0.1.4, Highlands default). The download is 0.1.1. Click any image for full size.")}'
  + chips("Real session","Demo user Alex","Compositor-off included","Download is 0.1.1")
  + "".join(f'<h2 class="block-top text-2xl font-bold tracking-tight">{g}</h2><div class="card-grid md:grid-cols-2">'
            + "".join(shot(*s) for s in shots) + "</div>" for g,shots in GALLERY)
  + '<div class="card block-top"><h3>What a screenshot cannot prove</h3>'
- '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">Your hardware. Brightness, Bluetooth, printers and battery are probe- or fixture-proved on many setups, not proved on a wide range of machines. 0.1.2–0.1.4 shots are in development; the download is still 0.1.1. See <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div></div>')
+ '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">Your hardware. Brightness, Bluetooth, printers and battery are probe- or fixture-proved on many setups, not proved on a wide range of machines. Every screenshot on this site was re-captured on 18 December 2026 from the current development build (0.1.4 in development, Markhor Highlands default wallpaper, demo user Alex); the download is still 0.1.1, which opens on the older Aurora wallpaper and lacks the newer controls. See <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div></div>')
 
 # ---------- Downloads ----------
 page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu (.deb, amd64), verify the SHA-256, and read the honest requirements.",
@@ -727,6 +720,7 @@ for _p in POSTS:
       wrap(f'<article><p class="post-meta text-sm font-semibold text-msub dark:text-dsub"><span class="chip">{_p["cat"]}</span>'
            f'<time datetime="2026-12-17">17 December 2026</time><span>· {_p["mins"]} min read · Mehtab, NXTSDEV</span></p>'
            f'<div class="mt-3">{h1(_p["title"], _p["summary"])}</div>{_p["body"]}'
+           f'<p class="block-top text-sm text-msub dark:text-dsub">Screenshots on this page were re-captured on 18 December 2026 from the current development build (0.1.4 in development, Markhor Highlands default), so they may show a newer desktop than the version this post describes. The download is still 0.1.1.</p>'
            f'<div class="card block-top"><h3>More from the blog</h3><p class="card-lead text-sm text-msub dark:text-dsub">'
            + " · ".join(f'<a class="underline" href="{q["slug"]}">{q["title"].split(":")[0]}</a>' for q in POSTS if q is not _p)
            + "</p></div></article>"),
@@ -771,7 +765,7 @@ page("guide-install.html","Install guide","Install Markhor 0.1.1 on Debian or Ub
 <p>Use <code>apt</code>, not plain <code>dpkg -i</code>: apt pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils).</p>
 <h2>3. Log in</h2>
 <p>Log out, open your display manager's session menu, and pick <strong>Markhor</strong>. From a TTY, <code>markhor</code> starts the supervisor. The screen before login still belongs to your display manager — Markhor has no greeter of its own yet.</p>
-{shot("desktop-light.png","Markhor desktop at first login, light mode","First login, light.")}
+{shot("desktop-light.png","Markhor desktop, current development, light mode","Current development desktop (0.1.4, Highlands default). A 0.1.1 first login looks close, but opens on Aurora.")}
 <h2>Your first login</h2>
 <p>The supervisor starts the components in <code>~/.config/markhor/session.toml</code> — or the built-in default set — and restarts any that crash, so one component failing should not take the session with it. A short tour worth doing in order:</p>
 <ul><li><strong>Menu bar:</strong> the Markhor menu, the focused app's real menus, Control Hub and Moonlight buttons, and the clock — click it for Notice Center.</li>

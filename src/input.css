@@ -100,29 +100,37 @@ body{font-family:var(--font-sans)}
 .m-shell{margin-inline:auto}
 .prose-m>:is(p,ul,ol){max-width:var(--prose)}
 .card.card-flow p{max-width:var(--prose)}
-/* Mobile off-canvas drawer (below lg; desktop keeps the menu bar) */
-.drawer-backdrop{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.42);
- -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
- opacity:0;pointer-events:none;transition:opacity .25s ease}
+/* Mobile off-canvas menu (below lg; desktop keeps the menu bar).
+   Plain on purpose (Mehtab 2026-12-18: the frosted, icon-chipped
+   drawer was too fancy): solid surface, no blur, no gradient, no
+   shadow, a simple list of links with hairline separators, a clear
+   close button. Behaviour is unchanged - Escape, focus trap,
+   scroll lock, backdrop tap. Spacing from the shared scale:
+   16px row inset (--gutter on mobile), 12px row padding. */
+.drawer-backdrop{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.4);
+ opacity:0;pointer-events:none;transition:opacity .2s ease}
 .drawer-backdrop.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(20.5rem,88vw);
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(18rem,85vw);
  display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
- background:rgb(252 252 253/.88);-webkit-backdrop-filter:blur(24px) saturate(1.6);
- backdrop-filter:blur(24px) saturate(1.6);
- border-left:1px solid var(--color-mborder);box-shadow:-12px 0 40px rgb(0 0 0/.22);
- transform:translateX(105%);visibility:hidden;
- transition:transform .3s cubic-bezier(.32,.72,.24,1),visibility 0s .3s}
-.dark .drawer{background:rgb(44 44 46/.88);border-left-color:var(--color-dborder)}
-.drawer.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.32,.72,.24,1)}
-.drawer-link{display:flex;align-items:center;gap:var(--space-md);padding:10px var(--space-md);
- border-radius:var(--radius-card);font-weight:550}
+ background:var(--color-msurface);border-left:1px solid var(--color-mborder);
+ transform:translateX(100%);visibility:hidden;
+ transition:transform .2s ease,visibility 0s .2s}
+.dark .drawer{background:var(--color-dsurface);border-left-color:var(--color-dborder)}
+.drawer.open{transform:none;visibility:visible;transition:transform .2s ease}
+.drawer-head{display:flex;align-items:center;height:3.5rem;flex:none;
+ padding-inline:var(--space-lg) var(--space-sm);
+ border-bottom:1px solid var(--color-mborder);font-weight:600}
+.dark .drawer-head{border-bottom-color:var(--color-dborder)}
+.drawer-close{margin-left:auto;padding:var(--space-sm);border-radius:6px}
+.drawer-close:hover{background:rgb(0 0 0/.05)}
+.dark .drawer-close:hover{background:rgb(255 255 255/.08)}
+.drawer-link{display:block;padding:var(--space-md) var(--space-lg);
+ border-bottom:1px solid var(--color-mborder)}
+.dark .drawer-link{border-bottom-color:var(--color-dborder)}
 .drawer-link:hover{background:rgb(0 0 0/.05)}
 .dark .drawer-link:hover{background:rgb(255 255 255/.08)}
-.drawer-link[aria-current="page"]{background:rgb(0 113 227/.12);color:#0060c9}
-.dark .drawer-link[aria-current="page"]{background:rgb(10 132 255/.18);color:#4da3ff}
-.drawer-icon{display:inline-flex;flex:none;padding:7px;border-radius:9px;
- background:rgb(0 113 227/.10);color:var(--color-maccent)}
-.dark .drawer-icon{background:rgb(10 132 255/.16);color:var(--color-daccent)}
+.drawer-link[aria-current="page"]{font-weight:600;color:#0060c9}
+.dark .drawer-link[aria-current="page"]{color:#4da3ff}
 body.drawer-locked{overflow:hidden}
 @media (min-width:1024px){.drawer,.drawer-backdrop{display:none}}
 /* A list keeps its spacing wherever it sits. This was ".card .card-list"
