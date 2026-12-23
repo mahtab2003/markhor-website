@@ -7,19 +7,31 @@ import pathlib, re
 R = pathlib.Path(__file__).parent
 GH = "https://github.com/mahtab2003/Markhor"
 REL = GH + "/releases"
-REL011 = GH + "/releases/tag/v0.1.1"  # published 2026-12-17; assets verified by HEAD (200) 2026-12-17
+REL014 = GH + "/releases/tag/v0.1.4"  # 0.1.4, 2026-12-23, four architectures
+DL014 = GH + "/releases/download/v0.1.4"
+DEB_URL = DL014 + "/markhor_0.1.4_amd64.deb"
+SUMS_URL = DL014 + "/SHA256SUMS-0.1.4"
+MANUAL_URL = "assets/markhor-manual.pdf"  # 47-page PDF, Markhor 0.1.4
+SHA = "a3d42f42636cb9781ff237976b05287a4de3db57479a0b5b771581c59e24862a"  # markhor_0.1.4_amd64.deb
+SIZE = "28,946,586 bytes (27.6 MiB)"
+ARCHES = [  # (arch, machines, size, sha256)
+ ("amd64","64-bit PCs",SIZE,SHA),
+ ("arm64","Raspberry Pi 3/4/5/Zero 2 W (64-bit OS)","30,044,730 bytes (28.7 MiB)","e90c1b296c9458a68ca20db301abf6af7902eeb18211158983b088206d8dc2ae"),
+ ("armhf","Raspberry Pi 2/3/4/5 (32-bit OS)","25,395,816 bytes (24.2 MiB)","9b13bee9af338abf60c2469a3e8924198468e795f7d16d31f11eaf46e50df561"),
+ ("i386","32-bit PCs (i686+)","31,427,226 bytes (30.0 MiB)","d07130928eada14b8e57816cd19764dba0eb33b8b548f6c45c0f486b67a87222")]
+# superseded 0.1.1, kept for releases/archives history
+REL011 = GH + "/releases/tag/v0.1.1"
 DL011 = GH + "/releases/download/v0.1.1"
-DEB_URL = DL011 + "/markhor_0.1.1_amd64.deb"   # 25,029,046 bytes
-SUMS_URL = DL011 + "/SHA256SUMS-0.1.1"          # 90 bytes; contains the SHA below
-MANUAL_URL = "assets/markhor-manual.pdf"  # 46-page PDF, 0.1.1, screenshots from 0.1.2 dev; release asset replacement pending 2026-12-17
-SHA = "92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9"  # markhor_0.1.1_amd64.deb, computed locally 2026-12-17
-SIZE = "25,029,046 bytes (23.9 MiB)"
+DEB011 = DL011 + "/markhor_0.1.1_amd64.deb"
+SUMS011 = DL011 + "/SHA256SUMS-0.1.1"
+SHA011 = "92d43fcc4d111d862dc341fec3aa88afcccd62d66d9dbc5e21339889efe20fa9"
+SIZE011 = "25,029,046 bytes (23.9 MiB)"
 
-MANUAL = "assets/markhor-manual.pdf"  # 46 pages, 2.5 MB, Markhor 0.1.1
+MANUAL = "assets/markhor-manual.pdf"  # 47 pages, 2.6 MB, Markhor 0.1.4
 LEGAL = '<div class="card card-flow block-top text-sm leading-relaxed"><p class="font-bold">No warranty. No liability.</p><p class="mt-3"><strong>Markhor is a hobby project</strong>, developed with AI-assisted coding under human\ndirection by Mehtab Hassan (NXTSDEV). <strong>Errors and issues are expected.</strong> It is a first\nrelease, not a stable or commercially supported product, and no support, maintenance or fitness for\nany particular purpose is promised.</p>\n<p class="mt-3">Markhor, this manual and the Markhor website are provided <strong>“AS IS”, without warranty of any\nkind, express or implied</strong> — including, but not limited to, any implied warranties of\nmerchantability, fitness for a particular purpose, title or non-infringement. The entire risk as to\nthe quality and performance of the software is with you.</p>\n<p class="mt-3"><strong>NXTSDEV, Mehtab Hassan and the contributors retain no liability whatsoever for damages of\nany sort arising from the use, installation, inability to use, or misuse of Markhor</strong> — including\ndata loss or corruption, system or hardware damage, loss of profits or any other financial loss,\nbusiness interruption, loss of goodwill, and any indirect, incidental, special, exemplary or\nconsequential damages — <strong>even if advised of the possibility of such damages</strong>. If the\nsoftware proves defective, you assume the entire cost of any servicing, repair or correction.</p>\n<p class="mt-3"><strong>Use it entirely at your own risk. Back up your data before installing</strong>, keep your\nexisting desktop session installed, and try Markhor in a virtual machine or a second session first if\nthe machine matters to you.</p>\n<p class="mt-3">This notice is aligned with <strong>sections 15 (Disclaimer of Warranty) and 16 (Limitation of\nLiability) of the GNU General Public License, version 3</strong>, under which Markhor is licensed\n(GPL-3.0-or-later). The full licence text is in the repository. Where applicable law does not allow a\nlimitation of liability in full, liability is limited to the greatest extent that law permits.</p></div>'
 MANUAL_BLURB = """<h2>The complete manual (PDF)</h2>
-<p>One document, five books: <strong>Getting Started Guide, Instruction Manual and Guide, Operating Instructions, Reference Manual</strong> (every configuration file, all 220 metric tokens, <code>markhorctl</code>) and <strong>Service and Repair Manual</strong> — plus the licence and the no-liability terms. 46 pages, A4, for Markhor 0.1.1.</p>
-<p><a href="assets/markhor-manual.pdf"><strong>Download markhor-manual.pdf</strong></a> (2.5 MB). Read the notice on page 3 before installing.</p>"""
+<p>One document, five books: <strong>Getting Started Guide, Instruction Manual and Guide, Operating Instructions, Reference Manual</strong> (every configuration file, all 232 metric tokens, <code>markhorctl</code>) and <strong>Service and Repair Manual</strong> — plus the licence and the no-liability terms. 47 pages, A4, for Markhor 0.1.4 (multi-arch / Raspberry Pi, Highlands, performance).</p>
+<p><a href="assets/markhor-manual.pdf"><strong>Download markhor-manual.pdf</strong></a> (2.6 MB). Read the notice on page 3 before installing.</p>"""
 
 def icon(name, cls="h-5 w-5"):
     s = (R/"assets/icons"/f"{name}.svg").read_text()
@@ -51,8 +63,8 @@ def _app():
     return {"@type":"SoftwareApplication","@id":SITE+"/#markhor","name":"Markhor",
      "description":"A macOS-inspired desktop environment for Linux (X11), written in Rust. A hobby project by NXTSDEV, AI-assisted coding under human direction.",
      "applicationCategory":"Desktop Environment","operatingSystem":"Linux (X11); Debian, Ubuntu",
-     "softwareVersion":"0.1.1","datePublished":"2026-12-17","inLanguage":"en",
-     "downloadUrl":DEB_URL,"installUrl":SITE+"/downloads.html","fileSize":"25,029,046 bytes",
+     "softwareVersion":"0.1.4","datePublished":"2026-12-23","inLanguage":"en",
+     "downloadUrl":DEB_URL,"installUrl":SITE+"/downloads.html","fileSize":"28,946,586 bytes",
      "license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":True,
      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},
      "author":PERSON,"publisher":{"@id":SITE+"/#nxtsdev"},"url":SITE+"/",
@@ -67,9 +79,9 @@ def seo_head(slug, title, desc, kind="page", post=None, qa=None):
     url = SITE + "/" + ("" if slug=="index.html" else slug)
     tag = {
       "index.html":"Markhor — macOS-inspired Rust desktop for Linux (X11)",
-      "downloads.html":"Download Markhor 0.1.1 — .deb for Debian and Ubuntu",
+      "downloads.html":"Download Markhor 0.1.4 — .deb for amd64, arm64, armhf, i386",
       "preview.html":"Markhor screenshots — desktop, apps, Settings, login",
-      "releases.html":"Markhor releases — 0.1.1, 0.1.4 in development, 0.1",
+      "releases.html":"Markhor releases — 0.1.4, 0.1.1, 0.1",
       "blog.html":"Markhor blog — releases, design rules, honest limits",
       "guides.html":"Markhor guides — install, customise, develop",
       "guide-install.html":"Install Markhor on Debian or Ubuntu — guide",
@@ -94,8 +106,8 @@ def seo_head(slug, title, desc, kind="page", post=None, qa=None):
         {"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(crumbs)]}]
     if kind=="blog" and post:
         graph.append({"@type":"BlogPosting","headline":title,"description":desc,"url":url,
-         "mainEntityOfPage":{"@type":"WebPage","@id":url},"datePublished":"2026-12-17",
-         "dateModified":"2026-12-17","author":PERSON,"publisher":{"@id":SITE+"/#nxtsdev"},
+         "mainEntityOfPage":{"@type":"WebPage","@id":url},"datePublished":post["date"],
+         "dateModified":post["date"],"author":PERSON,"publisher":{"@id":SITE+"/#nxtsdev"},
          "image":SITE+"/assets/screenshots/"+post["img"],"articleSection":post["cat"],
          "wordCount":post["words"],"inLanguage":"en","isPartOf":{"@id":SITE+"/#website"},
          "about":{"@id":SITE+"/#markhor"}})
@@ -120,8 +132,8 @@ def seo_head(slug, title, desc, kind="page", post=None, qa=None):
           {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":_plain(a)}} for q,a in qa]})
     ld = _json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False, separators=(",",":"))
     robots = "noindex, follow" if slug=="404.html" else "index, follow, max-image-preview:large"
-    art = ('<meta property="article:published_time" content="2026-12-17">'
-           '<meta property="article:modified_time" content="2026-12-17">'
+    art = (f'<meta property="article:published_time" content="{post["date"]}">'
+           f'<meta property="article:modified_time" content="{post["date"]}">'
            '<meta property="article:author" content="Mehtab Hassan">'
            f'<meta property="article:section" content="{e(post["cat"])}">') if kind=="blog" and post else ""
     return f'''<title>{e(tag)}</title>
@@ -187,7 +199,7 @@ def make_assets():
                {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"},
                {"src":"assets/logo/markhor-circle.svg","sizes":"any","type":"image/svg+xml"}]}, indent=1)+"\n")
     urls = "".join(f"  <url><loc>{SITE}/{'' if s=='index.html' else s}</loc>"
-      + f"<lastmod>2026-12-17</lastmod><changefreq>{'weekly' if s in ('index.html','blog.html','releases.html','downloads.html') else 'monthly'}</changefreq>"
+      + f"<lastmod>2026-12-23</lastmod><changefreq>{'weekly' if s in ('index.html','blog.html','releases.html','downloads.html') else 'monthly'}</changefreq>"
       + f"<priority>{'1.0' if s=='index.html' else '0.8' if s in ('downloads.html','preview.html','blog.html') else '0.6'}</priority></url>\n"
       for s in PAGES if s!="404.html")
     (R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -220,7 +232,7 @@ def page(slug, title, desc, body, kind="page", post=None, qa=None):
 <div class="m-gutter mx-auto flex h-14 m-shell items-center gap-2">
 <a href="index.html" class="flex shrink-0 items-center gap-2.5 font-bold tracking-tight">
 <img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">
-<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1.1</span></a>
+<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1.4</span></a>
 <nav class="ml-auto hidden items-center lg:flex" aria-label="Main">{nav}
 <a class="ml-2 rounded-full bg-maccent px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110 dark:bg-daccent" href="{GH}">GitHub</a></nav>
 <div class="ml-auto flex items-center gap-1 lg:ml-2">
@@ -316,16 +328,16 @@ home = f"""
 <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-mbg dark:to-dbg"></div>
 <div class="m-gutter relative mx-auto m-shell pt-16 text-center sm:pt-24" style="padding-bottom:var(--section-gap)">
 <img src="assets/logo/markhor-circle-white.svg" alt="Markhor logo — a leaping markhor in a circle" class="mx-auto h-28 w-28 drop-shadow-lg sm:h-36 sm:w-36">
-<p class="mx-auto mt-6 w-fit rounded-full border border-white/35 bg-black/25 px-3.5 py-1 text-xs font-semibold text-white sm:text-sm">0.1.1 released · 0.1.4 in development · 17 December 2026</p>
+<p class="mx-auto mt-6 w-fit rounded-full border border-white/35 bg-black/25 px-3.5 py-1 text-xs font-semibold text-white sm:text-sm">0.1.4 released · amd64 / arm64 / armhf / i386 · 23 December 2026</p>
 <h1 class="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl">A familiar desktop,<br>built from scratch in Rust.</h1>
 <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/85">Markhor is a macOS-inspired desktop for Linux (X11) — its own window manager, menu bar, Dock and apps, every visual value yours to change.</p>
 <div class="mt-8 flex flex-wrap justify-center gap-3">
-<a class="{BTN}" href="downloads.html">Download 0.1.1</a><a class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/25 px-6 py-3 font-semibold text-white shadow-card transition hover:bg-black/35" href="preview.html">See it first</a></div>
-<p class="mt-4 text-sm text-white/80">GPL-3.0-or-later · Debian / Ubuntu .deb · X11 · a hobby project, so expect rough edges</p>
-<div class="mx-auto mt-12 max-w-4xl text-left">{shot("desktop-light.png","Markhor desktop in light mode: menu bar, Markhor Highlands wallpaper, widgets, floating Dock","Current development desktop (0.1.4, Markhor Highlands default). The 0.1.1 download still opens on Aurora.")}</div>
+<a class="{BTN}" href="downloads.html">Download 0.1.4</a><a class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/25 px-6 py-3 font-semibold text-white shadow-card transition hover:bg-black/35" href="preview.html">See it first</a></div>
+<p class="mt-4 text-sm text-white/80">GPL-3.0-or-later · Debian / Ubuntu / Raspberry Pi OS .deb · X11 · a hobby project, so expect rough edges</p>
+<div class="mx-auto mt-12 max-w-4xl text-left">{shot("desktop-light.png","Markhor desktop in light mode: menu bar, Markhor Highlands wallpaper, widgets, floating Dock","Markhor 0.1.4 desktop, Markhor Highlands default wallpaper, demo user Alex.")}</div>
 </div></section>
 <div class="m-sections">
-<section>{stats(("220","metric tokens, live-reloaded"),("587","unit tests passing in 0.1.1"),("19","first-party apps included"),("0","dead toggles allowed"))}</section>
+<section>{stats(("232","metric tokens, live-reloaded"),("671","unit tests passing in 0.1.4"),("21","first-party GUI apps, verified"),("4","architectures: amd64 to Pi"))}</section>
 <section id="video">
 <h2 class="text-3xl font-bold tracking-tight">Watch the elements</h2>
 <p class="mt-3 max-w-2xl leading-relaxed text-msub dark:text-dsub">85 seconds of the design system itself — tokens, the glass Dock assembling, Settings, wallpapers, apps. Animated from Markhor's real tokens, logo and icons, honestly not a live screen recording.</p>
@@ -369,7 +381,7 @@ Your browser cannot play this video. <a href="assets/markhor-elements-720p.mp4">
 <section>
 <h2 class="text-3xl font-bold tracking-tight">From the blog</h2>
 <div class="card-grid sm:grid-cols-3">
-{card("lock","The 0.1.2 login redesign","No box, one column, frosted glass.","blog-login-redesign.html")}
+{card("zap","Markhor 0.1.4 is out","Four architectures, Highlands, 60 fps Dock.","blog-markhor-0-1-4.html")}
 {card("palette","Everything is a token","Why there are no hard-coded values.","blog-everything-a-token.html")}
 {card("zap","What a real server caught","0.1 broke on fresh install. Lessons.","blog-markhor-0-1-1.html")}
 </div></section>
@@ -378,7 +390,7 @@ Your browser cannot play this video. <a href="assets/markhor-elements-720p.mp4">
 <p class="card-lead max-w-3xl text-msub dark:text-dsub">A <strong class="text-mtext dark:text-dtext">hobby project</strong>, built with <strong class="text-mtext dark:text-dtext">AI-assisted coding, human-directed by Mehtab (NXTSDEV)</strong>. Errors are expected. No warranty, no liability. Keep your previous session, back up first.</p>
 <div class="mt-6 flex flex-wrap gap-3"><a class="{BTN}" href="guide-install.html">Install guide</a><a class="{BTN2}" href="faq.html">Honest FAQ</a></div>
 </div></section></div>"""
-page("index.html","Markhor desktop","Markhor 0.1.1 — a macOS-inspired desktop environment for Linux (X11), written in Rust. Free software, GPL-3.0-or-later, by NXTSDEV.",home)
+page("index.html","Markhor desktop","Markhor 0.1.4 — a macOS-inspired desktop environment for Linux (X11), written in Rust. Free software, GPL-3.0-or-later, by NXTSDEV.",home)
 
 
 # ---------- Preview ----------
@@ -408,9 +420,9 @@ GALLERY = [
   ("theme-editor.png","Theme Editor","Theme Editor — tokens, live."),
   ("about-light.png","Settings About page, light","About, light."),
   ("about-dark.png","Settings About page, dark","About, dark.")]),
- ("Motion — 0.1.4 in development",[
-  ("settings-motion-014.png","Settings Motion and Animation sliders, 0.1.4 in development","Motion &amp; Animation — speed, intensity, frame rate, per-surface durations (0.1.4)."),
-  ("dock-magnified-014.png","Dock magnification compositor-on, 0.1.4 in development","Dock magnification, compositor-on, no black halo (0.1.4).")]),
+ ("Motion — 0.1.4",[
+  ("settings-motion-014.png","Settings Motion and Animation sliders, 0.1.4","Motion &amp; Animation — speed, intensity, frame rate, per-surface durations (0.1.4)."),
+  ("dock-magnified-014.png","Dock magnification compositor-on, 0.1.4","Dock magnification, compositor-on, no black halo (0.1.4).")]),
  ("Wallpapers and widgets",[
   ("wallpaper-gallery.png","Wallpaper settings showing Markhor Highlands, Fill Screen","Wallpaper settings — Highlands, the new default."),
   ("settings-widgets.png","Settings Desktop Widgets switches","Desktop Widgets — master and per-card switches."),
@@ -422,68 +434,79 @@ GALLERY = [
   ("login-settings.png","Login Screen settings with live preview","Login Screen settings, live preview.")]),
 ]
 page("preview.html","Preview","Real scripted proof screenshots of Markhor — desktop, Minder, Moonlight, apps, Settings, Dock and lock screen, light and dark.",
- f'<div class="m-page">{h1("Preview","Scripted proof screenshots of the real session, not mock-ups — all re-captured 18 December 2026 from current development (0.1.4, Highlands default). The download is 0.1.1. Click any image for full size.")}'
- + chips("Real session","Demo user Alex","Compositor-off included","Download is 0.1.1")
+ f'<div class="m-page">{h1("Preview","Scripted proof screenshots of the real session, not mock-ups — re-captured 18 December 2026 from the 0.1.4 session (Highlands default, demo user Alex). Click any image for full size.")}'
+ + chips("Real session","Demo user Alex","Compositor-off included","Markhor 0.1.4")
  + "".join(f'<h2 class="block-top text-2xl font-bold tracking-tight">{g}</h2><div class="card-grid md:grid-cols-2">'
            + "".join(shot(*s) for s in shots) + "</div>" for g,shots in GALLERY)
  + '<div class="card block-top"><h3>What a screenshot cannot prove</h3>'
- '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">Your hardware. Brightness, Bluetooth, printers and battery are probe- or fixture-proved on many setups, not proved on a wide range of machines. Every screenshot on this site was re-captured on 18 December 2026 from the current development build (0.1.4 in development, Markhor Highlands default wallpaper, demo user Alex); the download is still 0.1.1, which opens on the older Aurora wallpaper and lacks the newer controls. See <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div></div>')
+ '<p class="card-lead text-sm leading-relaxed text-msub dark:text-dsub">Your hardware. Brightness, Bluetooth, printers and battery are probe- or fixture-proved on many setups, not proved on a wide range of machines. Every screenshot on this site was re-captured on 18 December 2026 from the 0.1.4 session (Markhor Highlands default wallpaper, demo user Alex) — the same desktop the 0.1.4 download installs. See <a class="underline" href="blog-honest-limits.html">Honest limits</a>.</p></div></div>')
 
 # ---------- Downloads ----------
-page("downloads.html","Downloads","Download Markhor 0.1.1 for Debian and Ubuntu (.deb, amd64), verify the SHA-256, and read the honest requirements.",
- wrap(h1("Downloads","0.1.1, 17 December 2026. Use this version, not 0.1.")+f"""
+arch_rows = "".join(
+ f'<div><dt class="font-semibold"><a class="underline" href="{DL014}/markhor_0.1.4_{a}.deb"><code>markhor_0.1.4_{a}.deb</code></a></dt>'
+ f'<dd class="text-msub dark:text-dsub">{m} — {z}<br><span class="break-all font-mono text-xs">SHA-256 {h}</span></dd></div>'
+ for a,m,z,h in ARCHES)
+page("downloads.html","Downloads","Download Markhor 0.1.4 for Debian, Ubuntu and Raspberry Pi OS (.deb for amd64, arm64, armhf and i386), verify the SHA-256, and read the honest requirements.",
+ wrap(h1("Downloads","0.1.4, 23 December 2026. Four architectures — use this version, not 0.1 or 0.1.1.")+f"""
 <div class="card block-top">
 <div class="flex flex-wrap items-center gap-4"><img src="assets/logo/markhor-circle.svg" alt="" class="h-14 w-14 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-14 w-14 dark:block">
-<div class="min-w-0"><p class="text-xl font-bold">Markhor 0.1.1</p><p class="text-sm text-msub dark:text-dsub">Debian / Ubuntu · amd64 · X11 session</p></div>
-<a class="{BTN} w-full justify-center sm:ml-auto sm:w-auto" href="{DEB_URL}">Download the .deb</a></div>
-<dl class="mt-6 space-y-3 text-sm">
-<div><dt class="font-semibold">Package</dt><dd class="text-msub dark:text-dsub"><code>markhor_0.1.1_amd64.deb</code> — {SIZE}</dd></div>
-<div><dt class="font-semibold">SHA-256</dt><dd class="break-all font-mono text-xs leading-relaxed text-msub dark:text-dsub">{SHA}</dd></div>
-</dl><p class="card-note text-sm text-msub dark:text-dsub"><a class="underline" href="{REL011}">v0.1.1 GitHub Release</a> · <a class="underline" href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> · <a class="underline" href="{MANUAL_URL}">manual PDF</a> (46 pages, 0.1.1). Checksum differs? Do not install.</p></div>
-{chips("One package","One extra session","Current desktop untouched","GUI never root")}
+<div class="min-w-0"><p class="text-xl font-bold">Markhor 0.1.4</p><p class="text-sm text-msub dark:text-dsub">Debian bookworm+ / Ubuntu 24.04+ / Raspberry Pi OS · X11 session</p></div>
+<a class="{BTN} w-full justify-center sm:ml-auto sm:w-auto" href="{DEB_URL}">Download amd64 .deb</a></div>
+<p class="card-note text-sm text-msub dark:text-dsub">Not sure which package? Run <code>dpkg --print-architecture</code> and download the one that ends in that name.</p>
+<dl class="mt-6 space-y-3 text-sm">{arch_rows}</dl>
+<p class="card-note text-sm text-msub dark:text-dsub"><a class="underline" href="{REL014}">v0.1.4 GitHub Release</a> · <a class="underline" href="{SUMS_URL}"><code>SHA256SUMS-0.1.4</code></a> (all four packages + manual) · <a class="underline" href="{MANUAL_URL}">manual PDF</a> (47 pages, 0.1.4). Checksum differs? Do not install.</p></div>
+{chips("Four architectures","One extra session","Current desktop untouched","GUI never root")}
 <h2>Install</h2>
-<pre><code>sha256sum -c SHA256SUMS-0.1.1   # must match the SHA-256 above
-sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
-<p>Log out, pick <strong>Markhor</strong> in the session menu. <code>apt</code> pulls dependencies; plain <code>dpkg -i</code> does not. Remove: <code>sudo apt remove markhor</code> — <code>~/.config/markhor</code> stays. Full walk-through: <a href="guide-install.html">install guide</a>.</p>
+<pre><code>sha256sum -c SHA256SUMS-0.1.4   # your package must say OK
+sudo apt install ./markhor_0.1.4_amd64.deb   # or _arm64 / _armhf / _i386</code></pre>
+<p>Log out, pick <strong>Markhor</strong> in the session menu. <code>apt</code> pulls dependencies; plain <code>dpkg -i</code> does not. Remove: <code>sudo apt remove markhor</code> — <code>~/.config/markhor</code> stays. Full walk-through, including Raspberry Pi: <a href="guide-install.html">install guide</a>.</p>
 <div class="card-grid md:grid-cols-2">
-<div class="card"><h3>Requirements, honestly</h3>{bullets("<strong>X11 only.</strong> No Wayland session.","Debian / Ubuntu, amd64. Other setups will find bugs.","A display manager — no Markhor greeter yet.","Patience. Keep your previous session installed.")}</div>
-<div class="card"><h3>Good to know</h3>{bullets("<strong>Not 0.1:</strong> its dependency bug blocked Ubuntu; fresh installs could show black Dock corners and hidden widgets.","<strong>0.1.4</strong> (Dock 60 fps, animations everywhere, motion/opacity sliders; includes 0.1.2/0.1.3) is on <code>dev</code>, not a download yet.","Pre-rename config is <strong>copied</strong> across automatically; old directories untouched.","Other architectures: <a class='underline' href='guide-development.html'>build from source</a>.")}</div>
+<div class="card"><h3>Requirements, honestly</h3>{bullets("<strong>X11 only.</strong> No Wayland session.","Debian <strong>bookworm</strong> (12) or newer, Raspberry Pi OS bookworm/trixie, or Ubuntu 24.04+.","A display manager — no Markhor greeter yet.","Patience. Keep your previous session installed.")}</div>
+<div class="card"><h3>Good to know</h3>{bullets("<strong>Not 0.1:</strong> its dependency bug blocked Ubuntu. <strong>0.1.1 is superseded</strong> by 0.1.4.","<strong>ARM/i386 are qemu-smoke-tested, not yet run on real Pi/32-bit hardware.</strong> GPU, performance and thermals on a Pi are unproven — reports welcome.","Pi 1 / Zero / Zero W (ARMv6) cannot run Markhor. Pi 4/5: 64-bit OS + <code>arm64</code>.","Pre-rename config is <strong>copied</strong> across automatically; old directories untouched.")}</div>
 </div>
 <h2>Before you install: no warranty, no liability</h2>
 {LEGAL}"""))
 
 # ---------- Releases / Archives ----------
-page("releases.html","Releases","Markhor releases: 0.1.1 fixes the 0.1 fresh-install bugs; 0.1 was the first tagged release. Versioning continues 0.1, 0.1.1, 0.2.",
- wrap(h1("Releases","Upward from 0.1. No promised dates — a date invented for a web page helps nobody.")+f"""
-{chips("0.1.1 — download","0.1.4 — in development","0.1 — superseded")}
-<h2>0.1.4 — in development</h2>
-<div class="card"><h3>On <code>dev</code> only · 605/605 tests · includes 0.1.2/0.1.3</h3>{ticks("<strong>Dock at a measured 60 fps.</strong> In-app frame timing found the real defect first — pointer lag up to 0.9 s in debug, 26 ms frame gaps in release, 41–45 MB/s of full-bar presents — then proved the fix: 59.7–60.2 fps, lag ~0, and 56.8 motion fps on the weak test server itself. An earlier 24 fps capture had made a real defect look worse; the new proof clip is 60 fps, no speedup.","<strong>Animations everything again</strong>, including compositor-off and RDP, where the reduced profile had cut durations to 45% and made popovers instant. Window open/maximise, Places slide, Notice Center, lock entrance and shake, Settings pages and switch knobs, widgets, tooltips, wallpaper crossfade compositor-on.","<strong>Real options:</strong> animation speed and intensity sliders (the old speed label was backwards), Reduce Motion, frame fps, Dock opacity, magnification amount, launch bounce, per-surface durations — every control wired to a token and read back by real clicks.","<strong>Black Dock slab root-caused:</strong> a stale compositor decision left in the same X server gave the Dock a depth-24 window; cleared at session start, with a depth guard.","Honest limits: window close is instant (X11 destroy), most overlay exits are instant, compositor-off popovers cap around 30 fps, and XRDP network encoding is still for real playtests to judge. <a class='underline' href='blog-motion-0-1-4.html'>The story, with numbers</a>.","No Release or download yet — 0.1.1 below is still the one to install.")}</div>
-<h2>0.1.3 — in development, now part of 0.1.4</h2>
-<div class="card"><h3>On <code>dev</code> only · 601/601 tests · includes 0.1.2</h3>{ticks("Desktop widgets get real switches: Settings → Desktop &amp; Dock, a master switch plus Clock, Calendar, Weather, Reminders and Up Next, applied live.","Six original Markhor logo wallpapers — Onyx, Porcelain, Highlands, Aurora, Topography, Crimson — in Built-in, where shipped wallpapers now correctly live.","Spacing fixed from owner screenshots: Notice Center cards sized by their text, Weather stat cards given real bottom padding (the cause was point sizes read as pixels).","Plus 0.1.2: Minimal login redesign, demo-identity screenshot gate. <a class='underline' href='blog-login-redesign.html'>The story</a>.","No Release or download yet — 0.1.1 below is still the one to install.")}</div>
-<h2>Markhor 0.1.1 — 17 December 2026</h2>
-<p>Same-day fixes for what a fresh install exposed. <strong>Use 0.1.1, not 0.1.</strong></p>
+page("releases.html","Releases","Markhor releases: 0.1.4 (four architectures, Highlands, audit and performance rounds), 0.1.1, 0.1. Versioning goes slowly: 0.1, 0.1.1, 0.1.4, then 0.1.4.1-style steps.",
+ wrap(h1("Releases","Upward from 0.1, slowly. No promised dates — a date invented for a web page helps nobody.")+f"""
+{chips("0.1.4 — download","0.1.1 — superseded","0.1 — superseded")}
+<h2>Markhor 0.1.4 — 23 December 2026</h2>
+<p>Everything since 0.1.1 in one batch, and the first release to go through the full one-by-one audit gate before publishing. <strong>Use 0.1.4.</strong> <a href="blog-markhor-0-1-4.html">Release post</a> · <a href="{GH}/blob/dev/docs/RELEASE-0.1.4.md">full release notes</a>.</p>
+<div class="card"><h3>671/671 tests · daily-driver gate green · 21/21 apps verified</h3>{ticks(
+"<strong>Four architectures:</strong> amd64, arm64 and armhf (Raspberry Pi), i386 — same code, all linked against Debian bookworm. ARM/i386 are qemu-smoke-tested, <strong>not yet run on real Pi/32-bit hardware</strong>.",
+"<strong>Dock at a measured 60 fps, animations everywhere again</strong>, including compositor-off and remote sessions, with real motion/opacity options in Settings. <a class='underline' href='blog-motion-0-1-4.html'>The story, with numbers</a>.",
+"<strong>Minimal login redesign</strong> (card / one-column / no box, live preview), desktop-widget switches, and <strong>Markhor Highlands</strong> as the fresh-profile default wallpaper.",
+"<strong>Full 885-row audit, then fixes:</strong> 569 PASS + 196 PASS-retested, 18 partial, 96 hardware rows untestable here — stated, not hidden.",
+"<strong>Performance round:</strong> no more <code>date</code> forks 33x/second, no backend-probe executions before first paint, event loops that block instead of sleep-polling. Idle shell ~100 ms CPU and ~114 MB per 10 s on 2 cores, compositor off.")}</div>
+<p><code>markhor_0.1.4_amd64.deb</code> · {SIZE}<br>SHA-256 <code>{SHA}</code><br>arm64, armhf and i386 sizes and checksums are on the <a href="downloads.html">downloads page</a>.</p>
+<p><a href="downloads.html">Download</a> · <a href="{REL014}">GitHub Release v0.1.4</a> · <a href="{SUMS_URL}">SHA256SUMS-0.1.4</a> · <a href="{MANUAL_URL}">Manual PDF</a> (47 pages)</p>
+<h3>Known issues — still true in 0.1.4</h3>
+<div class="card"><h3>Unsoftened</h3>{bullets("ARM/i386 not hardware-tested yet (qemu-user smoke only); Pi GPU/performance/thermals unproven.","96 of 885 audit rows are hardware paths untestable in the build environment; 18 partial.","No system tray, no own Secret Service, no ScreenCast portal, no full CJK IME.","No own greeter. Opt-in styling in <code>/usr/share/markhor/greeter</code>, never auto-applied.","X11 only. No Wayland session.","Wallpaper Span and per-display wallpapers deferred.","Tested mainly on Debian/Ubuntu, including compositor-off remote sessions.")}</div>
+<h2>Markhor 0.1.1 — 17 December 2026 (superseded)</h2>
+<p>Same-day fixes for what a fresh install exposed. Superseded by 0.1.4 above; kept here as history.</p>
 <div class="card"><h3>Fixed</h3>{ticks("<strong>Packaging:</strong> 0.1 named <code>libgobject-2.0-0</code>, which Ubuntu does not ship — not installable there.","<strong>Black Dock corners</strong> compositor-off, on older Xorg and remote sessions.","<strong>Hidden desktop widgets</strong> and a wrapping About chip.")}</div>
-<p><code>markhor_0.1.1_amd64.deb</code> · {SIZE}<br>SHA-256 <code>{SHA}</code></p>
-<p><a href="downloads.html">Download</a> · <a href="{REL011}">GitHub Release v0.1.1</a> · <a href="{SUMS_URL}">SHA256SUMS-0.1.1</a> · <a href="{MANUAL_URL}">Manual PDF</a> · <a href="blog-markhor-0-1-1.html">What a real server caught</a></p>
-<h2>Markhor 0.1 — 17 December 2026</h2>
+<p><code>markhor_0.1.1_amd64.deb</code> · {SIZE011}<br>SHA-256 <code>{SHA011}</code></p>
+<p><a href="{REL011}">GitHub Release v0.1.1</a> · <a href="{SUMS011}">SHA256SUMS-0.1.1</a> · <a href="blog-markhor-0-1-1.html">What a real server caught</a></p>
+<h2>Markhor 0.1 — 17 December 2026 (superseded)</h2>
 <p>First tagged release, first under the Markhor name: window manager and compositor, menu bar, Dock, Minder, Moonlight, Markpad, Mission Deck, Control Hub, Notice Center, Settings, PAM lock screen, Store, first-party apps. <a href="blog-markhor-0-1.html">Release post</a>.</p>
-<h3>Known issues — still true in 0.1.1</h3>
-<div class="card"><h3>Unsoftened</h3>{bullets("No own greeter. Opt-in styling in <code>/usr/share/markhor/greeter</code>, never auto-applied, not yet live-tested.","X11 only. No Wayland session.","No own Secret Service; GTK3 choosers, Qt and ScreenCast get theme/portal integration only.","Wallpaper Span, per-display wallpapers, login slideshow and entrance animations deferred.","Some hardware paths probe-, fixture- or simulation-proved, not proved on many real machines.","Tested mainly on Debian/Ubuntu.")}</div>
-<p>Every version's record, known limits included, is in <a href="{GH}/blob/dev/STATUS.md">STATUS.md</a>. Next: fixes from real use first.</p>"""))
+<p>Every version's record, known limits included, is in <a href="{GH}/blob/dev/STATUS.md">STATUS.md</a>. Next: small 0.1.4.1-style steps, fixes from real use first.</p>"""))
 
-page("archives.html","Archives","The 0.0.x development history behind Markhor 0.1 — recorded version by version, known limits included.",
- wrap(h1("Archives","Before 0.1: a long 0.0.x series. History, not a download shelf.")+f"""
-{stats(("0.0.249","last development version"),("Dec 2026","the whole story so far"),("0","fake download links"),("1","superseded release"))}
+page("archives.html","Archives","Superseded Markhor releases (0.1.1, 0.1) and the 0.0.x development history — recorded version by version, known limits included.",
+ wrap(h1("Archives","Superseded releases and the long 0.0.x series. History, not a download shelf — the download is 0.1.4.")+f"""
+{stats(("0.0.249","last development version"),("Dec 2026","the whole story so far"),("0","fake download links"),("2","superseded releases"))}
+<h2>Superseded: 0.1.1</h2>
+<p>17 December 2026, replaced by <a href="downloads.html">0.1.4</a> on 23 December. It fixed 0.1's fresh-install bugs and was the download for six days; 0.1.4 includes all of it plus the login redesign, Highlands, motion, audit fixes, performance work and four architectures. Real links, for the record: <a href="{REL011}">GitHub Release v0.1.1</a> · <a href="{DEB011}"><code>markhor_0.1.1_amd64.deb</code></a> ({SIZE011}, SHA-256 <code>{SHA011}</code>) · <a href="{SUMS011}">SHA256SUMS-0.1.1</a>. Install 0.1.4 instead.</p>
+<h2>Superseded: 0.1</h2>
+<p>17 December 2026, replaced the same day by 0.1.1. Not installable on Ubuntu (dependency bug); fresh installs could show black Dock corners and hidden widgets. Never a GitHub Release download, so no package or checksum to link honestly; source tag <a href="{GH}/tree/v0.1">v0.1</a>. Do not install a 0.1 package.</p>
 <div class="card-grid md:grid-cols-2">
 <div class="card"><h3>What the record contains</h3>{bullets("Well over two hundred numbered versions, each with changes, proofs and known limits.","An earlier working name; config from those builds copies across automatically.","Proofs in <code>scripts/</code>, screenshots in <code>docs/screenshots</code> — runnable yourself.")}</div>
-<div class="card"><h3>Why no downloads here</h3>{bullets("0.0.x packages were local test builds, never releases.","Several contain bugs later versions fix.","This page will not fake links for builds never released.")}</div>
+<div class="card"><h3>Why no 0.0.x downloads</h3>{bullets("0.0.x packages were local test builds, never releases.","Several contain bugs later versions fix.","This page will not fake links for builds never released.")}</div>
 </div>
 <h2>Read it</h2>
 <ul><li><a href="{GH}/blob/dev/STATUS.md">STATUS.md</a> — version by version</li>
 <li><a href="{GH}/tree/dev/docs/screenshots">docs/screenshots</a> — watch it change</li>
-<li><a href="{GH}/tree/dev/scripts">scripts/</a> — the gates each version passed</li></ul>
-<h2>Superseded: 0.1</h2>
-<p>17 December 2026, replaced the same day by <a href="downloads.html">0.1.1</a>. Not installable on Ubuntu (dependency bug); fresh installs could show black Dock corners and hidden widgets. Never a GitHub Release download, so no package or checksum to link honestly; source tag <a href="{GH}/tree/v0.1">v0.1</a>. Do not install a 0.1 package.</p>"""))
+<li><a href="{GH}/tree/dev/scripts">scripts/</a> — the gates each version passed</li></ul>"""))
 
 
 # ---------- Blog ----------
@@ -491,13 +514,28 @@ page("archives.html","Archives","The 0.0.x development history behind Markhor 0.
 # 2026 project, 0.1/0.1.1/0.1.2 all land that day, and the retrospective
 # posts say they are retrospectives. No invented history, users or dates.
 POSTS = []
-def post(slug, cat, title, summary, img, alt, body):
-    POSTS.append(dict(slug=slug, cat=cat, title=title, summary=summary, img=img, alt=alt, body=body))
+def post(slug, cat, title, summary, img, alt, body, date="2026-12-17", datelabel="17 December 2026"):
+    POSTS.append(dict(slug=slug, cat=cat, title=title, summary=summary, img=img, alt=alt, body=body, date=date, datelabel=datelabel))
+
+post("blog-markhor-0-1-4.html","Release","Markhor 0.1.4: four architectures, Highlands, and the audit",
+ "0.1.4 batches six days of work: Raspberry Pi and 32-bit packages, a 60 fps Dock, the Minimal login, an 885-row audit and a performance round. With the limits stated plainly.",
+ "desktop-light.png","Markhor 0.1.4 desktop, Highlands wallpaper, demo user Alex", f"""
+<p>Markhor 0.1.4 is out today, 23 December 2026, six days after 0.1.1. It is one batch, versioned once, the way the project now works: everything since 0.1.1, tested together, released together. <a href="downloads.html">Download it</a> — there are four packages this time.</p>
+<h2>Raspberry Pi and 32-bit, honestly labelled</h2>
+<p>0.1.4 ships <code>amd64</code>, <code>arm64</code> (Pi 3/4/5/Zero 2 W, 64-bit OS), <code>armhf</code> (Pi 2/3/4/5, 32-bit OS) and <code>i386</code> packages, all the same code, all linked against Debian bookworm so the floor is bookworm / Raspberry Pi OS bookworm / Ubuntu 24.04+ everywhere. Pi 1 and Zero (ARMv6) cannot run it. The honest part: the ARM and i386 packages are cross-built and smoke-tested under qemu-user emulation — <strong>not yet run on a real Pi</strong>. GPU behaviour, performance and thermals there are unproven until someone tries it, keeps their old session, and reports back. That report is the most useful thing a Pi owner can send this project.</p>
+{shot("desktop-light.png","Markhor 0.1.4 desktop, light, Highlands","0.1.4, light, Markhor Highlands default. Demo user Alex.")}
+<h2>What else is in the batch</h2>
+<p>The Dock runs at a measured 60 fps and animations are everywhere again, including compositor-off remote sessions, with real speed, intensity and opacity options. The login screen was redesigned — Minimal is now one column with no box — and <strong>Markhor Highlands</strong> is the fresh-profile default wallpaper. Desktop widgets got real switches. Then the unglamorous part: a full one-by-one audit, 885 rows covering every app, Settings page, shortcut and shell surface, followed by fix rounds for the 215 failures it found. Final state: 569 pass, 196 pass after retest, 18 partial, 96 hardware rows that could not be tested in this environment at all. A profile-first performance round removed a <code>date</code> fork 33 times a second and backend probes that cost ~300 ms before first paint; idle, the whole shell uses about 100 ms of CPU and 114 MB per 10 seconds on two cores, compositor off.</p>
+<p>Before release: 671 unit tests, the daily-driver gate end to end, all 21 GUI apps launched and interacted with, and a clean install in a fresh Debian bookworm system. The manual is updated too — 47 pages, multi-arch and Pi install included.</p>
+<h2>Still true</h2>
+<p>No Wayland session, no own greeter, no system tray, no own Secret Service, no ScreenCast portal. Hardware paths are still proved on fewer real machines than they should be. It is a hobby project, AI-assisted and human-directed, provided as-is with no warranty and no liability. Keep your previous session, back up first, verify the checksum — <code>SHA256SUMS-0.1.4</code> covers all four packages and the manual — and tell us what breaks.</p>
+<p><a href="downloads.html">Downloads</a> · <a href="{REL014}">GitHub Release v0.1.4</a> · <a href="releases.html">Release notes</a></p>
+""", date="2026-12-23", datelabel="23 December 2026")
 
 post("blog-motion-0-1-4.html","Performance","0.1.4: the Dock was really stuttering, and the camera lied too",
  "In-app frame timing separated a real 0.9-second pointer lag from a 24 fps capture artefact. Then the Dock went to 60 fps and animations came back everywhere.",
  "settings-motion-014.png","Settings Motion and Animation, 0.1.4", f"""
-<p>The report was plain: the Dock is slow and stuttering, there are no transparency or animation options, and animations should be everything again. Before fixing anything, 0.1.4 — in development on <code>dev</code>; the download is still 0.1.1 — measured the Dock from inside the app, with an evenly paced 120 Hz pointer sweep and a log of every frame it presented.</p>
+<p>The report was plain: the Dock is slow and stuttering, there are no transparency or animation options, and animations should be everything again. Before fixing anything, 0.1.4 (released 23 December 2026) measured the Dock from inside the app, with an evenly paced 120 Hz pointer sweep and a log of every frame it presented.</p>
 <p>The product was guilty first. One event per full-housekeeping loop pass, no motion coalescing, a 25 ms idle sleep, a shape-change Expose storm where every burst repainted the whole bar (41–45 MB/s), the window moving and resizing per frame, and instant integer magnification with no interpolation. In a debug compositor-off build the pointer lag grew to a median 666 ms, max 902 ms, with 64 backlog draws after the pointer stopped. Release hid the lag on a fast CPU but still left 26 ms frame gaps. The earlier proof clip, captured at 24 fps and sped up under load, then made a real defect look worse — a 24 fps recording of a roughly 60 fps interface manufactures steppy motion on its own. Both things were true, and only in-app timing could say how much of each.</p>
 {shot("dock-magnified-014.png","Dock magnification compositor-on, 0.1.4","Dock magnification, compositor-on. The card re-centres inside a fixed window; only the Shape follows it.")}
 <h2>The fix, in the same units</h2>
@@ -508,14 +546,14 @@ post("blog-motion-0-1-4.html","Performance","0.1.4: the Dock was really stutteri
 <h2>Options, and the honest edges</h2>
 <p>Settings gains real sliders: animation speed (the old label had the duration multiplier backwards), intensity, Dock opacity — true alpha compositor-on, an honest blend toward the wallpaper average compositor-off, never a wallpaper slice — magnification amount, launch bounce and per-surface durations. A black Dock slab found along the way turned out to be a stale compositor decision left in the same X server giving the Dock a window with no alpha; the session now clears it before spawning anything.</p>
 <p>Still true: window close is instant, because X11 destroy is destroy; most overlay exits are instant except Notice Center and unlock; in-app sheets and scrolling are instant; compositor-off popovers cap around 30 fps while the Dock paces at the frame-rate token. The proof clip for this round is 60 fps, 1280×720, compositor-off, no speedup, consecutive frames inspected — because smoothness should never again be judged from a camera that steps.</p>
-<p>0.1.4 is on <code>dev</code> with 605/605 tests and the daily-driver gate green. It is not a Release yet: <a href="downloads.html">0.1.1</a> remains the download.</p>
+<p>0.1.4 shipped on 23 December 2026 with 671 tests and the daily-driver gate green: <a href="downloads.html">download it</a>.</p>
 """)
 
 post("blog-login-redesign.html","Design","The 0.1.2 login redesign: deleting the box",
  "Minimal had a box, a stranded clock and two thirds of a dead screen. 0.1.2 replaces all three with one column.",
  "lock-minimal.png","Minimal lock screen, demo user Alex", f"""
 <p>The verdict on the old Minimal login screen was short: it sucked, fix it. Looking at the proof screenshots, it was hard to argue. Left Minimal was a heavy dark slab with a hard outline, a clock centred over it but wider than the slab, and contents centred inside a left-hand box — so nothing on screen shared an edge with anything else. A tiny accent logo floated nearby, unrelated. Two thirds of the screen were dead. Minimal proper was worse in a different way: a flat dark gradient, a huge clock stranded at the top, a near-black avatar disc, a one-pixel underline field that nearly vanished, and an empty bottom half. There was a further embarrassment: no true Minimal screenshot had ever been captured by the proofs, so the preset had shipped effectively unseen.</p>
-<p>0.1.2, in development on the <code>dev</code> branch (now part of 0.1.3), is the redesign. The download is still 0.1.1; this post is about work you can see in screenshots but not yet install as a release.</p>
+<p>0.1.2 was the redesign; it shipped as part of <a href="downloads.html">0.1.4</a> on 23 December 2026.</p>
 {shot("lock-minimal.png","Minimal lock screen, light, demo user Alex","Minimal, light. No box — one column over a soft scrim. Demo user Alex.")}
 <h2>One column, no box</h2>
 <p>The central decision was subtraction. Both presets are now one intentional column sitting on your own blurred wallpaper, dimmed slightly, with no box at all. What replaces the box is a soft scrim that follows the composition: a page gradient behind a left or right column, a vignette behind a centred one. The old box-opacity setting was not deleted or left dead — it now sets the scrim strength, which is the same job described honestly.</p>
@@ -550,8 +588,8 @@ post("blog-markhor-0-1-1.html","Release","What a real server caught: 0.1.1",
 <h2>What changed in the process</h2>
 <p>The lesson is now a gate, not a memory. A standing proof starts from a completely fresh home directory, uses the release package's binaries, lets the compositor decide for itself, and asserts pixels: Dock corners are wallpaper, widgets are light where they should be light, the Dock is depth 24. Seeded configuration is banned from that proof, because seeded configuration is what hid all three bugs. Every release also gets a fresh-install dependency check on Debian and Ubuntu, an install on the test server, and a checklist that updates the website, README, manual and release notes together — a release with an unchecked box is not done.</p>
 {shot("about-dark.png","Settings About, dark","About, after the wrapping-chip fix.")}
-<h2>0.1.1 is the download</h2>
-<p><a href="{REL011}">Markhor 0.1.1</a> is the published release: <a href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a> ({SIZE}), <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and <a href="{MANUAL_URL}">the manual PDF</a>. SHA-256 <code>{SHA}</code>. 587 of 587 tests pass, and the motion proof reports zero dropouts compositor-on and off. If you have a 0.1 package, do not install it; the <a href="archives.html">archives page</a> says why in plain words, and the 0.1 tag was not moved to pretend otherwise.</p>
+<h2>0.1.1 was the download (now superseded by 0.1.4)</h2>
+<p><a href="{REL011}">Markhor 0.1.1</a> was the published release: <a href="{DEB011}"><code>markhor_0.1.1_amd64.deb</code></a> ({SIZE011}), <a href="{SUMS011}"><code>SHA256SUMS-0.1.1</code></a> and the manual PDF. SHA-256 <code>{SHA011}</code>. It has since been superseded by <a href="downloads.html">0.1.4</a>. 587 of 587 tests pass, and the motion proof reports zero dropouts compositor-on and off. If you have a 0.1 package, do not install it; the <a href="archives.html">archives page</a> says why in plain words, and the 0.1 tag was not moved to pretend otherwise.</p>
 <p>Still true, and still on the front page: a hobby project, AI-assisted coding under human direction, errors expected, no warranty and no liability. There will be a bug like these again, on hardware Markhor has not met. The useful response is the one this round tried to model — reproduce it, find the root cause, add the gate that would have caught it, and write it down where users can read it.</p>""")
 
 post("blog-markhor-0-1.html","Release","Markhor 0.1: the first tagged release",
@@ -574,8 +612,8 @@ post("blog-markhor-0-1.html","Release","Markhor 0.1: the first tagged release",
 <h2>What is still broken</h2>
 <p>No greeter of its own, so the screen before login belongs to your display manager. X11 only, with no Wayland session promised. No Secret Service of its own yet. Wallpaper Span and per-display wallpapers deferred. GTK3 built-in choosers, Qt apps and ScreenCast get theme and portal integration, not a fully Markhor-drawn surface. Some hardware paths are proved by probe, fixture or simulation rather than on many real machines. The long version is <a href="blog-honest-limits.html">Honest limits</a>, and the short list lives on the <a href="releases.html">releases page</a>.</p>
 {shot("start-menu.png","The Markhor menu","The Markhor menu. Its own name, its own code.")}
-<h2>Try it — but install 0.1.1</h2>
-<p><strong>Same-day update:</strong> 0.1's package had a dependency bug that made it not installable on Ubuntu, and fresh installs could show black Dock corners and hidden widgets. <a href="downloads.html">Download 0.1.1</a>, verify the checksum, keep your previous session installed, and back up first. If you need a desktop that never surprises you, use a mature one and try Markhor in a virtual machine. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution, not an annoyance.</p>""")
+<h2>Try it — but install 0.1.4</h2>
+<p><strong>Same-day update:</strong> 0.1's package had a dependency bug that made it not installable on Ubuntu, and fresh installs could show black Dock corners and hidden widgets. <a href="downloads.html">Download 0.1.4</a>, verify the checksum, keep your previous session installed, and back up first. If you need a desktop that never surprises you, use a mature one and try Markhor in a virtual machine. Issues are welcome, and so are fixes — finding a bug and reporting it clearly is a real contribution, not an annoyance.</p>""")
 
 
 post("blog-everything-a-token.html","Design","Everything is a token",
@@ -584,7 +622,7 @@ post("blog-everything-a-token.html","Design","Everything is a token",
 <p>Most desktops let you change an accent colour and a wallpaper, then quietly stop. The radius of a card, the height of a list row, the time a menu takes to fade — those live as numbers inside components, reachable only by recompiling. Markhor's founding rule was the opposite: every visual value is a token, in live-reloaded TOML, and a number typed into a component is a bug even when it looks right. This is a retrospective on that decision, written in December 2026 with the first release out.</p>
 {shot("theme-editor.png","Theme Editor in Settings","The Theme Editor edits the same tokens the files do.")}
 <h2>What "everything" means here</h2>
-<p>There are 220 metric tokens, generated into the customisation guide so the documentation cannot drift from the code. Colours live in the theme; radii, spacing, row heights, panel and Dock geometry, shadow and translucency, scrollbar behaviour and animation durations live in metrics. Resolution order is built-in defaults, then <code>theme.toml</code>, then <code>metrics.toml</code>, and you only write the keys you change. Save a file and the panel, Dock, menus and apps repaint within a second. No logout, no restart, no recompile.</p>
+<p>There are 232 metric tokens, generated into the customisation guide so the documentation cannot drift from the code. Colours live in the theme; radii, spacing, row heights, panel and Dock geometry, shadow and translucency, scrollbar behaviour and animation durations live in metrics. Resolution order is built-in defaults, then <code>theme.toml</code>, then <code>metrics.toml</code>, and you only write the keys you change. Save a file and the panel, Dock, menus and apps repaint within a second. No logout, no restart, no recompile.</p>
 <p>An audit script guards the rule on every release. That matters more than the rule itself. Every codebase starts with good intentions; the question is what happens at version 0.0.180, at midnight, when one hard-coded 12 would finish the feature. In Markhor the audit fails, and you add a token and document it instead. The token list is the boundary of what can be customised, so keeping it complete is a release gate, not housekeeping.</p>
 <h2>Why it changes the feel of the software</h2>
 <p>Tokens make consistency mechanical. One spacing scale — 4, 8, 12, 16, 24 — feeds cards, rows, menus and this website, which uses the desktop's own colours and radii. When spacing was wrong during development, and it was wrong more than once, the fix was to correct the system and re-run the screenshot gates everywhere, not to nudge one app. Buttons touching borders stopped being a per-page argument and became a measurable defect class.</p>
@@ -622,10 +660,10 @@ dock_icon_size = 56</code></pre>
 <h2>Beyond colour: Dock, wallpaper, corners</h2>
 <p>The Dock's file controls icon size, magnification, auto-hide, minimise effect and pins — and <code>reserve_space</code>, which defaults to false. That default was an owner decision worth explaining: the Dock floats over maximised apps, so a window uses the whole screen instead of stopping above a reserved band. Prefer reserved space? One toggle.</p>
 <p>Wallpaper is done properly or not at all: a preview at your screen's exact aspect ratio, Fill, Fit, Stretch, Centre and Tile, All Places or This Place scope, Recents, the built-in Aurora pair, your own PNG, JPEG or WebP, solid colours and gradients. Aurora swaps with appearance; a custom wallpaper is never replaced because you switched to dark. Desktop, lock screen and screen saver read the same file. The honest gap: one wallpaper covers the whole display. Per-display wallpapers and Span need a multi-display model Markhor does not have yet, and the page says so instead of offering a toggle that lies.</p>
-<p>Hot Edges assign actions to screen corners. Menu bar and Control Hub items can be shown or hidden. The login screen has its own file and, since 0.1.2 in development, a much better design to customise — see <a href="blog-login-redesign.html">the redesign post</a>.</p>
+<p>Hot Edges assign actions to screen corners. Menu bar and Control Hub items can be shown or hidden. The login screen has its own file and, since the 0.1.2 redesign (shipped in 0.1.4), a much better design to customise — see <a href="blog-login-redesign.html">the redesign post</a>.</p>
 {shot("login-settings.png","Login Screen settings","Login Screen: position, column, clock, field, mark — live preview.")}
 <h2>Where it stops</h2>
-<p>Token-level, as the guide states. No CSS layer, no rearranging elements inside an app, no inventing layouts. If a value is not among the 220 metric tokens or the theme colours, changing it means code — and a pull request adding the token, documented, is a genuinely welcome contribution.</p>""")
+<p>Token-level, as the guide states. No CSS layer, no rearranging elements inside an app, no inventing layouts. If a value is not among the 232 metric tokens or the theme colours, changing it means code — and a pull request adding the token, documented, is a genuinely welcome contribution.</p>""")
 
 post("blog-apps-tour.html","Desktop","The apps tour",
  "Nineteen first-party apps, local files first, no accounts — what each one really does and where it stops.",
@@ -652,7 +690,7 @@ post("blog-apps-tour.html","Desktop","The apps tour",
 post("blog-honest-limits.html","Desktop","Honest limits: X11, the greeter, your hardware",
  "Everything Markhor does not do yet, in one place, before you spend an evening finding out.",
  "desktop-dark-comp-off.png","Markhor dark, compositor off", f"""
-<p>Small projects usually bury this page. Markhor puts it in the blog, links it from the home page, and repeats the short version on the releases page — because a hobby desktop that hides its limits wastes other people's evenings. Everything below is true of 0.1.1, the current download, unless it says otherwise.</p>
+<p>Small projects usually bury this page. Markhor puts it in the blog, links it from the home page, and repeats the short version on the releases page — because a hobby desktop that hides its limits wastes other people's evenings. Everything below is true of 0.1.4, the current download, unless it says otherwise.</p>
 <h2>X11 only</h2>
 <p>Markhor is an X11 session with its own window manager and compositor. It does not replace a Wayland compositor, there is no Wayland session, and none is promised. That is a scope decision, not an oversight: one person, one display protocol, done as well as possible. The upside is a genuinely good compositor-off path — remote and virtual sessions render cleanly, with their own proof screenshots — and mature tooling underneath. The downside is real too: if your distribution or hardware has moved to Wayland-only, Markhor is not for that machine today.</p>
 {shot("desktop-dark-comp-off.png","Desktop, dark, compositor off","Compositor off, as in a remote session. First-class, tested.")}
@@ -683,7 +721,7 @@ post("blog-the-names.html","Project","Close but ours: the markhor and the names"
 {shot("markpad.png","Markpad","Markpad. You know what it does; you know whose it is.")}
 <h2>The legal part, in plain words</h2>
 <p>Markhor is an independent open-source project by NXTSDEV. It is not affiliated with, endorsed by, or sponsored by Apple Inc. macOS is a trademark of Apple Inc., mentioned on this site only to describe what inspired the design. Markhor contains no Apple code, artwork, fonts or assets — not in the desktop, not in the manual, not here. Bundled third-party assets, like the WhiteSur and MacTahoe icon themes, Lucide icons and Inter, keep their own licences and are credited with pinned commits and hashes in the repository.</p>
-<p>Design inspiration is not a secret and does not need to be. Traffic-light titlebars, a menu bar, a Dock: these are ideas, implemented from scratch in Rust, with our own tokens, spacing and behaviour — including decisions the inspiration would not make, like a Dock that floats over maximised apps by default and 220 user-editable metric tokens.</p>
+<p>Design inspiration is not a secret and does not need to be. Traffic-light titlebars, a menu bar, a Dock: these are ideas, implemented from scratch in Rust, with our own tokens, spacing and behaviour — including decisions the inspiration would not make, like a Dock that floats over maximised apps by default and 232 user-editable metric tokens.</p>
 {shot("notice-center.png","Notice Center","Notice Center, from the clock.")}
 <h2>Renames have a cost, paid properly</h2>
 <p>A rename that strands early users' configuration is vanity. Markhor copies configuration and data from the pre-rename builds across automatically on first start, rewrites old binary names inside config files, leaves the old directories untouched, and overwrites nothing already in the new ones. The package declares the old name in <code>Provides</code>, <code>Replaces</code> and <code>Conflicts</code> so apt can sort it out. The proof gates assert the migration, because "should migrate" is not a feature.</p>
@@ -692,7 +730,7 @@ post("blog-the-names.html","Project","Close but ours: the markhor and the names"
 post("blog-roadmap-contributing.html","Project","Roadmap, without the promises",
  "Fixes from real use first, a greeter when it is ready, and how to help without writing Rust.",
  "mission-deck.png","Mission Deck", f"""
-<p>There is no published date for 0.2, and this post will not invent one. Markhor is one person's hobby project, released for the first time on 17 December 2026, with 0.1.1 the same day and 0.1.4 in development. A roadmap with quarters and commitments would be fiction. What can be stated honestly is the order of work, the known gaps it is aimed at, and the gates anything must pass before it is called done.</p>
+<p>There is no published date for 0.2, and this post will not invent one. Markhor is one person's hobby project, released for the first time on 17 December 2026, with 0.1.1 the same day and 0.1.4 on 23 December. A roadmap with quarters and commitments would be fiction. What can be stated honestly is the order of work, the known gaps it is aimed at, and the gates anything must pass before it is called done.</p>
 <h2>First: fixes from real use</h2>
 <p>0.1.1 existed because a real server caught what seeded proofs missed. Expect more of that, on hardware and distributions Markhor has not met, and expect it to outrank features. The standing release routine now includes a fresh-home proof from the release package, dependency checks on Debian and Ubuntu, an install on the test server, and updating every surface — website, README, manual, release notes — together. The owner's playtest remains the acceptance gate; a release never claims acceptance it has not been given.</p>
 {shot("settings-appearance.png","Settings, Appearance","Settings depth came from playtests, not a roadmap.")}
@@ -702,7 +740,7 @@ post("blog-roadmap-contributing.html","Project","Roadmap, without the promises",
 <li><strong>Multi-display model</strong>, which unlocks per-display wallpapers and Span honestly, instead of as toggles that lie.</li>
 <li><strong>Login slideshow and entrance animations</strong>, deferred from the login work and stated as deferred.</li>
 <li><strong>Hardware breadth:</strong> brightness, Bluetooth, printers, battery and polkit paths proved on more real machines, fewer fixtures.</li></ul>
-<p>Not on the list: a Wayland session, accounts, telemetry, a paid edition, or AI features bolted onto the desktop. A separate Markhor OS has been mentioned as a later idea; there is no ISO today and this site is the desktop.</p>
+<p>Not on the list: a Wayland session, accounts, telemetry, a paid edition, or AI features bolted onto the desktop. A separate Markhor OS exists as its own project with its own site; this site is the desktop.</p>
 {shot("calculator.png","Calculator","Small apps, finished properly, beat big promises.")}
 <h2>Contributing without writing Rust</h2>
 <p>Test on real hardware — a clear report from a machine Markhor has never met is worth more than a feature. Share a theme; a preset is a TOML file, and readable-in-both-modes is the bar. Fix documentation where it made you guess. Screenshot defects with version and text size noted; spacing arguments end quickly with a picture.</p>
@@ -718,9 +756,9 @@ for _p in POSTS:
     _p["words"] = _words(_p["body"]); _p["mins"] = max(1, _math.ceil(_p["words"]/200))
     page(_p["slug"], _p["title"], _p["summary"],
       wrap(f'<article><p class="post-meta text-sm font-semibold text-msub dark:text-dsub"><span class="chip">{_p["cat"]}</span>'
-           f'<time datetime="2026-12-17">17 December 2026</time><span>· {_p["mins"]} min read · Mehtab, NXTSDEV</span></p>'
+           f'<time datetime="{_p['date']}">{_p['datelabel']}</time><span>· {_p["mins"]} min read · Mehtab, NXTSDEV</span></p>'
            f'<div class="mt-3">{h1(_p["title"], _p["summary"])}</div>{_p["body"]}'
-           f'<p class="block-top text-sm text-msub dark:text-dsub">Screenshots on this page were re-captured on 18 December 2026 from the current development build (0.1.4 in development, Markhor Highlands default), so they may show a newer desktop than the version this post describes. The download is still 0.1.1.</p>'
+           f'<p class="block-top text-sm text-msub dark:text-dsub">Screenshots on this page were re-captured on 18 December 2026 from the 0.1.4 session (Markhor Highlands default, demo user Alex), so they may show a newer desktop than the version this post describes. The current download is 0.1.4.</p>'
            f'<div class="card block-top"><h3>More from the blog</h3><p class="card-lead text-sm text-msub dark:text-dsub">'
            + " · ".join(f'<a class="underline" href="{q["slug"]}">{q["title"].split(":")[0]}</a>' for q in POSTS if q is not _p)
            + "</p></div></article>"),
@@ -732,7 +770,7 @@ page("blog.html","Blog","Notes from Markhor development: releases, design rules,
  + '<div class="card-grid md:grid-cols-2 lg:grid-cols-3">'
  + "".join(f'<a class="card card-media card-link blog-card" href="{p["slug"]}">'
     f'<img src="assets/screenshots/{p["img"]}" alt="{p["alt"]}" loading="lazy" class="w-full">'
-    f'<div class="card-body"><p class="text-xs font-semibold text-msub dark:text-dsub">{p["cat"]} · <time datetime="2026-12-17">17 Dec 2026</time> · {p["mins"]} min</p>'
+    f'<div class="card-body"><p class="text-xs font-semibold text-msub dark:text-dsub">{p["cat"]} · <time datetime="{p['date']}">{p['datelabel']}</time> · {p["mins"]} min</p>'
     f'<h2 class="card-heading text-lg font-bold tracking-tight">{p["title"]}</h2>'
     f'<p class="card-text text-sm text-msub dark:text-dsub">{p["summary"]}</p></div></a>' for p in POSTS)
  + "</div></div>")
@@ -743,29 +781,30 @@ guides = [("zap","1 · Install",".deb, checksum, session, clean removal.","guide
  ("palette","2 · Customisation","Tokens, presets, Theme Editor, Dock, login.","guide-customisation.html"),
  ("cpu","3 · Development","Source build, crates, IPC, plugins, proofs.","guide-development.html"),
  ("users","Contributing","Issues and pull requests to dev.","contributing.html"),
- ("file-text","Complete manual (PDF)","46 pages, A4: getting started to service and repair.","assets/markhor-manual.pdf"),
+ ("file-text","Complete manual (PDF)","47 pages, A4: getting started to service and repair.","assets/markhor-manual.pdf"),
  ("globe","Blog deep dives","Tokens, customisation recipes, the apps tour.","blog.html")]
-page("guides.html","Guides","Install, customise, build and contribute to Markhor — short guides plus the complete 41-page manual.",
+page("guides.html","Guides","Install, customise, build and contribute to Markhor — short guides plus the complete 47-page manual.",
  f'<div class="m-page">{h1("Guides","In order: install it beside your desktop, spend an evening in it, then customise.")}'
  f'<div class="card-grid sm:grid-cols-2 lg:grid-cols-3">{"".join(card(*g) for g in guides)}</div></div>')
 
 
-page("guide-install.html","Install guide","Install Markhor 0.1.1 on Debian or Ubuntu, verify it, and remove it cleanly if it is not for you.",
- wrap(h1("Install Markhor","One package, one extra session, your current desktop untouched.")+chips("Debian / Ubuntu","amd64","X11","Back up first")+f"""
+page("guide-install.html","Install guide","Install Markhor 0.1.4 on Debian, Ubuntu or Raspberry Pi OS (amd64, arm64, armhf, i386), verify it, and remove it cleanly.",
+ wrap(h1("Install Markhor","One package, one extra session, your current desktop untouched.")+chips("Debian / Ubuntu / Pi OS","amd64 · arm64 · armhf · i386","X11","Back up first")+f"""
 <h2>Before you start</h2>
-<p>Debian or Ubuntu, amd64, an X11-capable display manager, and your current desktop left exactly where it is. Markhor installs as an additional session; it does not replace anything.</p>
+<p>Debian <strong>bookworm</strong> (12) or newer, Ubuntu 24.04+, or Raspberry Pi OS bookworm/trixie; an X11-capable display manager; and your current desktop left exactly where it is. Markhor installs as an additional session; it does not replace anything. Check your architecture with <code>dpkg --print-architecture</code> — packages exist for <code>amd64</code>, <code>arm64</code> (Pi 3/4/5/Zero 2 W, 64-bit OS), <code>armhf</code> (Pi 2/3/4/5, 32-bit OS) and <code>i386</code>. Pi 1 / Zero / Zero W cannot run it, and the ARM packages are qemu-smoke-tested, not yet run on real Pi hardware.</p>
 <h2>Which X server?</h2>
-<p>Most distributions still ship <strong>X.Org Server 21.1, which is our daily tested server</strong> — if that is what you have, nothing here changes your install. Markhor 0.1.4 (the <code>dev</code> build, binaries unmodified) was also <strong>tested on X.Org Server 26.1.0 (Xvfb)</strong> on 18 December 2026, built from the official tarball: full session with the compositor off and on, Dock holding its 60 Hz cadence under heavy load, a real idle-lock cycle, lock screen, Settings and cursors, with zero X protocol errors. No code change was needed, so there is no special 26.1 build to look for.</p>
-<p><strong>Real hardware Xorg 26.1 is not yet tested.</strong> GPU/DRI3, DPMS, drivers and input devices cannot be exercised on Xvfb, the full Firefox/GTK/Qt daily-driver run under 26.1 has not been done, and the downloadable 0.1.1 was not separately tested on it. One Xvfb-only quirk was found — a fixed 1280×1024 RandR mode whatever screen size is requested; Markhor sizes off the root window, so the desktop is unaffected, though Settings → Displays on Xvfb may show the phantom mode. Arch has 26.1 in testing: if you run Markhor on real 26.1 hardware, an <a href="{GH}/issues">issue</a> either way would genuinely help. Full result and limits: <a href="{GH}/blob/dev/STATUS.md">STATUS.md</a> and the <a href="{GH}/blob/dev/docs/COMPATIBILITY.md">compatibility matrix</a>.</p>
+<p>Most distributions still ship <strong>X.Org Server 21.1, which is our daily tested server</strong> — if that is what you have, nothing here changes your install. Markhor 0.1.4 was also <strong>tested on X.Org Server 26.1.0 (Xvfb)</strong> on 18 December 2026, built from the official tarball: full session with the compositor off and on, Dock holding its 60 Hz cadence under heavy load, a real idle-lock cycle, lock screen, Settings and cursors, with zero X protocol errors. No code change was needed, so there is no special 26.1 build to look for.</p>
+<p><strong>Real hardware Xorg 26.1 is not yet tested.</strong> GPU/DRI3, DPMS, drivers and input devices cannot be exercised on Xvfb, the full Firefox/GTK/Qt daily-driver run under 26.1 has not been done, and the downloadable package was not separately tested on real 26.1 hardware. One Xvfb-only quirk was found — a fixed 1280×1024 RandR mode whatever screen size is requested; Markhor sizes off the root window, so the desktop is unaffected, though Settings → Displays on Xvfb may show the phantom mode. Arch has 26.1 in testing: if you run Markhor on real 26.1 hardware, an <a href="{GH}/issues">issue</a> either way would genuinely help. Full result and limits: <a href="{GH}/blob/dev/STATUS.md">STATUS.md</a> and the <a href="{GH}/blob/dev/docs/COMPATIBILITY.md">compatibility matrix</a>.</p>
 <h2>1. Download and verify</h2>
-<p>Download <a href="{DEB_URL}"><code>markhor_0.1.1_amd64.deb</code></a> from the <a href="{REL011}">v0.1.1 GitHub Release</a>, together with <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.1</code></a> and, if you want it, <a href="{MANUAL_URL}">the manual PDF</a>. Do not use a 0.1 package: its dependency bug made it not installable on Ubuntu. The package SHA-256 — <code>{SHA}</code> — is also printed on the <a href="downloads.html">downloads page</a>; check yours against it, and do not install a file whose checksum differs.</p>
-<pre><code>sha256sum -c SHA256SUMS-0.1.1   # or: sha256sum markhor_0.1.1_amd64.deb</code></pre>
+<p>Download <code>markhor_0.1.4_&lt;arch&gt;.deb</code> for your architecture from the <a href="{REL014}">v0.1.4 GitHub Release</a> (the <a href="downloads.html">downloads page</a> lists all four with sizes and checksums), together with <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.4</code></a> and, if you want it, <a href="{MANUAL_URL}">the manual PDF</a>. Do not use a 0.1 package: its dependency bug made it not installable on Ubuntu. The amd64 SHA-256 — <code>{SHA}</code> — is also printed on the downloads page; check yours against it, and do not install a file whose checksum differs.</p>
+<pre><code>sha256sum -c SHA256SUMS-0.1.4   # your package must say OK</code></pre>
 <h2>2. Install</h2>
-<pre><code>sudo apt install ./markhor_0.1.1_amd64.deb</code></pre>
+<pre><code>sudo apt install ./markhor_0.1.4_amd64.deb   # or _arm64 / _armhf / _i386</code></pre>
+<p><strong>Raspberry Pi:</strong> Pi 4/5 — 64-bit Raspberry Pi OS plus the <code>arm64</code> package. Pi OS defaults to Wayland there; Markhor is X11, so pick <strong>Markhor</strong> in the login screen's session menu, or switch the Pi to X11 first (<code>sudo raspi-config</code> → Advanced Options → Wayland → X11), reboot, then choose Markhor. 2 GB RAM or more is comfortable.</p>
 <p>Use <code>apt</code>, not plain <code>dpkg -i</code>: apt pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils).</p>
 <h2>3. Log in</h2>
 <p>Log out, open your display manager's session menu, and pick <strong>Markhor</strong>. From a TTY, <code>markhor</code> starts the supervisor. The screen before login still belongs to your display manager — Markhor has no greeter of its own yet.</p>
-{shot("desktop-light.png","Markhor desktop, current development, light mode","Current development desktop (0.1.4, Highlands default). A 0.1.1 first login looks close, but opens on Aurora.")}
+{shot("desktop-light.png","Markhor 0.1.4 desktop, light mode, Highlands","Markhor 0.1.4 first login: Highlands wallpaper, widgets, floating Dock. Demo user Alex.")}
 <h2>Your first login</h2>
 <p>The supervisor starts the components in <code>~/.config/markhor/session.toml</code> — or the built-in default set — and restarts any that crash, so one component failing should not take the session with it. A short tour worth doing in order:</p>
 <ul><li><strong>Menu bar:</strong> the Markhor menu, the focused app's real menus, Control Hub and Moonlight buttons, and the clock — click it for Notice Center.</li>
@@ -898,23 +937,24 @@ page("donate.html","Donate","Markhor donation links are not set up yet. Here is 
 <p>No donation links exist, so this page invents none. When Mehtab sets up official links they will appear here and in the repository — only there. A Markhor donation link anywhere else is not ours.</p>
 <div class="card-grid sm:grid-cols-3">
 {card("sparkles","Star it","How other people find a small project.",GH)}
-{card("monitor","Test it","Real hardware is what 0.1.1 lacks most.","guide-install.html")}
+{card("monitor","Test it","Real hardware — especially a Pi — is what 0.1.4 lacks most.","guide-install.html")}
 {card("users","Fix something","Issues, themes, docs, code — to dev.","contributing.html")}
 </div>
 <div class="card block-top"><h3>If links ever appear</h3>{bullets("For test hardware and keeping builds available — not salaries, not a roadmap.","No feature held back for donors. GPL-3.0-or-later makes that impossible anyway.","Free software either way: no paid edition, nothing held back.")}</div>"""))
 
 QA = [
- ("Where do I download it?",f"The <a class=\"underline\" href=\"{REL011}\">v0.1.1 GitHub Release</a>: <a class=\"underline\" href=\"{DEB_URL}\">markhor_0.1.1_amd64.deb</a> ({SIZE}), <a class=\"underline\" href=\"{SUMS_URL}\">SHA256SUMS-0.1.1</a>, <a class=\"underline\" href=\"{MANUAL_URL}\">manual PDF</a>. Verify SHA-256 <code class=\"break-all\">{SHA}</code>. Not 0.1."),
- ("Is it stable?","No. 0.1 was the first release of a hobby project; 0.1.1 is a same-day fix. Proof-tested, but expect rough edges. Keep your previous session."),
+ ("Where do I download it?",f"The <a class=\"underline\" href=\"{REL014}\">v0.1.4 GitHub Release</a> or the <a class=\"underline\" href=\"downloads.html\">downloads page</a>: four packages (amd64, arm64, armhf for Raspberry Pi, i386), <a class=\"underline\" href=\"{SUMS_URL}\">SHA256SUMS-0.1.4</a> and the <a class=\"underline\" href=\"{MANUAL_URL}\">manual PDF</a>. amd64 is {SIZE}, SHA-256 <code class=\"break-all\">{SHA}</code>. Not 0.1, not 0.1.1 — both superseded."),
+ ("Does it run on a Raspberry Pi?","Packages exist: arm64 for Pi 3/4/5/Zero 2 W with a 64-bit OS, armhf for Pi 2/3/4/5 with a 32-bit OS. Pi 1/Zero/Zero W cannot run it. Honest limit: the ARM packages are cross-built and qemu-smoke-tested, not yet run on real Pi hardware — if you try it, keep your existing session and report what happens."),
+ ("Is it stable?","No. 0.1.4 is a first release series of a hobby project — audited and proof-tested (671 tests), but expect rough edges, especially on hardware it has not met. Keep your previous session."),
  ("Does it support Wayland?","No. X11 only, its own window manager and compositor. No Wayland session is promised."),
- ("Does it work with X.Org Server 26.1?","Tested on X.Org Server 26.1.0 (Xvfb), 18 December 2026, with the 0.1.4 dev build unmodified: full session compositor off and on, Dock, idle lock, zero X protocol errors, no code change needed. Real hardware Xorg 26.1 is not yet tested — most distros still ship 21.1, which is our daily tested server. Details in the install guide."),
+ ("Does it work with X.Org Server 26.1?","Tested on X.Org Server 26.1.0 (Xvfb), 18 December 2026, with 0.1.4 unmodified: full session compositor off and on, Dock, idle lock, zero X protocol errors, no code change needed. Real hardware Xorg 26.1 is not yet tested — most distros still ship 21.1, which is our daily tested server. Details in the install guide."),
  ("Which distros?","Debian and Ubuntu, amd64, for the .deb — where testing mainly happened. Build from source elsewhere; expect bugs, please report them."),
  ("Is there a Markhor operating system?","Not yet. This is the desktop; there is no ISO today."),
  ("Is this affiliated with Apple?","No. Independent, by NXTSDEV; not affiliated with, endorsed by, or sponsored by Apple Inc. No Apple code, artwork, fonts or assets."),
  ("Was it written by AI?","Partly, stated plainly: AI-assisted coding, human-directed by Mehtab. Design, testing and the final say are human; run the tests and proofs yourself."),
  ("Will it replace my current desktop?","No. An extra session in your display manager. Removing it leaves your configuration alone."),
  ("Why does login still look like LightDM?","No own greeter yet. The customisable screen is the PAM lock screen; opt-in styling ships in /usr/share/markhor/greeter, never auto-applied."),
- ("Can I change how it looks?","Almost everything: 220 metric tokens plus theme colours, live-reloaded, with a Theme Editor. See the customisation guide."),
+ ("Can I change how it looks?","Almost everything: 232 metric tokens plus theme colours, live-reloaded, with a Theme Editor. See the customisation guide."),
  ("Remote or virtual session?","Yes, tested on purpose. Compositor-off is first-class; comp_mode in ~/.config/markhor/wm.toml takes auto, on or off."),
  ("What if a component crashes?","The supervisor restarts it — many small processes, plugins included. Not a promise nothing can go wrong."),
  ("Where is my configuration?","Plain TOML in ~/.config/markhor/, data in ~/.local/share/markhor/. Copying the config directory is a complete backup."),
@@ -942,7 +982,7 @@ page("licence.html","Licence and credits","Markhor is GPL-3.0-or-later. WhiteSur
 <p>No sounds, fonts or third-party source bundled. Pinned commits and hashes: <a href="{GH}/blob/dev/THIRD_PARTY.md">THIRD_PARTY.md</a>. This site: Lucide subset (ISC), Markhor's own art, Tailwind CSS (MIT) at build time.</p>
 <h2>No warranty and no liability</h2>
 {LEGAL}
-<p><a href="{MANUAL_URL}"><strong>Complete manual (PDF)</strong></a> — 46 pages, licence and no-liability terms included.</p>
+<p><a href="{MANUAL_URL}"><strong>Complete manual (PDF)</strong></a> — 47 pages for 0.1.4, licence and no-liability terms included.</p>
 <h2>Disclaimer</h2>
 <p>Independent open-source project by NXTSDEV, not affiliated with, endorsed by, or sponsored by Apple Inc. macOS and other Apple names are trademarks of Apple Inc., mentioned only to describe inspiration. Third-party names in credited icon themes belong to their owners.</p>"""))
 

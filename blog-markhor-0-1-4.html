@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markhor 0.1.4: four architectures, Highlands, and the audit — Markhor</title>
+<meta name="description" content="0.1.4 batches six days of work: Raspberry Pi and 32-bit packages, a 60 fps Dock, the Minimal login, an 885-row audit and a performance round. With the limits stated plainly.">
+<link rel="canonical" href="https://markhor.nxtsdev.com/blog-markhor-0-1-4.html">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="Mehtab Hassan (NXTSDEV)">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Markhor">
+<meta property="og:locale" content="en_GB"><meta property="og:url" content="https://markhor.nxtsdev.com/blog-markhor-0-1-4.html">
+<meta property="og:title" content="Markhor 0.1.4: four architectures, Highlands, and the audit — Markhor"><meta property="og:description" content="0.1.4 batches six days of work: Raspberry Pi and 32-bit packages, a 60 fps Dock, the Minimal login, an 885-row audit and a performance round. With the limits stated plainly.">
+<meta property="og:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Markhor desktop in light mode, with menu bar and widgets">
+<meta property="article:published_time" content="2026-12-23"><meta property="article:modified_time" content="2026-12-23"><meta property="article:author" content="Mehtab Hassan"><meta property="article:section" content="Release"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markhor 0.1.4: four architectures, Highlands, and the audit — Markhor"><meta name="twitter:description" content="0.1.4 batches six days of work: Raspberry Pi and 32-bit packages, a 60 fps Dock, the Minimal login, an 885-row audit and a performance round. With the limits stated plainly.">
+<meta name="twitter:image" content="https://markhor.nxtsdev.com/assets/og-image.png"><meta name="twitter:image:alt" content="The Markhor desktop in light mode">
+<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://markhor.nxtsdev.com/#nxtsdev","name":"NXTSDEV","url":"https://markhor.nxtsdev.com/about.html","logo":{"@type":"ImageObject","url":"https://markhor.nxtsdev.com/assets/logo/markhor-circle-512.png"},"sameAs":["https://github.com/mahtab2003/Markhor"]},{"@type":"WebSite","@id":"https://markhor.nxtsdev.com/#website","url":"https://markhor.nxtsdev.com/","name":"Markhor","description":"Markhor, a macOS-inspired desktop environment for Linux (X11), written in Rust, by NXTSDEV.","inLanguage":"en","publisher":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markhor.nxtsdev.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://markhor.nxtsdev.com/blog.html"},{"@type":"ListItem","position":3,"name":"Markhor 0.1.4: four architectures, Highlands, and the audit","item":"https://markhor.nxtsdev.com/blog-markhor-0-1-4.html"}]},{"@type":"BlogPosting","headline":"Markhor 0.1.4: four architectures, Highlands, and the audit","description":"0.1.4 batches six days of work: Raspberry Pi and 32-bit packages, a 60 fps Dock, the Minimal login, an 885-row audit and a performance round. With the limits stated plainly.","url":"https://markhor.nxtsdev.com/blog-markhor-0-1-4.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://markhor.nxtsdev.com/blog-markhor-0-1-4.html"},"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Mehtab Hassan","worksFor":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"}},"publisher":{"@id":"https://markhor.nxtsdev.com/#nxtsdev"},"image":"https://markhor.nxtsdev.com/assets/screenshots/desktop-light.png","articleSection":"Release","wordCount":436,"inLanguage":"en","isPartOf":{"@id":"https://markhor.nxtsdev.com/#website"},"about":{"@id":"https://markhor.nxtsdev.com/#markhor"}}]}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('markhor-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body class="bg-mbg text-mtext antialiased dark:bg-dbg dark:text-dtext">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-msurface focus:p-3 dark:focus:bg-dsurface">Skip to content</a>
+<header class="glass sticky top-0 z-40 border-b border-mborder/70 dark:border-dborder/70">
+<div class="m-gutter mx-auto flex h-14 m-shell items-center gap-2">
+<a href="index.html" class="flex shrink-0 items-center gap-2.5 font-bold tracking-tight">
+<img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">
+<span>Markhor</span><span class="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-msub dark:bg-white/10 dark:text-dsub sm:inline">0.1.4</span></a>
+<nav class="ml-auto hidden items-center lg:flex" aria-label="Main"><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="preview.html">Preview</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="downloads.html">Downloads</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="releases.html">Releases</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="guides.html">Guides</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="blog.html">Blog</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="faq.html">FAQ</a><a class="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 " href="donate.html">Donate</a>
+<a class="ml-2 rounded-full bg-maccent px-4 py-1.5 text-sm font-semibold text-white hover:brightness-110 dark:bg-daccent" href="https://github.com/mahtab2003/Markhor">GitHub</a></nav>
+<div class="ml-auto flex items-center gap-1 lg:ml-2">
+<button id="theme" type="button" aria-label="Toggle light or dark theme" class="rounded-full p-2 hover:bg-black/5 dark:hover:bg-white/10"><span class="dark:hidden"><svg
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+</svg></span><span class="hidden dark:inline"><svg
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg></span></button>
+<button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" aria-haspopup="dialog" class="rounded-full p-2 hover:bg-black/5 dark:hover:bg-white/10 lg:hidden"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div>
+</header>
+<div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+<div class="drawer-head">Menu
+<button id="drawer-close" type="button" aria-label="Close menu" class="drawer-close"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav aria-label="Menu"><a class="drawer-link" href="preview.html">Preview</a><a class="drawer-link" href="downloads.html">Downloads</a><a class="drawer-link" href="releases.html">Releases</a><a class="drawer-link" href="guides.html">Guides</a><a class="drawer-link" href="blog.html">Blog</a><a class="drawer-link" href="faq.html">FAQ</a><a class="drawer-link" href="donate.html">Donate</a><a class="drawer-link" href="archives.html">Archives</a><a class="drawer-link" href="contributing.html">Contributing</a><a class="drawer-link" href="about.html">About NXTSDEV</a><a class="drawer-link" href="https://github.com/mahtab2003/Markhor">GitHub</a></nav>
+</aside>
+<main id="main"><div class="prose-m m-page"><article><p class="post-meta text-sm font-semibold text-msub dark:text-dsub"><span class="chip">Release</span><time datetime="2026-12-23">23 December 2026</time><span>· 3 min read · Mehtab, NXTSDEV</span></p><div class="mt-3"><h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Markhor 0.1.4: four architectures, Highlands, and the audit</h1><p class="mt-4 text-lg leading-relaxed text-msub dark:text-dsub">0.1.4 batches six days of work: Raspberry Pi and 32-bit packages, a 60 fps Dock, the Minimal login, an 885-row audit and a performance round. With the limits stated plainly.</p></div>
+<p>Markhor 0.1.4 is out today, 23 December 2026, six days after 0.1.1. It is one batch, versioned once, the way the project now works: everything since 0.1.1, tested together, released together. <a href="downloads.html">Download it</a> — there are four packages this time.</p>
+<h2>Raspberry Pi and 32-bit, honestly labelled</h2>
+<p>0.1.4 ships <code>amd64</code>, <code>arm64</code> (Pi 3/4/5/Zero 2 W, 64-bit OS), <code>armhf</code> (Pi 2/3/4/5, 32-bit OS) and <code>i386</code> packages, all the same code, all linked against Debian bookworm so the floor is bookworm / Raspberry Pi OS bookworm / Ubuntu 24.04+ everywhere. Pi 1 and Zero (ARMv6) cannot run it. The honest part: the ARM and i386 packages are cross-built and smoke-tested under qemu-user emulation — <strong>not yet run on a real Pi</strong>. GPU behaviour, performance and thermals there are unproven until someone tries it, keeps their old session, and reports back. That report is the most useful thing a Pi owner can send this project.</p>
+<figure class="overflow-hidden rounded-card border border-mborder bg-msurface shadow-window dark:border-dborder dark:bg-dsurface"><div class="flex items-center gap-2 border-b border-mborder px-3.5 py-2.5 dark:border-dborder" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-close"></span><span class="h-3 w-3 rounded-full bg-min"></span><span class="h-3 w-3 rounded-full bg-max"></span></div><a href="assets/screenshots/desktop-light.png"><img src="assets/screenshots/desktop-light.png" alt="Markhor 0.1.4 desktop, light, Highlands" loading="lazy" class="w-full"></a><figcaption class="shot-caption text-sm text-msub dark:text-dsub">0.1.4, light, Markhor Highlands default. Demo user Alex.</figcaption></figure>
+<h2>What else is in the batch</h2>
+<p>The Dock runs at a measured 60 fps and animations are everywhere again, including compositor-off remote sessions, with real speed, intensity and opacity options. The login screen was redesigned — Minimal is now one column with no box — and <strong>Markhor Highlands</strong> is the fresh-profile default wallpaper. Desktop widgets got real switches. Then the unglamorous part: a full one-by-one audit, 885 rows covering every app, Settings page, shortcut and shell surface, followed by fix rounds for the 215 failures it found. Final state: 569 pass, 196 pass after retest, 18 partial, 96 hardware rows that could not be tested in this environment at all. A profile-first performance round removed a <code>date</code> fork 33 times a second and backend probes that cost ~300 ms before first paint; idle, the whole shell uses about 100 ms of CPU and 114 MB per 10 seconds on two cores, compositor off.</p>
+<p>Before release: 671 unit tests, the daily-driver gate end to end, all 21 GUI apps launched and interacted with, and a clean install in a fresh Debian bookworm system. The manual is updated too — 47 pages, multi-arch and Pi install included.</p>
+<h2>Still true</h2>
+<p>No Wayland session, no own greeter, no system tray, no own Secret Service, no ScreenCast portal. Hardware paths are still proved on fewer real machines than they should be. It is a hobby project, AI-assisted and human-directed, provided as-is with no warranty and no liability. Keep your previous session, back up first, verify the checksum — <code>SHA256SUMS-0.1.4</code> covers all four packages and the manual — and tell us what breaks.</p>
+<p><a href="downloads.html">Downloads</a> · <a href="https://github.com/mahtab2003/Markhor/releases/tag/v0.1.4">GitHub Release v0.1.4</a> · <a href="releases.html">Release notes</a></p>
+<p class="block-top text-sm text-msub dark:text-dsub">Screenshots on this page were re-captured on 18 December 2026 from the 0.1.4 session (Markhor Highlands default, demo user Alex), so they may show a newer desktop than the version this post describes. The current download is 0.1.4.</p><div class="card block-top"><h3>More from the blog</h3><p class="card-lead text-sm text-msub dark:text-dsub"><a class="underline" href="blog-motion-0-1-4.html">0.1.4</a> · <a class="underline" href="blog-login-redesign.html">The 0.1.2 login redesign</a> · <a class="underline" href="blog-markhor-0-1-1.html">What a real server caught</a> · <a class="underline" href="blog-markhor-0-1.html">Markhor 0.1</a> · <a class="underline" href="blog-everything-a-token.html">Everything is a token</a> · <a class="underline" href="blog-customisation-deep-dive.html">Customisation, deep dive</a> · <a class="underline" href="blog-apps-tour.html">The apps tour</a> · <a class="underline" href="blog-honest-limits.html">Honest limits</a> · <a class="underline" href="blog-the-names.html">Close but ours</a> · <a class="underline" href="blog-roadmap-contributing.html">Roadmap, without the promises</a></p></div></article></div></main>
+<footer class="border-t border-mborder dark:border-dborder">
+<div class="m-page grid m-shell gap-8 sm:grid-cols-2 lg:grid-cols-5">
+<div><div class="flex items-center gap-2.5 font-bold"><img src="assets/logo/markhor-circle.svg" alt="" class="h-8 w-8 dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" class="hidden h-8 w-8 dark:block">Markhor</div>
+<p class="mt-3 text-sm leading-relaxed text-msub dark:text-dsub">A macOS-inspired desktop environment for Linux (X11), written in Rust. By NXTSDEV.</p></div>
+<nav aria-label="Desktop"><h2 class="text-sm font-semibold">Desktop</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub"><li><a class="hover:underline" href="preview.html">Preview</a></li><li><a class="hover:underline" href="downloads.html">Downloads</a></li><li><a class="hover:underline" href="releases.html">Releases</a></li><li><a class="hover:underline" href="archives.html">Archives</a></li></ul></nav><nav aria-label="Learn"><h2 class="text-sm font-semibold">Learn</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub"><li><a class="hover:underline" href="guides.html">Guides</a></li><li><a class="hover:underline" href="guide-install.html">Install guide</a></li><li><a class="hover:underline" href="guide-customisation.html">Customisation</a></li><li><a class="hover:underline" href="guide-development.html">Development</a></li></ul></nav><nav aria-label="Project"><h2 class="text-sm font-semibold">Project</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub"><li><a class="hover:underline" href="blog.html">Blog</a></li><li><a class="hover:underline" href="contributing.html">Contributing</a></li><li><a class="hover:underline" href="donate.html">Donate</a></li><li><a class="hover:underline" href="faq.html">FAQ</a></li></ul></nav><nav aria-label="About"><h2 class="text-sm font-semibold">About</h2><ul class="mt-3 space-y-2 text-sm text-msub dark:text-dsub"><li><a class="hover:underline" href="about.html">NXTSDEV</a></li><li><a class="hover:underline" href="licence.html">Licence and credits</a></li><li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor">GitHub</a></li><li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor/issues">Issues</a></li></ul></nav></div>
+<div class="m-gutter mx-auto m-shell space-y-2 border-t border-mborder py-6 text-xs leading-relaxed text-msub dark:border-dborder dark:text-dsub">
+<p>Markhor is free software under the GPL-3.0-or-later. This website is GPL-3.0. UI icons: Lucide (ISC). See <a class="underline" href="licence.html">licence and credits</a>.</p>
+<p><strong>No warranty, no liability.</strong> Markhor is a hobby project, provided “AS IS” without warranty of any kind. NXTSDEV, Mehtab Hassan and the contributors retain no liability for any damages of any sort — including data loss, system or hardware damage and financial loss — even if advised of the possibility. Use it entirely at your own risk and back up your data first. <a class="underline" href="licence.html">Full notice</a> · <a class="underline" href="assets/markhor-manual.pdf">Manual (PDF)</a></p>
+<p>Markhor is an independent open-source project by NXTSDEV. It is not affiliated with, endorsed by, or sponsored by Apple Inc. macOS is a trademark of Apple Inc., mentioned only to describe what inspired the design. Markhor contains no Apple code, artwork, fonts or assets.</p>
+</div></footer>
+<script>
+document.getElementById('theme').onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('markhor-theme',d?'dark':'light')}catch(e){}};
+var m=document.getElementById('menu'),d=document.getElementById('drawer'),
+ bd=document.getElementById('drawer-backdrop'),x=document.getElementById('drawer-close'),open=false;
+function setDrawer(o){open=o;d.classList.toggle('open',o);bd.classList.toggle('open',o);
+ d.setAttribute('aria-hidden',String(!o));m.setAttribute('aria-expanded',String(o));
+ document.body.classList.toggle('drawer-locked',o);
+ ['header','main','footer'].forEach(function(s){var e=document.querySelector(s);if(e&&'inert' in e)e.inert=o});
+ if(o){x.focus()}else{m.focus()}}
+m.onclick=function(){setDrawer(true)};
+x.onclick=function(){setDrawer(false)};
+bd.onclick=function(){setDrawer(false)};
+d.addEventListener('click',function(e){if(e.target.closest('a'))setDrawer(false)});
+document.addEventListener('keydown',function(e){if(!open)return;
+ if(e.key==='Escape'){setDrawer(false);return}
+ if(e.key!=='Tab')return;
+ var f=[].slice.call(d.querySelectorAll('a[href],button')).filter(function(el){return el.offsetParent!==null});
+ if(!f.length)return;var first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+addEventListener('resize',function(){if(open&&innerWidth>=1024)setDrawer(false)});
+</script>
+</body></html>
