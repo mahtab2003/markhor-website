@@ -831,6 +831,9 @@ page("guide-install.html","Install guide","Install Markhor 0.1.4.1 on Debian, Ub
 <p>Download <code>markhor_0.1.4.1_&lt;arch&gt;.deb</code> for your architecture from the <a href="{REL0141}">v0.1.4.1 GitHub Release</a> (the <a href="downloads.html">downloads page</a> lists all four with sizes and checksums), together with <a href="{SUMS_URL}"><code>SHA256SUMS-0.1.4.1</code></a> and, if you want it, <a href="{MANUAL_URL}">the manual PDF</a>. Do not use a 0.1 package: its dependency bug made it not installable on Ubuntu. The amd64 SHA-256 — <code>{SHA}</code> — is also printed on the downloads page; check yours against it, and do not install a file whose checksum differs.</p>
 <pre><code>sha256sum -c SHA256SUMS-0.1.4.1   # your package must say OK</code></pre>
 <h2>2. Install</h2>
+<p><strong>Quick install:</strong> one command detects your architecture, downloads the right package, verifies its SHA-256 and installs it with apt. Add <code>--dry-run</code> to preview, <code>--version 0.1.4.1</code> to pin a release, or <code>--from-source</code> to build instead.</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/mahtab2003/Markhor/dev/install.sh | sh</code></pre>
+
 <pre><code>sudo apt install ./markhor_0.1.4.1_amd64.deb   # or _arm64 / _armhf / _i386</code></pre>
 <p><strong>Raspberry Pi:</strong> Pi 4/5 — 64-bit Raspberry Pi OS plus the <code>arm64</code> package. Pi OS defaults to Wayland there; Markhor is X11, so pick <strong>Markhor</strong> in the login screen's session menu, or switch the Pi to X11 first (<code>sudo raspi-config</code> → Advanced Options → Wayland → X11), reboot, then choose Markhor. 2 GB RAM or more is comfortable.</p>
 <p>Use <code>apt</code>, not plain <code>dpkg -i</code>: apt pulls the dependencies (fonts-inter, libpam, cairo/pango, librsvg2-bin, x11-xserver-utils).</p>
